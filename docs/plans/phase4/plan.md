@@ -1,6 +1,6 @@
 # Phase 4, Simulator and dispatcher: plan (v2, 10 Nov 2026)
 
-**Status:** in progress. M0–M3 done and verified. **D-59 and D-60 approved 10 Nov. M4 done 10 Nov; G built and reviewed 10 Nov; M5a passed 10 Nov (M5b with 30 nights); high-load probe 11 Nov (≈ 2–4 h per night); D-61 run order and stopping rule approved 11 Nov; M5b preregistration frozen 11 Nov; all 300 M5b runs done 15 Nov (299 pass; r26 C check failure handled by D-62); next: preview analysis after the 19 Nov 12:00 ET cutoff.**
+**Status:** in progress. M0–M3 done and verified. **D-59 and D-60 approved 10 Nov. M4 done 10 Nov; G built and reviewed 10 Nov; M5a passed 10 Nov (M5b with 30 nights); high-load probe 11 Nov (≈ 2–4 h per night); D-61 run order and stopping rule approved 11 Nov; M5b preregistration frozen 11 Nov; all 300 M5b runs done 15 Nov (299 pass; r26 C check failure handled by D-62); M5b preview analysis 16 Nov: **C better** on the primary measure (−6.35 pp [−8.65, −4.17]); next: team decision on D-51, figure, methodology v1.8, preview to Prof. Kearsley.**
 
 **Authority.** This plan only sequences the work. What to build is in `docs/technical/scenario_spec.md` v0.9 §17 (build contract) and `docs/technical/model_design.md` v0.6 (G is defined in §6.1); decisions are in `docs/technical/decision_log.md`; the milestone list and its reasons are in `docs/technical/scenario_methodology.md` v1.7 §8.
 
@@ -21,7 +21,7 @@
 | M3 | L5, 30 nights × 6 rules: pairing, metrics, bootstrap CIs, pilot variance | **Done**: batch 22 Oct (D-56, D-57); D-50 approved and paired-interval rehearsal 10 Nov (D-58) |
 | M4 | L6 builder, 64 / 50 / 54 (new scenario generation) | **Done 10 Nov** (D-59; `research_notes/m4_l6_build_2026-11-10.md`) |
 | M5 | First hour, 5 vans, 64 requests: (a) compute benchmark of C; (b) C vs greedy G | **Planned** (below); D-60 approved 10 Nov |
-| M6 | Full 168-request, five-van demonstration | Not started; after M5, if time allows before the preview |
+| M6 | Full 168-request, five-van demonstration | **Prepared and frozen 19 Nov** (plan: `research_notes/m6_plan_2026-11.md`; runner `src/sim/m6.py`); runs after the M5d queues end |
 | M7 | Experiment grid | Not started; no Lyft-rule comparison before then. Expected after the 26 Nov preview |
 
 Not in Phase 4 scope until decided: heuristic T, hindsight H, calibration, the L7 taper and shift ends, R4(14, 6) (P-13).
