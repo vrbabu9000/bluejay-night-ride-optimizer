@@ -5,8 +5,8 @@
 | `master/` | The master plan v2 (29 Sep 2026): research design, phases 0-8, gates, agent plan | v2 | Phases 0-2 done from it; phases 3-8 being re-planned phase by phase |
 | `phase1/` | Phase 1, Evidence: digitize all 12 April charts | v1 (as executed) | **Done**; G1 passed 30 Sep |
 | `phase2/` | Phase 2, Insights: T1-T10, zones v0, OSRM table | v1 (as executed) | **Done** 30 Sep |
-| `phase3/` | Phase 3, Build the world | **v4** (21 Oct) | **In progress**: L1–L5 generated; design consolidated 21 Oct (D-45–D-51); methodology report and build contract written; simulator started in Phase 4; v1 paused |
-| `phase4/` | Phase 4, Simulator and dispatcher | **v1** (22 Oct) | **In progress**: M0–M1 done and verified; A approved; M2 done and verified; M3 waits on the L5 policy settings |
+| `phase3/` | Phase 3, Build the world | **v4** (21 Oct) | **Done**: spec approved 20 Oct; L1–L5 generated 20 Oct; design consolidated 21 Oct (D-45–D-51); L6 built in Phase 4 (M4, 10 Nov); L7 and calibration not done (stated as limits); v1 paused |
+| `phase4/` | Phase 4, Simulator, dispatchers and experiments | **v2** (10 Nov) | **Compute done; reporting**: M0–M9 done (M9 27 Nov); D-51 and D-63–D-67 approved 27 Nov; final deck v0.4 and report draft 4 written 28 Nov (see `log.md`) |
 | `osrm/` | Local OSRM (standalone): plan, agent prompts, log | v1 | **Complete** 2 Oct (one team-policy decision pending: how teammates get the map data) |
 
 ## Rules (same spirit as the guide's versioning rule)

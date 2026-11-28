@@ -1,5 +1,7 @@
 # Midterm presentation package (draft v0.2, 22 Oct 2026)
 
+> **28 Nov 2026:** this top folder holds draft v0.2. The deck that was presented is in [`v0.4/`](v0.4/README.md) (BlueJayStyle); `v0.3/` is the step between. The final talk (1 Dec) is in [`../final/deck/`](../final/deck/README.md).
+
 | File | What it is |
 |---|---|
 | `BlueJay_Midterm_draft.pptx` | Editable deck: a title, 12 core slides, 9 backup slides (divider + B1–B8), speaker notes with sources on every slide |
