@@ -35,6 +35,7 @@ class Policy:
     rule: str = "R0"
     lag_s: int = 120
     consent_p: float = 1.0
+    lyft_budget: int = None          # hard per-night cap on Lyft transfers; None = no budget (today's behavior)
     p_absent: float = 0.089          # PROVISIONAL (D-48); L1-L4 outcomes are identical for any 0 < p <= 0.99
     rule_active_before_s: float = math.inf   # M0 harness: rules act only before this time (L4: 900)
     # Planning view of an absent rider's 180-s curb wait (D-54). "possible_boarding": the pickup stays committed and
@@ -90,6 +91,7 @@ class Engine:
         self.heap, self._seq = [], 0
         self.events, self.epochs = [], []
         self.observations = []                             # in memory only (for the narrative); not written
+        self._lyft_remaining = policy.lyft_budget
         self.now, self.cls = None, None
         if policy.algorithm == "C":
             self._solve = lambda obs: D.solve(obs, self.travel, self.pol.dispatcher)
@@ -334,10 +336,14 @@ class Engine:
                 rule_reads[x.rid] = {"elapsed_s": self.now - x.t, "unassigned_since_s": st.unassigned_since,
                                      "predicted_pickup_s": pred, "source": src}
                 if L.fires(self.pol.rule, self.now, x.t, st.unassigned_since, pred, self.pol.lag_s):
-                    if self._hidden[x.rid].consent_u < self.pol.consent_p:
-                        transfers.append(x.rid)
-                    else:
-                        declines.append(x.rid)
+                    if self.pol.lyft_budget is None or self._lyft_remaining > 0:
+                        if self._hidden[x.rid].consent_u < self.pol.consent_p:
+                            transfers.append(x.rid)
+                            if self.pol.lyft_budget is not None:
+                                self._lyft_remaining -= 1          # decrement ONLY on transfer, not declines
+                        else:
+                            declines.append(x.rid)
+                    # else: budget exhausted — treated exactly as if fires() had returned False
             for rid in declines:
                 self.rs[rid].declined_s = self.now
                 self._log("transfer_declined", rid, rule=self.pol.rule)
