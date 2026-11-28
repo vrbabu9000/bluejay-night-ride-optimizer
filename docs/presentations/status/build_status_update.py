@@ -1,20 +1,34 @@
-"""Build the plain-language project update PDF (17 Nov 2026).
+"""Build the plain-language project update PDF (27 Nov 2026).
 
 Run from the repo root:
     .venv/bin/python docs/presentations/status/build_status_update.py
 
-Every number is copied from a dated research note:
-- m5b_preview_2026-11-16.md (C vs G results)
-- m5b_run_record_2026-11.md (compute, r26)
-- m5c_preregistration_2026-11.md (C-F probe compute, decision table)
-No M5c rider outcome is used: the M5c runs are still in progress and blind.
+Writes BlueJay_Project_Update_2026-11-27.pdf next to this file. Earlier versions stay
+reproducible: build_status_update_2026-11-17.py (17 Nov) and
+build_status_update_2026-11-26.py (26 Nov).
+
+Figures are reused, not redrawn: the five approved result figures (PNG) in
+docs/presentations/final/figures/ (built by make_result_figures.py). Figure B is not used.
+
+Every number is copied from a dated source:
+- docs/technical/research_notes/m5b_preview_2026-11-16.md (MILP C vs greedy G, first hour)
+- docs/technical/research_notes/m5c_results_2026-11-17.md (C-F vs C)
+- docs/technical/research_notes/m5c_diagnostic_results_2026-11-18.md (where C spends time)
+- docs/technical/research_notes/m5d_results_2026-11-21.md (C-S6 vs C, fresh nights)
+- docs/technical/research_notes/m6_results_2026-11-24.md (full evening, compute)
+- docs/technical/research_notes/m7_results_2026-11-24.md (Lyft-rule grid, H3)
+- docs/technical/research_notes/m8_results_2026-11-26.md (sensitivity)
+- docs/technical/research_notes/m9_results_2026-11-27.md (M9 follow-ups, exploratory)
+- docs/technical/research_notes/m9_run_record_2026-11.md (M9 runs, failed checks, r18)
+- docs/presentations/final/tests_and_compute.md (compute summary: about 2,250 runs,
+  busy-night tail, laptop sleep, failed checks)
+- docs/presentations/final/figure_notes.md (figure wording, 27 of 30 nights)
+- docs/presentations/final/design_decisions.md (0.2 s / 385 s re-plan times, 23.3 h night)
+- docs/technical/decision_log.md (D-51 confirmation and D-63 to D-67: approved 27 Nov 2026;
+  D-59 for busy load = 1.3 times normal demand)
 """
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import letter
@@ -22,7 +36,6 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.platypus import (
     Image,
-    KeepTogether,
     PageBreak,
     Paragraph,
     SimpleDocTemplate,
@@ -32,86 +45,13 @@ from reportlab.platypus import (
 )
 
 HERE = Path(__file__).resolve().parent
-FIG = HERE / "figures"
-OUT = HERE / "BlueJay_Project_Update_2026-11-17.pdf"
+FINAL_FIG = HERE.parent / "final" / "figures"
+OUT = HERE / "BlueJay_Project_Update_2026-11-27.pdf"
+DATE = "27 Nov 2026"
 
 NAVY = "#002D72"   # Hopkins blue
-SKY = "#4A90C8"
 GREY = "#6B7280"
 LIGHT = "#EEF3F9"
-GREEN = "#2E7D4F"
-AMBER = "#B7791F"
-
-# ---------------------------------------------------------------- figures
-
-def fig_gap():
-    """C - G gap by load per van, with 95% intervals and the 2-pp band."""
-    rows = [  # label, estimate, lo, hi  (pp; negative = C reaches more riders)
-        ("6 vans, normal demand", -4.17, -5.68, -2.71),
-        ("5 vans, normal demand", -6.35, -8.65, -4.17),
-        ("5 vans, high demand", -12.47, -14.78, -10.10),
-    ]
-    fig, ax = plt.subplots(figsize=(6.6, 2.5), dpi=220)
-    ax.axvspan(-2, 2, color="#E5E7EB", zorder=0)
-    ax.text(0, 2.65, "practically\nequal (±2)", ha="center", va="center",
-            fontsize=7.5, color=GREY)
-    ax.axvline(0, color=GREY, lw=0.8)
-    for i, (lab, est, lo, hi) in enumerate(rows):
-        y = i
-        ax.hlines(y, -lo, -hi, color=NAVY, lw=2.2)
-        ax.plot(-est, y, "o", color=NAVY, ms=7)
-        ax.text(-lo + 0.4, y, "%.1f points" % round(abs(est) + 1e-6, 1), va="center",
-                fontsize=8.5, color=NAVY, fontweight="bold")
-    ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([r[0] for r in rows], fontsize=8.5)
-    ax.set_ylim(-0.5, 3.0)
-    ax.set_xlim(-3, 19)
-    ax.set_xlabel("Gain from the optimizer C over greedy G:\n"
-                  "extra share of requests reached within 20 min (percentage points)",
-                  fontsize=8)
-    ax.tick_params(axis="x", labelsize=8)
-    for s in ("top", "right", "left"):
-        ax.spines[s].set_visible(False)
-    ax.tick_params(axis="y", length=0)
-    fig.tight_layout()
-    p = FIG / "gap_by_load.png"
-    fig.savefig(p)
-    plt.close(fig)
-    return p
-
-
-def fig_compute():
-    """Wall time per high-demand night: C vs C-F (compute only)."""
-    nights = ["night 1", "night 2", "night 3", "night 4"]
-    c = [76, 250, 103, 1396]
-    cf = [4.4, 15.5, 10.6, 25.6]
-    fig, ax = plt.subplots(figsize=(6.6, 2.4), dpi=220)
-    x = range(len(nights))
-    w = 0.38
-    ax.bar([i - w / 2 for i in x], c, w, color=GREY, label="C (free drop-off order)")
-    ax.bar([i + w / 2 for i in x], cf, w, color=SKY, label="C-F (aboard riders' order fixed)")
-    ax.set_yscale("log")
-    ax.set_yticks([5, 15, 60, 240, 1440])
-    ax.set_yticklabels(["5 min", "15 min", "1 h", "4 h", "24 h"], fontsize=8)
-    ax.axhline(15, color=AMBER, lw=1, ls="--", label="15-min speed gate")
-    for i in x:
-        ax.text(i - w / 2, c[i] * 1.12, f"{c[i]/60:.1f} h" if c[i] >= 60 else f"{c[i]} min",
-                ha="center", fontsize=7.5, color=GREY)
-        ax.text(i + w / 2, cf[i] * 1.12, f"{cf[i]:.0f} min", ha="center",
-                fontsize=7.5, color=SKY)
-    ax.set_xticks(list(x))
-    ax.set_xticklabels(nights, fontsize=8.5)
-    ax.set_ylabel("Computer time per night\n(first hour of service)", fontsize=8)
-    ax.legend(fontsize=7.5, frameon=False, loc="upper left")
-    ax.set_ylim(2, 4000)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    fig.tight_layout()
-    p = FIG / "compute_c_vs_cf.png"
-    fig.savefig(p)
-    plt.close(fig)
-    return p
-
 
 # ---------------------------------------------------------------- styles
 
@@ -120,13 +60,13 @@ H1 = ParagraphStyle("H1", fontName="Helvetica-Bold", fontSize=19, leading=23,
 SUB = ParagraphStyle("SUB", fontName="Helvetica", fontSize=9.5, leading=12,
                      textColor=colors.HexColor(GREY), spaceAfter=10)
 H2 = ParagraphStyle("H2", fontName="Helvetica-Bold", fontSize=13, leading=16,
-                    textColor=colors.HexColor(NAVY), spaceBefore=8, spaceAfter=5)
+                    textColor=colors.HexColor(NAVY), spaceBefore=6, spaceAfter=5)
 BODY = ParagraphStyle("BODY", fontName="Helvetica", fontSize=10, leading=13.5,
                       alignment=TA_LEFT, spaceAfter=5)
 SMALL = ParagraphStyle("SMALL", parent=BODY, fontSize=8.5, leading=11,
                        textColor=colors.HexColor(GREY))
-BIG = ParagraphStyle("BIG", parent=BODY, fontSize=12, leading=16,
-                     textColor=colors.HexColor(NAVY))
+BIG = ParagraphStyle("BIG", parent=BODY, fontSize=11, leading=15,
+                     textColor=colors.HexColor(NAVY), spaceAfter=0)
 CELL = ParagraphStyle("CELL", parent=BODY, fontSize=9, leading=11.5, spaceAfter=0)
 CELLB = ParagraphStyle("CELLB", parent=CELL, fontName="Helvetica-Bold")
 
@@ -161,10 +101,19 @@ def grid(rows, widths, header=True):
     return t
 
 
-def img(path, width_in):
+def img(name, width_in=7.0):
     from PIL import Image as PILImage
+    path = FINAL_FIG / name
     w, h = PILImage.open(path).size
     return Image(str(path), width=width_in * inch, height=width_in * inch * h / w)
+
+
+def bullets(items):
+    return [Paragraph("• " + t, BODY) for t in items]
+
+
+def src(text):
+    return Paragraph("<i>Source: " + text + "</i>", SMALL)
 
 
 def footer(canvas, doc):
@@ -172,7 +121,7 @@ def footer(canvas, doc):
     canvas.setFont("Helvetica", 7.5)
     canvas.setFillColor(colors.HexColor(GREY))
     canvas.drawString(0.75 * inch, 0.5 * inch,
-                      "Blue Jay Night Ride optimizer · project update · 17 Nov 2026 · "
+                      f"Blue Jay Night Ride optimizer · project update · {DATE} · "
                       "all nights are synthetic, built from April 2026 aggregates")
     canvas.drawRightString(7.75 * inch, 0.5 * inch, f"{doc.page}")
     canvas.restoreState()
@@ -180,161 +129,275 @@ def footer(canvas, doc):
 
 # ---------------------------------------------------------------- content
 
-def build():
-    FIG.mkdir(exist_ok=True)
-    gap = fig_gap()
-    comp = fig_compute()
-    s = []
-
-    # ---- page 1: the one-page answer
+def page_summary(s):
     s += [Paragraph("Blue Jay Night Ride: where the project stands", H1),
-          Paragraph("Project update, 17 November 2026 · for the team and Prof. Kearsley", SUB)]
-    s.append(Paragraph(
-        "<b>The question.</b> Using the same vans, can a dispatcher that re-plans "
-        "<i>all</i> open requests together reach more riders within 20 minutes than one "
-        "that slots each new request in and never revisits it?", BODY))
-    s.append(Spacer(1, 4))
+          Paragraph(f"Project update, {DATE} · for the team and Prof. Kearsley, "
+                    "before the final presentation on 1 Dec", SUB)]
     s.append(box([Paragraph(
-        "<b>Answer so far: yes, and the busier the vans, the bigger the gain.</b> "
-        "On the first hour of service with 5 vans, the optimizer left "
-        "<b>22.3%</b> of requests unreached within 20 minutes, against <b>28.7%</b> for "
-        "the greedy baseline: <b>6.4 points better</b> (95% interval 4.2 to 8.7), "
-        "over 30 paired nights.", BIG)]))
-    s.append(Spacer(1, 8))
-    s.append(img(gap, 6.9))
-    s.append(Paragraph(
-        "Each dot is the average gain over 30 nights (26 at high demand); the line is its "
-        "95% interval. All three sit well outside the grey band, so none is a tie.", SMALL))
-    s.append(Spacer(1, 6))
+        "<b>What we asked.</b> When the night shuttle's vans fall behind, when should a "
+        "waiting rider be handed to Lyft? To answer fairly, we first had to settle how the "
+        "vans themselves are dispatched. "
+        "<b>What we found.</b> A dispatcher that re-plans all open requests together reaches "
+        "clearly more riders within 20 minutes than a simple greedy one in every condition we "
+        "tested, most of all on busy nights. With five vans, Lyft rules that act on a rider's "
+        "<i>predicted</i> wait reach the most riders per Lyft booked. This holds when we "
+        "move our guesses about rider patience, Lyft speed and acceptance one at a time, "
+        "and under a greedy dispatcher too; but with all three guesses bad at once, the "
+        "Lyft benefit nearly vanishes. With a sixth van, the Lyft rules matter much less. "
+        "<b>What is left.</b> The team approved the open decisions on 27 Nov. We are "
+        "folding the last follow-ups into the report and slides, then a team review and "
+        "the talk on 1 Dec.", BIG)]))
+    s.append(Spacer(1, 10))
     s.append(Paragraph("Status at a glance", H2))
     s.append(grid([
-        ["Done", "Running now", "Next"],
-        ["Synthetic nights built from the April dashboard; simulator and both "
-         "dispatchers built and tested; main comparison C vs G (300 simulated nights).",
-         "A test of a faster version of the optimizer (C-F) on 60 nights. "
-         "21 of 60 finished; rules fixed before any result.",
-         "Team decisions on the dispatcher; result figure; a full evening (6 pm to 9 pm); "
-         "preview to Prof. Kearsley before 26 Nov; final on 1 Dec."],
-    ], [2.33, 2.33, 2.34]))
-    s.append(Spacer(1, 6))
-    s.append(Paragraph(
-        "<b>Names used here.</b> <b>C</b>: our optimizer, which re-plans every van's route "
-        "exactly at each event. <b>G</b>: greedy insertion, which never moves a request once "
-        "placed. <b>C-F</b>: C with the drop-off order of riders already aboard kept fixed. "
-        "<b>Points</b>: percentage points.", SMALL))
-    s.append(PageBreak())
-
-    # ---- page 2: how we got here
-    s.append(Paragraph("How we got here", H2))
-    s.append(Paragraph(
-        "We have no trip-level records, only the April 2026 TransLoc dashboard (44,374 riders). "
-        "So we followed the route Prof. Kearsley suggested: pull sufficient statistics out of "
-        "the aggregates, separate the operating regimes, and build synthetic nights consistent "
-        "with them. Every dispatcher then plays the same nights, so differences come from the "
-        "dispatcher, not from luck.", BODY))
-    s.append(grid([
-        ["Stage", "What it means", "Status"],
-        ["1. Digitize", "Read the April dashboard into numbers and check them against each other",
-         "Done (Sep)"],
-        ["2. Analyze", "Find the patterns: supply-limited service, cancellations rising with "
-         "wait, a quarter of riders moved to Lyft", "Done (Sep to Oct)"],
-        ["3. Build nights", "Generate realistic request streams on real Baltimore roads; "
-         "freeze them with fingerprints", "Done (Oct to 10 Nov)"],
-        ["4. Simulate and compare", "A referee engine runs each dispatcher on the same nights",
-         "In progress"],
-        ["5. Recommend", "Which Lyft-transfer rules help riders, and at what cost",
-         "After the preview"],
-    ], [1.5, 4.2, 1.3]))
+        ["Step", "What it answered", "Status"],
+        ["M5b", "Does re-planning beat greedy? (first hour, 300 runs)", "Done 16 Nov: yes"],
+        ["M5a, M5c, M5d", "Can the exact dispatcher handle busy nights fast enough? "
+         "Two shortcuts tested", "Done 21 Nov: no tested option is both fast and free"],
+        ["M6", "Is a full normal evening affordable to simulate?", "Done 21 Nov: yes, "
+         "8.5 min median"],
+        ["M7", "Which Lyft rules help, with 5 and 6 vans? (360 runs)", "Done 24 Nov"],
+        ["M8", "Do the Lyft results survive other assumptions? (780 runs)",
+         "Done 26 Nov"],
+        ["M9", "Follow-ups: Lyft rules under greedy, everything worse at once, "
+         "rule thresholds (540 runs; exploratory)", "Done 27 Nov"],
+        ["Decisions", "D-51 confirmation and D-63 to D-67", "Approved 27 Nov"],
+        ["Report", "Final slides and write-up; team review",
+         "M9 fold-in under way; talk 1 Dec"],
+    ], [1.15, 3.85, 2.0]))
     s.append(Spacer(1, 8))
-    s.append(Paragraph("Simulator milestones", H2))
-    s.append(grid([
-        ["Milestone", "Content", "Status"],
-        ["M0 to M3", "Engine, optimizer, Lyft rules, 30-night rehearsal with intervals",
-         "Done (22 Oct to 10 Nov)"],
-        ["M4", "Build the 60 study nights (normal and high demand)", "Done (10 Nov)"],
-        ["M5a", "Speed check of C, without looking at any rider result", "Done (10 Nov)"],
-        ["M5b", "C vs G, the main comparison (300 runs)", "Done (15 Nov); result on page 1"],
-        ["M5c", "Does the faster C-F lose riders? (60 runs)", "Running (17 Nov)"],
-        ["M6", "A full evening, 168 requests, 5 vans", "Next"],
-        ["M7", "The Lyft-transfer rule grid (the core research question)", "After 26 Nov"],
-    ], [1.1, 4.4, 1.5]))
+    s.append(Paragraph(
+        "<b>Names used here.</b> <b>MILP (C)</b>: our optimizer, which re-plans every "
+        "van's route exactly at each event. <b>Greedy (G)</b>: slots each new request in "
+        "and never revisits it. <b>Not reached</b>: a request with no van or Lyft at the "
+        "curb within 20 minutes (cancelled riders count). <b>pp</b>: percentage points. "
+        "<b>Normal / busy night</b>: the April-based demand, and 1.3 times it.", SMALL))
+    s.append(Paragraph(
+        "<b>How to read the numbers.</b> Rider patience, no-shows and Lyft delay are "
+        "assumptions, so a level such as \"22% not reached\" is not a Hopkins fact. "
+        "The claim is the <i>difference</i> between policies run on the same synthetic "
+        "nights. Nothing here is a recommendation to Hopkins.", SMALL))
     s.append(PageBreak())
 
-    # ---- page 3: what we learned about speed
-    s.append(Paragraph("The one problem we hit: speed on busy nights", H2))
+
+def page_milp(s):
+    s.append(Paragraph("1. Re-planning beats greedy, and more so on busy vans", H2))
     s.append(Paragraph(
-        "C is exact: at every event it reconsiders the order of every stop, including the "
-        "drop-offs of riders already in the van. That is what makes it good, and also what "
-        "makes it slow when vans are full. A typical re-plan took 0.2 seconds with 3 riders "
-        "aboard and over 6 minutes with 7. On one high-demand night, a single simulated hour "
-        "took 23 hours of computer time. That is fine for a one-hour test, but not for whole "
-        "evenings.", BODY))
+        "On the same nights, our MILP left fewer riders waiting past 20 minutes than "
+        "greedy in every condition, and well outside the ±2-point band agreed in "
+        "advance as the margin for \"no worse\".", BODY))
+    s.append(img("fig_a_gap_by_condition.png"))
+    s += bullets([
+        "<b>Main test</b> (5 vans, normal night, first hour, 30 nights): 22.3% not reached "
+        "against 28.7%, a gap of 6.35 points (95% interval 4.17 to 8.65). The MILP did "
+        "better on 27 of 30 nights.",
+        "<b>Fresh nights agree</b> (M5d, 30 new nights): 7.60 points at normal load, "
+        "10.72 at busy load.",
+        "<b>Full evenings</b> (M6, 5 evenings, description only): the MILP reached more "
+        "riders on all five, by 4 to 14 points.",
+        "Greedy is a fair but simple baseline, not TransLoc, which also re-plans.",
+    ])
+    s.append(src("m5b_preview_2026-11-16.md; m5d_results_2026-11-21.md; "
+                 "m6_results_2026-11-24.md; figure_notes.md (Figures A and B)."))
+    s.append(PageBreak())
+
+
+def page_compute(s):
+    s.append(Paragraph("2. Exact re-planning is slow on busy nights; shortcuts cost riders",
+                       H2))
     s.append(Paragraph(
-        "<b>The fix we are testing (C-F):</b> keep the drop-off order of riders already aboard "
-        "fixed, and still place every new pickup and drop-off in the best position. On four "
-        "busy nights it was 16 to 55 times faster.", BODY))
-    s.append(img(comp, 6.9))
-    s.append(Paragraph("Computer time only; no rider result from C-F has been looked at.", SMALL))
+        "The MILP's strength is that it reorders every stop, including drop-offs of riders "
+        "already aboard. That same step makes it slow when vans are full. We timed it "
+        "first without looking at any rider result (M5a), then tested two "
+        "shortcuts against pass marks fixed before the runs. Neither is both fast enough "
+        "and free.", BODY))
+    s.append(img("fig_c_speed_vs_riders.png"))
+    s += bullets([
+        "<b>Why it is slow:</b> a typical re-plan took 0.2 s with 3 riders "
+        "aboard and 385 s with 7; one busy first hour took 23.3&nbsp;h of computing. On busy nights, re-plans with a van carrying 6 or "
+        "more parties are 11% of re-plans but 65% of the time.",
+        "<b>Fixed drop order</b> (M5c): median 15.2 min per busy hour, just over the 15-min "
+        "budget, and 2.08 more points not reached (0.50 to 3.78). Kept the MILP.",
+        "<b>Fixed only in full vans</b> (M5d, fresh nights): no measurable rider cost "
+        "(+0.12, interval −0.68 to +0.92); worst night cut from 6.4 h to 2.1 h, but "
+        "median 38.2 min, still over budget. A tested safety valve, not a cure.",
+        "<b>Normal evenings are affordable</b> (M6): 8.5 min median per full evening. So "
+        "the Lyft study runs on normal evenings; busy full evenings are a stated limit.",
+    ])
+    s.append(src("design_decisions.md (items 4, 6); m5c_results_2026-11-17.md; "
+                 "m5c_diagnostic_results_2026-11-18.md; m5d_results_2026-11-21.md; "
+                 "m6_results_2026-11-24.md."))
+    s.append(PageBreak())
+
+
+def page_lyft(s):
+    s.append(Paragraph("3. Lyft rules matter with five vans, barely with six", H2))
+    s.append(Paragraph(
+        "With the five vans in service, handing some riders to Lyft reaches more riders, "
+        "at the price of more bookings. Rules that look at a rider's <i>predicted</i> wait "
+        "get more for each booking than rules that wait for time to pass. A sixth van "
+        "does more than any Lyft rule.", BODY))
+    s.append(img("fig_d_lyft_rules.png"))
+    s += bullets([
+        "<b>The one formal test (H3) is supported:</b> the Lyft rules change results less "
+        "with six vans than with five, by 2.74 points (interval 2.12 to 3.42).",
+        "<b>Five vans</b> (30 full evenings): \"Lyft sooner by 2 min\" cuts riders not "
+        "reached from 23.8% to 15.6%, at 12.1 bookings per 100 requests. "
+        "\"After 10 min\" books 7.6 per 100 but reaches no more riders than \"After 15 "
+        "min\".",
+        "<b>Six vans:</b> every rule sits within about 2 points of Never (14.2% not "
+        "reached).",
+        "\"After 10 min with no van assigned\" never fired: our dispatcher assigns every "
+        "rider a van within minutes. Under the assumed patience, 28 to 47% of riders "
+        "handed to Lyft cancel before it arrives.",
+    ])
+    s.append(src("m7_results_2026-11-24.md; figure_notes.md (Figure D)."))
+    s.append(PageBreak())
+
+
+def page_sensitivity(s):
+    s.append(Paragraph("4. The ranking holds when our guesses move", H2))
+    s.append(Paragraph(
+        "Prof. Kearsley's 25 Nov review asked what happens if our assumptions about rider "
+        "patience, Lyft arrival time and acceptance are wrong. We moved each one down and "
+        "up. The two predicted-wait rules (blue) stay clearly better than vans only in "
+        "every setting; the two elapsed-wait rules (grey) lose their effect in several. "
+        "This is a sensitivity analysis planned after M7, not a test.", BODY))
+    s.append(img("fig_e_sensitivity.png"))
+    s += bullets([
+        "<b>Patience matters most.</b> The best rule's gain runs from 4.6 points "
+        "(impatient riders, median 12 min) to 11.0 (patient, 27 min); 8.2 at our base "
+        "guess.",
+        "<b>Why the grey rules fall:</b> they act after 10 or 15 minutes, so with impatient "
+        "riders or a slow Lyft most of their transfers cancel before the Lyft arrives.",
+        "<b>What to say:</b> the size of the gain is uncertain; which rule is better is "
+        "not. Here assumptions were moved one at a time; page 6 moves all three at once.",
+    ])
+    s.append(src("m8_results_2026-11-26.md; figure_notes.md (Figure E)."))
+    s.append(PageBreak())
+
+
+def page_m9(s):
+    s.append(Paragraph("5. Three follow-ups: greedy, everything worse at once, thresholds",
+                       H2))
+    s.append(Paragraph(
+        "After the first drafts of the report and slides, we ran three follow-ups on the "
+        "same 30 normal evenings (540 runs, 26 to 27 Nov). They were planned after M7 and "
+        "M8 were seen, so they are <b>exploratory</b>: they describe, they test nothing, "
+        "and none is a recommendation.", BODY))
+    s.append(grid([
+        ["Follow-up", "What we asked", "What we found (5 vans)"],
+        ["<b>Greedy dispatcher</b><br/>(300 runs)",
+         "Does \"act on the predicted wait\" depend on our MILP? What is re-planning "
+         "worth in Lyft bookings?",
+         "It does not depend on the MILP. Under greedy the predicted-wait rules help even "
+         "more: \"Lyft sooner by 2 min\" misses 13.7 points fewer riders, and they reach "
+         "about 1 extra rider per booking against 0.35 for \"After 10 min\". Greedy plus "
+         "\"Predicted wait &gt; 15 min\" matches the MILP with no Lyft at 11.4 bookings "
+         "per 100 requests. With six vans no rule under greedy quite matches it."],
+        ["<b>Everything worse at once</b><br/>(120 runs)",
+         "Impatient riders (median 12 min), a slow Lyft (median 12 min) and only 60% "
+         "accepting, all together",
+         "The Lyft gain nearly vanishes. \"Lyft sooner by 2 min\" misses 1.0 point fewer "
+         "riders than vans only (interval 0.06 to 2.0), and not when the nights with a "
+         "failed check are left out; \"Predicted wait &gt; 15 min\" is a tie; the "
+         "\"After X min\" rules are slightly worse than no Lyft. About two thirds of "
+         "riders handed to Lyft cancel before it arrives."],
+        ["<b>Threshold sweep</b><br/>(120 runs)",
+         "Predicted wait over 10, 15 or 20 min; Lyft sooner by 0, 2 or 5 min",
+         "A lower threshold always reaches more riders and always books more Lyft rides, "
+         "with falling returns: each step buys about 0.45, then about 0.33, extra riders "
+         "per extra booking. No threshold is best on both counts."],
+    ], [1.35, 2.05, 3.6]))
+    s.append(Spacer(1, 6))
+    s += bullets([
+        "<b>The ranking survives; the size does not.</b> Acting on the predicted wait beat "
+        "acting on time already waited under every condition we tried. How much Lyft helps "
+        "depends on rider patience, Lyft speed and acceptance together, and we could "
+        "calibrate none of them.",
+        "<b>Re-planning in Lyft rides.</b> At five vans the MILP is worth about 11 Lyft "
+        "bookings per 100 requests on this one measure. That is not a cost comparison, and "
+        "greedy is a baseline, not TransLoc. The MILP plus the same rule still does best "
+        "(15.6% not reached at 12.1 bookings, against 16.8% at 14.1 under greedy).",
+        "<b>Thresholds are a cost dial.</b> More bookings buy more riders at a falling "
+        "rate. We put no price on a Lyft ride, so the office chooses the point; the study "
+        "does not.",
+    ])
+    s.append(src("m9_results_2026-11-27.md (sections 2 to 4, 6); m9_plan_2026-11.md."))
+    s.append(PageBreak())
+
+
+def page_remaining(s):
+    s.append(Paragraph("Decisions approved on 27 Nov", H2))
+    s.append(Paragraph(
+        "On 27 Nov the team approved the six decisions that were still proposals. Running a test was never "
+        "taken as approval; these rows now say <b>Approved</b> in the decision log.",
+        BODY))
+    s.append(grid([
+        ["Decision", "What the team approved"],
+        ["D-51", "Hold the MILP fixed as the van dispatcher, scoped to normal nights at 5 "
+         "and 6 vans; busy full evenings reported as a computing limit"],
+        ["D-63, D-64", "The two speed-up tests as recorded: fixed drop order not adopted; "
+         "fixing it only in full vans is a tested safety valve"],
+        ["D-65, D-66", "The Lyft-rule grid (M7) and the one-at-a-time sensitivity (M8) as "
+         "run"],
+        ["D-67", "The three exploratory follow-ups (M9) as run, including the way greedy "
+         "was paired with the predicted-wait rules, for M9 only"],
+    ], [1.0, 6.0]))
+    s.append(Paragraph(
+        "Still open, and not needed for 1 Dec: how to treat two Lyft rules that tie at six "
+        "vans (a later amendment, labelled as one if adopted).", SMALL))
+    s.append(Paragraph("What the computing cost", H2))
+    s += bullets([
+        "<b>About 2,250 runs</b> on one 16 GB, 10-core laptop. Normal evenings were cheap "
+        "(median 8.5 min a full evening); greedy took under a second for any night.",
+        "<b>Busy nights were the wall.</b> With full vans and many requests waiting, each "
+        "re-plan took minutes; one busy first hour took 23.3 h. Busy full evenings were "
+        "never run.",
+        "<b>The laptop itself.</b> Sleep and a flat battery cost about 7 h during M8. Runs "
+        "resumed in place and are deterministic, so results are unaffected.",
+        "<b>Self-checks.</b> A handful of runs failed the same check (a rider aboard past "
+        "the ride-time limit). All but one trace to a rider no-show that made a late "
+        "drop-off unavoidable. The one unexplained case (31 s more than any drop-off order "
+        "forced, on one night of the threshold sweep) was handled by the rule fixed in advance: that night was dropped.",
+    ])
+    s.append(Paragraph("What is next", H2))
+    s += bullets([
+        "Fold M9 into the final report and slides (under way), labelled exploratory.",
+        "Team review of the report and slides.",
+        "Final presentation on 1 Dec.",
+    ])
+    s.append(Paragraph("What these results do not show", H2))
+    s += bullets([
+        "<b>Real nights or real levels.</b> Every night is synthetic, built to match April "
+        "2026's dashboard totals, and rider patience, no-shows and Lyft delay are assumed. "
+        "The differences between policies are the claim, not the percentages.",
+        "<b>TransLoc.</b> Greedy is a baseline, not the current system, which also "
+        "re-plans.",
+        "<b>Busy full evenings.</b> Too slow to simulate with the exact MILP; the Lyft "
+        "study covers normal evenings only.",
+        "<b>Cost or a recommendation.</b> No price is put on a Lyft ride, so no rule or "
+        "threshold is scored as \"best\", and nothing is recommended to Hopkins.",
+    ])
     s.append(Spacer(1, 4))
-    s.append(Paragraph(
-        "<b>But faster is not enough.</b> Before we switch, we test whether C-F reaches fewer "
-        "riders than C. The pass mark was written down and frozen earlier today, before the "
-        "runs started: C-F must not be worse than C by 2 points or more. What each outcome "
-        "leads to was also fixed in advance:", BODY))
-    s.append(grid([
-        ["Speed (median busy night)", "Rider result vs C", "What we would propose to the team"],
-        ["15 min or less", "Not worse by 2 points", "Use C-F for busy nights, and say openly "
-         "that C was changed to handle high demand, with this test as the evidence"],
-        ["15 min or less", "Unclear, or worse", "Keep C. Busy full evenings stay a stated "
-         "computing limit"],
-        ["Over 15 min", "Any", "Keep C. C-F does not solve the problem"],
-    ], [1.7, 1.6, 3.7]))
-    s.append(PageBreak())
+    s.append(src("decision_log.md (D-51 confirmation, D-63 to D-67); "
+                 "tests_and_compute.md (sections 3a to 3c); m9_run_record_2026-11.md."))
 
-    # ---- page 4: honest + next + limits
-    s.append(Paragraph("How we keep the result honest", H2))
-    for t in [
-        "<b>Rules before results.</b> The measure, the 2-point margin, the statistics and the "
-        "stopping rule were written down, frozen and committed to git before the first run. "
-        "Git timestamps prove the order.",
-        "<b>Speed measured blind.</b> We timed C before looking at any rider result, so no "
-        "setting could be tuned to make it win.",
-        "<b>Same nights for both.</b> C and G face identical requests and identical "
-        "no-shows; we compare them night by night.",
-        "<b>Stop on any failure.</b> One run failed a safety check. We paused, found the fault "
-        "was in the check itself, kept the frozen rule (26 nights instead of 30) and reported "
-        "all 30 separately. The answer did not change (12.5 vs 11.9 points).",
-        "<b>Claim the difference, not the levels.</b> Rider patience, no-show rate and Lyft "
-        "delay are assumptions, so \"22% unreached\" is not a Hopkins fact. The gap between "
-        "dispatchers is the claim.",
-    ]:
-        s.append(Paragraph("• " + t, BODY))
-    s.append(Paragraph("What comes next", H2))
-    s.append(grid([
-        ["When", "Step"],
-        ["17 to 18 Nov", "C-F test finishes; result read against the frozen rules"],
-        ["This week", "Team decides which dispatcher to hold fixed (D-51) and whether to "
-         "adopt C-F (D-63); final result figure"],
-        ["Before M6", "Fix the safety check that misfired, under a new code fingerprint"],
-        ["By 25 Nov", "Full-evening demonstration if time allows; preview package to "
-         "Prof. Kearsley"],
-        ["1 Dec", "Final presentation"],
-        ["After 26 Nov", "Lyft-transfer rule comparison on the fixed dispatcher"],
-    ], [1.3, 5.7]))
-    s.append(Paragraph("What these results do not show yet", H2))
-    for t in [
-        "Whole evenings: everything so far is the 6 pm to 7 pm peak.",
-        "Real nights: the nights are synthetic, consistent with April's aggregates.",
-        "TransLoc: the real dispatcher also re-plans, so greedy G is a baseline, not the "
-        "status quo.",
-        "Lyft rules: the study's main question comes after the dispatcher is settled.",
-    ]:
-        s.append(Paragraph("• " + t, BODY))
+
+def build():
+    s = []
+    page_summary(s)
+    page_milp(s)
+    page_compute(s)
+    page_lyft(s)
+    page_sensitivity(s)
+    page_m9(s)
+    page_remaining(s)
 
     doc = SimpleDocTemplate(str(OUT), pagesize=letter, leftMargin=0.75 * inch,
                             rightMargin=0.75 * inch, topMargin=0.7 * inch,
                             bottomMargin=0.75 * inch,
-                            title="Blue Jay Night Ride: project update (17 Nov 2026)",
+                            title=f"Blue Jay Night Ride: project update ({DATE})",
                             author="Blue Jay Night Ride project team")
     doc.build(s, onFirstPage=footer, onLaterPages=footer)
     print(OUT)

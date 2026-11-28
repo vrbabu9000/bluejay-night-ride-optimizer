@@ -72,3 +72,21 @@ Residues (wording only):
 **Final sync (22 Oct 2026): all four residues above are settled.** Methodology v1.4 now says 6 reruns byte-identical to the batch outputs plus the two r00 batch runs byte-identical to the pilot outputs; its limitations bullet says no excess on L1–L4 and 36 excess events on L5; the 36 are events across 180 runs from 16 distinct requests on 10 nights (verified from the run manifests); the three bilevel references are verified by the coordinator (Colson et al. 2007 doi 10.1007/s10479-007-0176-2; Dempe 2002 doi 10.1007/b101970; von Stackelberg 1934), and the PDF's dagger note was removed. The carried-over `lyft.py` wording residue is also settled (methodology §7 now says the rules act at every epoch since M2).
 
 **v1.7 sync (10 Nov 2026).** No conflict on substance between methodology v1.7, spec v0.9, model_design v0.6, the pre-registration and the decision log through D-58. The new tables (approved criteria; paired intervals against R0) are re-derived from `preregistration_v2.md` §3–§4 and `outputs/sim/batch_L5_v1/intervals/pair_intervals.csv`. Historical 15-min descriptive tables (§7a, §7b) are kept as they were run, and labelled as the sensitivity measure.
+
+## v1.8 round (26 Nov 2026): M4–M8
+No conflict of substance between methodology v1.8, the decision log through D-66, `preregistration_v2.md` (FROZEN 24 Nov) and the M4–M8 notes. Every frozen-file SHA-256 prefix quoted in the result notes matches the file (`SOURCES.md`). The decision log did not have to settle anything. Four smaller points, left to their owners (this PDF and methodology v1.8 do not edit those files):
+
+| # | Where | What differs | Status |
+|---|---|---|---|
+| V1 | `m7_results_2026-11-24.md` §6 vs `m8_results_2026-11-26.md` §5 | Share of transferred riders who cancel before the Lyft arrives, R1(10), five vans, base: "47%" (M7) vs "49" (M8, same runs). M7 pools riders over nights; M8 averages nightly shares. Recomputed from `outputs/sim/m8/per_night.csv`: mean of nightly shares 48.8, pooled 47.0 | **Not a conflict** (two definitions). Methodology v1.8 quotes M7's range in §7g and M8's means in §7h, each labelled |
+| V2 | `decision_log.md` D-51 (confirmation) | "base first hour median 8 min per night (M5a, M5b)". M5a measured 3.6 min (3 nights, 6 runs); 8.0 min is the top of the M5b group-A cell medians (1.6–8.0 min, 6 workers) and the diagnostic's rebuilt base median | **Wording only.** Methodology v1.8 and the PDF quote 3.6 min for M5a. Suggest the team reword the D-51 row's attribution |
+| V3 | `scenario_spec.md` v0.9 line 3; `model_design.md` v0.6 status line | Spec: "L6–L7 wait for calibration" (L6 was built on 10 Nov without calibration, D-59). Model design: G listed as "a proposal, not implemented" (built and reviewed 10 Nov) | **Stale status lines**, open for the owners of those files |
+| V4 | `docs/plans/phase4/plan.md` v2 | Milestone table lists M5 as "Planned"; the M4 text says hashes go in `FROZEN_v2.json` and "60 nights". The M4 note records the change to `FROZEN_v2_L6.json` and 90 folders (base_6 kept as its own frozen nights) as a deviation | **Stale plan text**, open for the plan's owner |
+
+## v1.9 round (27 Nov 2026): M9 and the 27 Nov approvals
+No conflict of substance between methodology v1.9, the decision log through D-67 (D-51 confirmation and D-63 to D-67 approved 27 Nov), `m9_plan_2026-11.md` (FROZEN 26 Nov; hash prefix `0ca50c1a6a65` matches), `m9_results_2026-11-27.md`, `m9_run_record_2026-11.md` and `docs/presentations/final/tests_and_compute.md`. Two smaller points:
+
+| # | Where | What differs | Status |
+|---|---|---|---|
+| V5 | `tests_and_compute.md` §3c, last bullet | "The strict versions of every analysis (all failed-check nights out) give the same conclusions." In M9 the strict version changes two readings: J1 for R3(2) (upper bound −0.06 main, +0.02 strict, so J1 does not hold strictly) and the step R3(2) → R3(0) (−0.9 [−1.8, +0.05] strict, not clearly better) (`m9_results_2026-11-27.md` §3, §4) | **Wording, open for the owner of that file.** Methodology v1.9 §7i and the PDF state both strict differences |
+| V6 | `scenario_methodology.md` v1.8, governing-documents table and Appendix E | Named `model_design.md` **v0.5**; the file is v0.6 draft (10 Nov), as SOURCES.md and the PDF already said | **Settled in v1.9** (both places now say v0.6 draft) |

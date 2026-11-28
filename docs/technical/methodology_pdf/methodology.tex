@@ -78,7 +78,7 @@
 
 \newpagestyle{main}{%
   \setheadrule{0pt}%
-  \sethead{}{}{\sffamily\footnotesize\color{muted}Scenario methodology and simulator contract \textbar{} for methodology v1.7}%
+  \sethead{}{}{\sffamily\footnotesize\color{muted}Scenario methodology and simulator contract \textbar{} for methodology v1.9}%
   \setfoot{}{\sffamily\small\thepage}{}%
 }
 \pagestyle{main}
@@ -133,19 +133,19 @@
 \vspace{0.12in}
 {\sffamily\Large\color{heading} Scenario methodology and simulator contract,\\ explained\par}
 \vspace{0.35in}
-{\large An explanatory companion to the scenario methodology (v1.7), the scenario specification (v0.9) and the model design (v0.6)\par}
+{\large An explanatory companion to the scenario methodology (v1.9), the scenario specification (v0.9) and the model design (v0.6)\par}
 \vspace{0.3in}
 {\sffamily\small
 \begin{tabular}{@{}ll@{}}
-Status & Companion for methodology v1.7. Section~7: verified M0--M3.\\
-Date & 10 November 2026\\
+Status & Companion for methodology v1.9. Section~7: verified M0--M3 and the M4--M9 results.\\
+Date & 27 November 2026\\
 Sources read & Versions and fingerprints in \cref{app:sources}\\
 \end{tabular}\par}
 \vfill
 \begin{callout}[What this document is, and is not]
 This is a \textbf{reading companion}. It explains how one simulated Night Ride evening is built from April 2026's aggregate dashboard, what the simulator must do, and how the van dispatcher scores its plans. It introduces \textbf{no new rule, number or decision}. Every number is quoted from the documents listed in \cref{app:sources}; where they disagree, the decision log wins, then the scenario specification. Points where the sources disagreed while this companion was written, and how the authoritative documents settled them, are listed in \cref{app:gaps}.
 
-Only Section~7 reports simulated outcomes, and only from designed cases: the validation levels L1--L4 and the two-van L5 rehearsal nights. They describe behaviour; nothing here ranks the Lyft rules or says any rule is better. Everywhere else, outcomes are design statements or hand-computed checks.
+Only Section~7 reports simulated outcomes: from designed cases (the validation levels L1--L4 and the two-van L5 rehearsal nights) and, since this version, from the derived five- and six-van L6 nights of milestones M4--M9. The L6 results are differences between policies under frozen criteria; their levels rest on assumed patience, presence and Lyft delay. M9 is exploratory. Nothing here recommends a Lyft rule or a threshold. Everywhere else, outcomes are design statements or hand-computed checks.
 \end{callout}
 \end{titlepage}
 
@@ -165,7 +165,7 @@ Three kinds of statement are easy to confuse in a simulation study, so every imp
 \midrule
 \Assumed & An input rule or behaviour that \emph{we chose}. It is not a measured Hopkins fact. Example: riders' patience follows a placeholder distribution.\\
 \Designed & A small validation case built by hand (levels L1--L4) whose correct answer is known in advance. It checks the machinery, not the research question.\\
-\Simulated & An outcome that \emph{only the simulation produces}: waits, cancellations, no-shows, transfers, completions. In this document such outcomes appear only in Section~7, from a designed validation case.\\
+\Simulated & An outcome that \emph{only the simulation produces}: waits, cancellations, no-shows, transfers, completions. In this document such outcomes appear only in Section~7.\\
 \Evidence & A number read from April 2026's aggregate dashboard, as quoted in the source documents.\\
 \Derived & Arithmetic on April numbers (for example a ratio), resting on stated assumptions.\\
 \bottomrule
@@ -274,7 +274,7 @@ Claims about real nights & Claims about synthetic evenings consistent with April
 The proposal deck itself is kept unchanged as a record.
 
 \subsection{How results will be judged (pointer)}
-The rules for judging results live in the pre-registration (\fn{preregistration_v2.md}). Its decision criteria were approved on 10 November 2026 (\D{50} approval and amendments 1--2, \Accepted); it is frozen when the first main (L6) comparison run starts. In outline (full table in \cref{sec:criteria}):
+The rules for judging results live in the pre-registration (\fn{preregistration_v2.md}). Its decision criteria were approved on 10 November 2026 (\D{50} approval and amendments 1--2, \Accepted); it was frozen on 24 November 2026, before the first L6 comparison run (the M7 power pilot). In outline (full table in \cref{sec:criteria}):
 \begin{itemize}
 \item Rules are compared on \textbf{paired} nights (the same evenings for every rule), and the answer is a \textbf{frontier} of rider outcome against resource use, not a single winner. ``Send everyone to Lyft'' is one end of that frontier, never the answer.
 \item The primary rider outcome is the share of \emph{all} requests not reached by a vehicle (van or Lyft) within \textbf{20 minutes}, counting riders who cancelled as not reached. The 15-minute share is a sensitivity check. Wait percentiles among picked-up riders leave out those who gave up, so they are read beside it.
@@ -802,7 +802,7 @@ A difference between C and the heuristic T measures the search alone only when b
 \toprule
 \textbf{Dispatcher} & \textbf{Definition} & \textbf{Role}\\
 \midrule
-C, route selection & The model above, solved with HiGHS each epoch over a recorded candidate set & Provisionally the held-fixed dispatcher (\D{51}); built and verified on L1--L4\\
+C, route selection & The model above, solved with HiGHS each epoch over a recorded candidate set & The held-fixed dispatcher (\D{51}; confirmation approved 27 Nov, base pattern at 5 and 6 vans); built and verified on L1--L4\\
 T, TransLoc-like & Same model, solved by insertion and local search with a fixed iteration budget & Later robustness variant or development contingency; not built\\
 T$-$ & T without reassignment and/or a 300-s cadence & Baseline-uncertainty variant\\
 G, greedy & Insert each new request at its cheapest position on arrival; never reassign & Floor; robustness check\\
@@ -811,7 +811,7 @@ H, hindsight & Node-arc model with full knowledge of a tiny night & Information 
 \end{tabularx}
 \end{table}
 
-\textbf{Status (\D{51}).} C is \Provisional{}: the team \emph{intends} to hold it fixed in the main Lyft-rule experiments, conditional on a later benchmark showing it fits the time budget on the full workload. It does not claim to reproduce Hopkins' proprietary dispatcher; it shares the published structure (event plus periodic re-planning, reassignment, convex waiting penalty). \textbf{T is a development contingency, never an automatic runtime fallback.} If C proves unsuitable, the team decides whether to change the fixed dispatcher before experiments are frozen.
+\textbf{Status (\D{51}).} C is \Provisional{}: the team \emph{intends} to hold it fixed in the main Lyft-rule experiments, conditional on a later benchmark showing it fits the time budget on the full workload. It does not claim to reproduce Hopkins' proprietary dispatcher; it shares the published structure (event plus periodic re-planning, reassignment, convex waiting penalty). \textbf{T is a development contingency, never an automatic runtime fallback.} If C proves unsuitable, the team decides whether to change the fixed dispatcher before experiments are frozen. \emph{Since then:} M5 found C better than G (\cref{sec:m5}), and the team approved the \D{51} confirmation on 27 November, scoped to the base pattern at five and six vans.
 
 \textbf{The Lyft rule is a separate module.} It runs after each dispatcher solve and reads the board: each open request's request time, party size, assignment state and predicted van pickup. Keeping it separate mirrors Hopkins' human dispatcher, keeps policy apart from algorithm, stays interpretable and needs no price for a Lyft trip. An integrated variant (Lyft as a third option inside the solve, as in Grahn et al.\ 2023) is deferred.
 
@@ -867,10 +867,10 @@ Because these traits are drawn once per request and shared by every rule, a ride
 
 % ================================================================== 7
 \section{Implementation status, provisional assumptions and next milestones}\label{sec:status}
-This section reports what the simulator milestones M0--M3 (22 October and 10 November 2026) built and verified, taken from \fn{scenario_methodology.md} v1.7 §7--§9. It keeps two things apart: what has been \textbf{verified} and what is only \textbf{planned}.
+This section reports what the simulator milestones M0--M3 (22 October and 10 November 2026) built and verified, and what milestones M4--M9 (10--27 November) found, taken from \fn{scenario_methodology.md} v1.9 §7--§9 and the result notes it cites. It keeps three things apart: what has been \textbf{verified}, what was \textbf{tested} under criteria frozen in advance, and what is only \textbf{descriptive or exploratory}.
 
 \begin{callout}[What this section does and does not show]
-Only designed cases have been simulated: the validation levels L1--L4 and the L5 rehearsal nights. The outcomes below are \Simulated{} outcomes of \Designed{} cases, not evidence about the real service. M2 ran every Lyft rule through one designed integration evening, and M3 replayed 30 two-van rehearsal nights under six rules, to check that the pieces work together and to describe variability. \textbf{M3 compares the six rules on two-van rehearsal nights; paired intervals under the approved criteria (\D{50}, \cref{sec:criteria}) are a rehearsal and rank no rule for the study.}
+Up to M3, only designed cases were simulated: the validation levels L1--L4 and the two-van L5 rehearsal nights. Their outcomes check that the pieces work together and describe variability; the L5 paired intervals (\cref{sec:criteria}) are a rehearsal and rank no rule. From M4 on (\cref{sec:m4}--\cref{sec:m9}), the outcomes come from derived five- and six-van L6 nights, under criteria frozen before each run. \textbf{All outcomes are \Simulated{}, not evidence about the real service: levels rest on \Assumed{} patience, presence and Lyft delay, and the differences between policies are the claim.} M8 is a sensitivity analysis, not a test; M9 and the M7 tie reading are exploratory.
 \end{callout}
 
 \subsection{What was built}
@@ -886,7 +886,7 @@ The code lives in \fn{src/sim/}, with settings recorded in \D{52} and its amendm
 \subsection{What was verified}
 \begin{table}[H]
 \centering\small
-\caption[What M0--M1 verified]{What M0--M1 verified (\fn{scenario_methodology.md} v1.7 §7).}\label{tab:verified}
+\caption[What M0--M1 verified]{What M0--M1 verified (\fn{scenario_methodology.md} v1.9 §7).}\label{tab:verified}
 \begin{tabularx}{\textwidth}{@{}P{3.2cm}L@{}}
 \toprule
 \textbf{Check} & \textbf{Result}\\
@@ -1015,7 +1015,7 @@ R014 & 18:38:18 & 18:39:31\\
 
 \subsection{M3: the L5 pilot and the 30-night batch}\label{sec:l5}
 \begin{callout}[What these numbers are]
-Everything in this subsection is a \Simulated{} outcome on \Designed{} rehearsal nights, under provisional assumptions. The nights are \textbf{30 synthetic nights replayed under six rules}, not 180 independent nights. They are \textbf{two-van} rehearsal nights, not the proposed five-van evening (L6), which is designed but not run. They describe behaviour; they do not rank the rules.
+Everything in this subsection is a \Simulated{} outcome on \Designed{} rehearsal nights, under provisional assumptions. The nights are \textbf{30 synthetic nights replayed under six rules}, not 180 independent nights. They are \textbf{two-van} rehearsal nights, not the five-van L6 evenings of \cref{sec:m4}--\cref{sec:m9}. They describe behaviour; they do not rank the rules.
 \end{callout}
 
 \textbf{Design} (\D{56}, \D{57}). L5 is a designed rehearsal level: 30 synthetic one-hour nights, each with 2 vans and 28 requests, 40\% of them in a 10-minute burst, with random patience, presence and Lyft delays. Each night is replayed under all six rules with identical riders and hidden traits. The settings, approved for the pilot and provisional, are:
@@ -1094,14 +1094,14 @@ Two objectives are stated explicitly: service $S$, the share of all requests rea
 \item the empirical trade-off between transfer rules (this analysis);
 \item the decision criteria for choosing a rule (\D{50}, approved 10 November; applied in \cref{sec:criteria}).
 \end{enumerate}
-``Nondominated among six tested rules'' is neither a frontier of all policies nor a recommendation. Because the service measure favours early transfer (mechanism 5 in \cref{sec:l5}), another measure or decision criterion could change the assessment. Paired intervals under the approved criteria follow in \cref{sec:criteria}. Still to come are threshold sweeps to trace curves, calibrated behaviour, and five vans.
+``Nondominated among six tested rules'' is neither a frontier of all policies nor a recommendation. Because the service measure favours early transfer (mechanism 5 in \cref{sec:l5}), another measure or decision criterion could change the assessment. Paired intervals under the approved criteria follow in \cref{sec:criteria}. Five-van results under the approved criteria are in \cref{sec:m7}; threshold sweeps and calibrated behaviour were not done.
 
 \subsection{Decision criteria and the paired-interval rehearsal}\label{sec:criteria}
 The team approved the decision criteria on 10 November 2026 (\D{50} approval and amendments 1--2, \Accepted). The primary measure moved from 15 to 20 minutes, and the dominance rule was rewritten as one sentence, before any 20-minute outcome or dominance result under the new wording had been computed.
 
 \begin{table}[H]
 \centering\small
-\caption[Approved decision criteria]{Approved decision criteria (\fn{preregistration_v2.md} §3--§4; \fn{scenario_methodology.md} v1.7 §7c).}\label{tab:criteria}
+\caption[Approved decision criteria]{Approved decision criteria (\fn{preregistration_v2.md} §3--§4, frozen 24 Nov; methodology v1.9 §7c).}\label{tab:criteria}
 \begin{tabularx}{\textwidth}{@{}P{3.2cm}L@{}}
 \toprule
 \textbf{Item} & \textbf{Approved setting}\\
@@ -1145,6 +1145,246 @@ R3(2) & $-23.1$ [$-26.5$, $-19.6$] & $-7.4$ [$-9.8$, $-5.2$] & $+10.5$ [$+9.8$, 
 \end{itemize}
 It is a check that the machinery works and a description of L5 noise. It ranks no rule for the study and says nothing about the real service.
 
+\subsection{M4: the L6 nights}\label{sec:m4}
+Source: \fn{research_notes/m4_l6_build_2026-11-10.md} (\D{59}, \Accepted, 10 November). The recipe was approved before anything was built: five constant vans (\D{36}), the volume rule of \D{35}, the sixth van on the same requests (\D{37}), 30 replicates per cell, frozen with content hashes.
+
+\begin{table}[H]
+\centering\small
+\caption[The L6 nights]{The L6 nights. The request counts are \Derived{} from April; every hidden trait is \Assumed.}\label{tab:l6cells}
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}P{1.6cm}LP{1.0cm}@{}}
+\toprule
+\textbf{Cell} & \textbf{Nights} & \textbf{Requests per night (18:00 / 19:00 / 20:00)} & \textbf{Vans}\\
+\midrule
+base\_5 & r00--r29 & 64 / 50 / 54 = 168 & 5\\
+base\_6 & r00--r29 & the same requests and hidden traits as base\_5 & 6\\
+high\_5 ($\rho \times 1.3$) & r00--r29 & 83 / 66 / 70 = 219 & 5\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Checks: all five pass} \Designed: hour counts, draws against the recipe, byte-for-byte rebuild, pairing, and the map. One base origin zone (Z03) is 3.0 standard errors below its expected share (5.6\% against 6.7\%); the overall $\chi^2$ ($p \approx 0.15$) does not flag it. It is recorded, not corrected.
+\item \textbf{Fresh nights} r30--r59 (base\_5 and high\_5) were later built by the same builder for M5d and the M7 power pilot.
+\item \textbf{What this does not show.} 168 is a derived, provisional workload, not April demand. The checks compare the nights with the recipe, not with April. Base and high nights with the same number are different nights, so no comparison is paired across patterns (\D{49}).
+\end{itemize}
+
+\subsection{M5: C against a greedy baseline, and two faster versions of C}\label{sec:m5}
+\textbf{Why M5 was widened.} Methodology v1.7 planned M5 as a compute benchmark only. The instructor's open question was whether the MILP beats something simpler. \D{60} (\Accepted, 10 November) added a greedy baseline \textbf{G}: cheapest insertion on arrival, never reassigning, using C's own route evaluator. G has no $K$ cap and refuses R2 and R3, because it gives pending requests no ETA. An independent review found one defect that handicapped G, and it was fixed before any comparison. All M5 runs use the \textbf{first hour} of L6 nights, with vans on duty until the backlog is done. The primary measure is the share of all requests not reached within 20 minutes (\D{50}).
+
+\begin{table}[H]
+\centering\footnotesize
+\caption[The five steps of M5]{The five steps of M5. Each was fixed in a dated, frozen note before it ran. Intervals are 95\% paired bootstrap intervals over nights \Simulated.}\label{tab:m5steps}
+\begin{tabularx}{\textwidth}{@{}P{1.7cm}P{3.0cm}LP{2.9cm}@{}}
+\toprule
+\textbf{Step} & \textbf{Fixed before running} & \textbf{Headline} & \textbf{Reading}\\
+\midrule
+M5a compute & Gate approved with \D{60}; no rider outcome read & C, R0, three base nights twice: median night 3.6 min; 0 of 388 epochs at the node limit; repeats byte-identical & Gate passed: M5b with 30 nights\\
+M5b C vs G & Preregistration frozen 11 Nov; run order \D{61} & Base, 5 vans, R0: C $-$ G $= -6.35$ pp [$-8.65$, $-4.17$], 30 nights & \textbf{C better}\\
+M5c C-F vs C & Preregistration frozen 17 Nov & C-F fixes the drop order of riders aboard. High load: $+2.08$ pp [$+0.50$, $+3.78$], 29 nights; median 15.2 min per night against a 15-min gate & Gate failed; inconclusive. Keep C as tested\\
+Diagnostic & Plan written first; exploratory & Re-plans with a van carrying 6+ parties: 11\% of re-plans, 65\% of C's time & Suggested C-S6\\
+M5d C-S6 vs C & Preregistration frozen 18 Nov; fresh nights r30--r59 & C-S6 fixes the order only in vans with 6+ parties. High load: $+0.12$ pp [$-0.68$, $+0.92$], 30 nights; median 38.2 min (C: 58.0) & Gate failed; non-inferior. A safety valve; \D{51} scope unchanged\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption[M5b: C against G by cell]{M5b: share not reached within 20 minutes, C against G, on first-hour L6 nights \Simulated. Only cell 1 is the test; the other cells are descriptive. Source: \fn{m5b_preview_2026-11-16.md}.}\label{tab:m5b}
+\begin{tabularx}{\textwidth}{@{}Lcccc@{}}
+\toprule
+\textbf{Cell} & \textbf{Nights} & \textbf{C} & \textbf{G} & \textbf{C $-$ G, pp (95\%)}\\
+\midrule
+1 Base, 5 vans (primary) & 30 & 22.3\% & 28.7\% & $-6.35$ [$-8.65$, $-4.17$]\\
+2 Base, 6 vans & 30 & 13.3\% & 17.4\% & $-4.17$ [$-5.68$, $-2.71$]\\
+5 Base, 5 vans, R1(10) & 30 & 22.6\% & 28.3\% & $-5.68$ [$-7.45$, $-3.96$]\\
+4a C re-plans every 60 s & 30 & 22.4\% & 28.7\% & $-6.30$ [$-8.59$, $-4.11$]\\
+4b C re-plans every 300 s & 30 & 22.2\% & 28.7\% & $-6.46$ [$-8.75$, $-4.22$]\\
+3 High load, 5 vans & 26 & 33.8\% & 46.2\% & $-12.47$ [$-14.78$, $-10.10$]\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{What M5 adds, in plain words.}
+\begin{itemize}
+\item Re-planning all open work together (C) reaches about 6 points more requests within 20 minutes than insertion that never revisits a decision (G). The gap looks larger when each van is busier: about 4 points at six vans, 6 at five, 12 at high load. These cells were not compared formally; an exploratory paired check gives gap(5 vans) $-$ gap(6 vans) $= -2.19$ pp [$-4.53$, $+0.21$], so the step from six to five vans is not shown. On the fresh nights of M5d (descriptive), C $-$ G is $-7.60$ pp [$-8.85$, $-6.30$] at base load.
+\item Exact reordering of riders' drop-offs buys about 1--2 points of riders (M5c). Most of C's gain comes from re-planning all open work together: C-F still beats G by about 9.5 points at high load.
+\item C's time grows steeply with riders aboard, not with the MILP: candidate generation takes 97--99.7\% of solve time. One high-load first hour took 23.3~h. Neither faster variant met the 15-minute gate at high load, and neither gate was reinterpreted.
+\item The re-plan interval barely matters, because C also re-plans at every event; the timer only adds re-plans with no new information.
+\item One high-load C run (r26) failed the guardrail-attribution check. It was diagnosed as a defect in the check, the frozen rule was kept, and cell 3 uses 26 nights (\D{62}, \Accepted, 15 November).
+\end{itemize}
+\textbf{What M5 does not show:} whole evenings; anything about the real TransLoc dispatcher, which also re-optimizes, so G is not the status quo; that C is optimal over a night; that C is affordable at high load over a full evening. Levels rest on \Assumed{} patience, presence and Lyft delay; the paired difference is the claim.
+
+\subsection{M6: one full base evening, timed}\label{sec:m6}
+Source: \fn{research_notes/m6_results_2026-11-24.md}. The plan was frozen on 19 November with a sizing rule: if C's median full evening takes at most 30 minutes, a full-evening rule grid is affordable before 1 December. Ten runs: C and G on base\_5 r00--r04, full evenings of 168 requests, R0.
+\begin{itemize}
+\item \textbf{Compute.} C: median \textbf{8.5 min} per full evening (max 17.9), peak memory 1.10~GB, 307--325 re-plans; every one of 1,591 re-plans proven optimal over its candidate set. G: under 1 s. So the frozen rule reads ``affordable''.
+\item \textbf{Outcomes, descriptive only} \Simulated: C reached more riders within 20 minutes than G on all five evenings, by 4--14 points. Five nights with no interval describe full evenings; M5b is the evidence.
+\item \textbf{One failed check (C, r02).} After a van no-show, no drop order kept both riders aboard within the guardrail; the $\Psi$ penalty chose the smaller total excess (196 against 321 passenger-seconds), as designed. One rider then carried more than the check's per-rider allowance (196 s against 193 s). This is a limit of the check, not a dispatch defect.
+\end{itemize}
+
+\subsection{M7: the Lyft-rule grid on full base evenings}\label{sec:m7}
+Source: the M7 result note, \fn{m7_results_2026-11-24.md} (\D{65}, \Accepted, 27 November). The pre-registration and the M7 plan were both frozen on 24 November, before the power pilot. The plan applies the \D{50} criteria unchanged and states its deviations in advance: \textbf{base pattern only}; H1 (burst), H2 (far-trip) and H4 (C against T) are not tested, because those patterns and T were never built; there is no calibration, so levels stay on placeholders.
+
+\textbf{Power pilot.} R0 against R3(2) on ten fresh nights: expected 95\% half-width at 30 nights 1.16 points, against a target of $0.7\delta = 1.4$. So the grid uses 30 nights, mechanically.
+
+\textbf{What ran.} 360 runs: six rules, five and six vans, nights r00--r29, full evenings, C as tested in M5b. Five runs failed the guardrail-attribution check, all with the pattern of M6 r02, so their nights are kept as the plan says; a strict version drops those three nights.
+
+\textbf{H3, the one confirmatory test} (98.3\%). The contrast is the mean over the five transfer rules of $|A - \text{R0}|$ at five vans minus the same at six vans, on the primary share: \textbf{$+2.74$ points [$+2.12$, $+3.42$]}, so H3 is supported: with a sixth van, the Lyft rules matter less. The strict version gives $+2.86$ [$+2.20$, $+3.58$].
+
+\begin{table}[H]
+\centering\small
+\caption[M7: five vans, each rule against R0]{M7, five vans, 30 full base evenings: each rule against R0 \Simulated. Negative means fewer riders missed; 95\% intervals. Levels rest on \Assumed{} inputs. Source: \fn{m7_results_2026-11-24.md} §2.}\label{tab:m7five}
+\begin{tabularx}{\textwidth}{@{}Lccc@{}}
+\toprule
+\textbf{Rule} & \textbf{Not reached in 20 min} & \textbf{Rule $-$ R0, pp} & \textbf{Lyft bookings per 100}\\
+\midrule
+R0 & 23.8\% & (reference) & 0.0\\
+R1(15) & 22.4\% & $-1.4$ [$-2.2$, $-0.7$] & 1.9\\
+R1(10) & 22.4\% & $-1.4$ [$-2.6$, $-0.2$] & 7.6\\
+R1u(10) & 23.8\% & identical to R0 (never fires) & 0.0\\
+R2(15) & 17.5\% & $-6.3$ [$-7.6$, $-5.1$] & 8.8\\
+R3(2) & 15.6\% & $-8.2$ [$-9.6$, $-6.8$] & 12.1\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item \textbf{No rule dominates another at five vans} (frozen rule, $\delta_B = 2$; $\delta_B = 1$ as a sensitivity). All six lie on the frontier: each step R0 $\to$ R1(15) $\to$ R2(15) $\to$ R3(2) buys service with Lyft bookings. R2(15) misses 4.8 points [3.8, 5.9] fewer riders than R1(10), but its extra bookings, $+1.2$ [$+0.3$, $+2.2$] per 100, reach just past the margin, so it does not formally dominate.
+\item \textbf{R1u(10) made no transfer on any night}, at either fleet size. C puts every waiting request into some van's plan within a few minutes, so ``no van assigned for 10 minutes'' never holds. This is a finding about the rule.
+\item \textbf{Six vans} (descriptive): R3(2) misses 1.8 points [1.0, 2.6] fewer riders than R0 for 3.4 more bookings per 100; R2(15) 0.9 [0.2, 1.7] for 2.2; the R1 rules are within the 2-point margin. The sixth van alone lowers the share not reached from 23.8\% to 14.2\%, more than any rule does at five vans.
+\item \textbf{The dominance rule has no tie clause.} At six vans, practically tied rules can each be non-inferior to the other on all three measures and better on one, so each ``dominates'' the other, and the frozen nondominated list is empty. Reading a mutual pair as a tie is exploratory and would be a post-hoc amendment (\cref{sec:open}). The five-van results do not depend on it.
+\item \textbf{Transferred riders often still go unreached:} 28--47\% of them cancel before the Lyft arrives, highest for R1(10) at five vans. This rests on \Assumed{} patience, lag and Lyft delay.
+\item \emph{Exploratory reading, not a test:} transferring by predicted wait (R2, R3) gets more for each booking than transferring by elapsed wait (R1), matching the M2 mechanism.
+\end{itemize}
+\textbf{What M7 does not show:} burst, far-trip or high-load results; H4; calibrated levels; the real TransLoc dispatcher; money; a recommended rule.
+
+\subsection{M8: how sensitive the five-van results are}\label{sec:m8}
+Source: \fn{research_notes/m8_results_2026-11-26.md} (\D{66}, \Accepted, 27 November). This is a \textbf{sensitivity analysis, not a test}: the plan was frozen on 25 November before any run, but written after the M7 results were seen, in answer to Prof.\ Kearsley's review. Each setting moves one \Assumed{} input from every rider's frozen draw (common random numbers): patience $\times\,2/3$ and $\times\,3/2$ (median 12 and 27 min), Lyft delay $\times\,2/3$ and $\times\,3/2$ (median 5.3 and 12 min), and acceptance 80\% and 60\%. Five vans, nights r00--r29, R0 and four transfer rules (R1u(10) dropped, since it never fires): 780 runs. Two readings were fixed in advance: \textbf{(a)} every transfer rule that fires reaches more riders than R0; \textbf{(b)} R2(15) and R3(2) gain more per booking than R1(10).
+
+\begin{table}[H]
+\centering\footnotesize
+\caption[M8: each rule against R0 under each setting]{M8: share not reached within 20 minutes, each rule minus R0, points, 95\% intervals \Simulated. Negative is better. Column (a): does reading (a) hold, and if not, which rules fail it. Source: \fn{m8_results_2026-11-26.md} §2.}\label{tab:m8}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccl@{}}
+\toprule
+\textbf{Setting} & \textbf{R1(10)} & \textbf{R1(15)} & \textbf{R2(15)} & \textbf{R3(2)} & \textbf{(a)}\\
+\midrule
+Base (M7) & $-1.4$ [$-2.6$, $-0.2$] & $-1.4$ [$-2.2$, $-0.7$] & $-6.3$ [$-7.6$, $-5.1$] & $-8.2$ [$-9.6$, $-6.8$] & holds\\
+Patience $\times\,2/3$ & $+0.2$ [$-0.6$, $+1.1$] & $+0.1$ [$-0.4$, $+0.7$] & $-3.2$ [$-4.4$, $-2.1$] & $-4.6$ [$-5.6$, $-3.5$] & no, R1\\
+Patience $\times\,3/2$ & $-3.4$ [$-4.7$, $-2.1$] & $-1.6$ [$-2.4$, $-0.8$] & $-8.9$ [$-10.1$, $-7.7$] & $-11.0$ [$-12.4$, $-9.6$] & holds\\
+Lyft delay $\times\,2/3$ & $-3.3$ [$-4.4$, $-2.2$] & $-1.5$ [$-2.4$, $-0.8$] & $-7.4$ [$-8.8$, $-6.1$] & $-9.4$ [$-10.9$, $-8.0$] & holds\\
+Lyft delay $\times\,3/2$ & $-0.0$ [$-1.1$, $+1.2$] & $-1.4$ [$-2.2$, $-0.6$] & $-4.5$ [$-5.7$, $-3.3$] & $-5.8$ [$-7.0$, $-4.6$] & no, R1(10)\\
+Acceptance 80\% & $-0.8$ [$-2.0$, $+0.5$] & $-1.0$ [$-1.6$, $-0.4$] & $-5.0$ [$-6.3$, $-3.7$] & $-6.5$ [$-7.9$, $-5.1$] & no, R1(10)\\
+Acceptance 60\% & $-0.7$ [$-1.7$, $+0.5$] & $-0.6$ [$-1.3$, $+0.0$] & $-4.3$ [$-5.7$, $-2.9$] & $-6.0$ [$-7.2$, $-4.8$] & no, R1\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{itemize}
+\item \textbf{R2(15) and R3(2) reach more riders than R0 in every setting}, with every upper bound below 0. Reading (a) as frozen holds in 3 of 7 settings, and every failure is an R1 rule.
+\item \textbf{Patience moves the effect most}: for R3(2) the gain is $-8.2$ points at base, $-4.6$ with impatient riders and $-11.0$ with patient ones. Lyft delay and acceptance move it less. Every shift is in the expected direction.
+\item \textbf{Reading (b) holds in all 7 settings.} It compares against R1(10) only, as frozen. R1(15) books rarely, so its gain per booking can be as high as R2(15)'s, on few bookings and with wide intervals.
+\item \textbf{Why the elapsed-wait rules fade:} they transfer riders who have already waited 10 or 15 minutes, so with slower Lyft or less patient riders most transfers arrive too late.
+\end{itemize}
+\textbf{What M8 does not show:} calibrated values; joint changes; busy, far-trip or high-load nights; six vans; real Lyft behaviour; any recommendation. The size of the gain depends on the assumptions; the ranking R3(2) $\ge$ R2(15) $>$ R1 rules held in every setting tried. M9 part J later moved all three together (\cref{sec:m9}).
+
+\subsection{M9: three exploratory follow-ups of the Lyft-rule findings}\label{sec:m9}
+Source: \fn{research_notes/m9_results_2026-11-27.md} and the M9 run record (\D{67}, \Accepted, 27 November). M9 is \textbf{exploratory, not a test}. The user asked for three follow-ups on 26 November, after the first drafts of the final report and deck. The plan was frozen on 26 November before any M9 run, but written after the M7 and M8 results were seen. There is no confirmatory test and no multiplicity adjustment, and nothing here is a recommendation.
+
+\textbf{What ran.} 540 new runs on the base nights r00--r29, full evenings of 168 requests, from 26 November 23:46 to 27 November 03:25 at eight workers (about 28 CPU-hours; G under a minute in all), with no crash. The C runs they are compared with are the M7 and M8 runs, reused. Intervals are 95\% paired bootstraps over nights, as in M7 and M8.
+\begin{itemize}
+\item \textbf{Part G} (300 runs): the greedy dispatcher G with R0, R1(10), R1(15), R2(15) and R3(2), at five and six vans. Does ``act on the predicted wait'' depend on C, and what is re-planning worth in Lyft bookings?
+\item \textbf{Part J} (120 runs): C at five vans with patience $\times\,2/3$ (median 12 min), Lyft delay $\times\,3/2$ (median 12 min) and acceptance 60\%, \emph{together}. R0 is the M8 impatient-rider run, because Lyft delay and acceptance cannot change R0.
+\item \textbf{Part S} (120 runs): C at five vans, base setting, with the thresholds R2(10), R2(20), R3(0) and R3(5), defined exactly as R2(15) and R3(2).
+\end{itemize}
+
+\textbf{How G is paired with the predicted-wait rules.} The frozen engine refuses G with R2 or R3 (\D{60}), because G gives a pending request no tentative ETA. Under G a request is pending only when no van has a feasible insertion for it; under C such a request also has no tentative ETA, so the rule reads it as infinitely late under both dispatchers. Requests G has placed carry their plan ETA, as under C. So the rules read the same kind of board under both. The M9 runner builds the engine with C's constructor and then installs G's solver at run time (a runtime wrapper); no fingerprinted file is edited. A test shows that G with R0 and with R1(10) gives byte-identical event logs with and without the wrapper. \textbf{\D{67} overrides \D{60}'s restriction for M9 only.}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption[M9 part G: the Lyft rules under the greedy dispatcher]{M9 part G: share not reached within 20 minutes, points, 95\% intervals \Simulated. Negative is better. G3: the rule's effect under G minus its effect under C. G4: G with the rule minus C with no Lyft rule. Exploratory. Source: \fn{m9_results_2026-11-27.md} §2a.}\label{tab:m9g}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc@{}}
+\toprule
+\textbf{Vans} & \textbf{Rule} & \textbf{Under G vs G-R0} & \textbf{Per 100} & \textbf{Gain per booking} & \textbf{G3} & \textbf{G4}\\
+\midrule
+5 & R1(10) & $-3.7$ [$-5.1$, $-2.2$] & 10.7 & 0.35 [0.22, 0.47] & $-2.3$ [$-4.0$, $-0.6$] & $+2.9$ [$+1.5$, $+4.4$]\\
+5 & R1(15) & $-1.3$ [$-2.8$, $+0.1$] & 4.6 & 0.28 [$-0.03$, 0.62] & $+0.1$ [$-1.5$, $+1.7$] & $+5.4$ [$+4.0$, $+6.8$]\\
+5 & R2(15) & $\mathbf{-11.5}$ [$-13.0$, $-9.8$] & 11.4 & 1.01 [0.90, 1.12] & $-5.2$ [$-7.2$, $-3.3$] & $\mathbf{-4.8}$ [$-6.2$, $-3.5$]\\
+5 & R3(2) & $\mathbf{-13.7}$ [$-15.5$, $-11.9$] & 14.1 & 0.97 [0.86, 1.08] & $-5.5$ [$-7.7$, $-3.3$] & $\mathbf{-7.0}$ [$-8.3$, $-5.9$]\\
+5 & R0 & & 0 & & & $+6.7$ [$+4.8$, $+8.6$]\\
+\addlinespace
+6 & R1(10) & $-0.5$ [$-1.4$, $+0.2$] & 3.4 & 0.16 [$-0.07$, 0.40] & $-0.9$ [$-2.0$, $+0.3$] & $+2.8$ [$+1.9$, $+3.8$]\\
+6 & R1(15) & $+0.1$ [$-0.7$, $+0.8$] & 0.8 & $-0.12$ [$-1.04$, 0.89] & $-0.0$ [$-0.8$, $+0.8$] & $+3.5$ [$+2.4$, $+4.6$]\\
+6 & R2(15) & $-2.6$ [$-3.7$, $-1.5$] & 3.7 & 0.69 [0.41, 0.97] & $-1.6$ [$-3.1$, $-0.3$] & $+0.8$ [$+0.1$, $+1.6$]\\
+6 & R3(2) & $-4.2$ [$-5.4$, $-2.9$] & 6.2 & 0.67 [0.48, 0.88] & $-2.4$ [$-3.9$, $-1.1$] & $-0.8$ [$-1.7$, $+0.1$]\\
+6 & R0 & & 0 & & & $+3.4$ [$+2.3$, $+4.6$]\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{itemize}
+\item \textbf{G1 and G2 hold} (also in the strict version, 27 nights). At five vans under G, R2(15) and R3(2) each reach more riders than G with R0, and they gain 1.01 and 0.97 points per booking against 0.35 for R1(10).
+\item \textbf{The predicted-wait rules help more under G}: about 5 points more than under C at five vans, about 2 at six. Greedy leaves more riders stranded, so a rule that spots them early has more to fix.
+\item \textbf{Re-planning, priced in Lyft bookings.} At five vans G with no Lyft misses 6.7 points more riders than C with no Lyft. G with R2(15) (11.4 bookings per 100 requests) or R3(2) (14.1) matches C alone; neither R1 rule does, although R1(10) books nearly as much (10.7). At six vans no rule under G matches C alone in the main version; G with R3(2) comes closest, a borderline match in the strict version. C with R3(2) stays ahead of G with R3(2) (15.6\% against 16.8\% not reached, at 12.1 against 14.1 bookings; means, not tested). This prices re-planning on one measure; it is not a cost comparison (\D{45}), and G is a baseline, not TransLoc.
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption[M9 part J: all three assumptions worse at once]{M9 part J: C, five vans, patience $\times\,2/3$, Lyft delay $\times\,3/2$ and acceptance 60\% together \Simulated. Not reached within 20 minutes, rule minus R0, points, 95\%; the shift is from the M7 base. R0 misses 28.9\% (23.8\% at base). Exploratory. Source: \fn{m9_results_2026-11-27.md} §3.}\label{tab:m9j}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\textbf{Rule} & \textbf{Effect vs R0} & \textbf{Shift from base} & \textbf{Per 100} & \textbf{Gain per booking} & \textbf{Cancel after transfer}\\
+\midrule
+R1(10) & $+0.7$ [$-0.1$, $+1.5$] & $+2.1$ [$+0.8$, $+3.5$] & 2.3 & $-0.30$ [$-0.68$, 0.03] & 79.0\%\\
+R1(15) & $+0.2$ [$-0.5$, $+0.8$] & $+1.6$ [$+0.5$, $+2.7$] & 0.4 & $-0.40$ [$-2.21$, 1.17] & 85.7\%\\
+R2(15) & $-0.8$ [$-1.7$, $+0.1$] & $+5.5$ [$+4.1$, $+6.9$] & 3.7 & 0.21 [$-0.04$, 0.46] & 69.2\%\\
+R3(2) & $\mathbf{-1.0}$ [$-2.0$, $-0.06$] & $+7.1$ [$+5.6$, $+8.6$] & 6.1 & 0.17 [0.01, 0.33] & 64.4\%\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Almost all of the Lyft gain disappears.} R3(2) still edges out R0 (upper bound $-0.06$), but not in the strict version (28 nights, upper bound $+0.02$). R2(15) is a tie; the elapsed-wait rules are slightly worse than no Lyft in point estimate, with intervals that contain 0.
+\item \textbf{Roughly additive.} M8's worst single setting left R3(2) at $-4.6$. The joint shift for R3(2), $+7.1$, is close to and slightly below the sum of M8's three single shifts ($+3.6 + 2.4 + 2.2 = +8.2$).
+\item \textbf{Why:} impatient riders give the rules less time, a slow Lyft arrives after more of them have left, and fewer accept. About two thirds of transferred riders cancel before the Lyft arrives, against about 30\% at base. The ranking of the two families survives; the size of the benefit depends on these three uncalibrated behaviours together.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption[M9 part S: the threshold sweep]{M9 part S: C, five vans, base setting, 29 nights (r18 dropped) \Simulated. Top: each threshold against R0. Bottom: each step to the next lower threshold, with the extra riders reached per extra booking (point estimate). 95\% intervals; exploratory. Source: \fn{m9_results_2026-11-27.md} §4.}\label{tab:m9s}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\textbf{Rule} & \textbf{Not reached} & \textbf{Per 100} & \textbf{Effect vs R0}\\
+\midrule
+R0 & 23.7\% & 0 & \\
+R2(20) & 19.9\% & 3.8 & $-3.8$ [$-5.0$, $-2.7$]\\
+R2(15) & 17.6\% & 8.8 & $-6.2$ [$-7.4$, $-4.9$]\\
+R2(10) & 14.7\% & 17.7 & $-9.1$ [$-10.5$, $-7.7$]\\
+R3(5) & 18.2\% & 6.3 & $-5.5$ [$-6.8$, $-4.2$]\\
+R3(2) & 15.7\% & 12.0 & $-8.0$ [$-9.5$, $-6.6$]\\
+R3(0) & 14.5\% & 15.8 & $-9.2$ [$-10.8$, $-7.7$]\\
+\midrule
+\textbf{Step} & \textbf{Change in not reached} & \textbf{Change per 100} & \textbf{Extra riders per booking}\\
+\midrule
+R2(20) $\to$ R2(15) & $-2.3$ [$-3.1$, $-1.6$] & $+5.0$ [$+4.2$, $+5.9$] & 0.47\\
+R2(15) $\to$ R2(10) & $-2.9$ [$-3.6$, $-2.3$] & $+8.8$ [$+8.0$, $+9.7$] & 0.33\\
+R3(5) $\to$ R3(2) & $-2.5$ [$-3.2$, $-1.9$] & $+5.7$ [$+5.0$, $+6.4$] & 0.44\\
+R3(2) $\to$ R3(0) & $-1.2$ [$-2.2$, $-0.3$] & $+3.8$ [$+2.6$, $+5.0$] & 0.32\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Monotone, with diminishing returns.} Every step down reaches more riders and books more Lyft rides; the extra riders reached per extra booking fall from about 0.45 to about 0.33. In the strict version (26 nights) the step R3(2) $\to$ R3(0) is not clearly better ($-0.9$ [$-1.8$, $+0.05$]).
+\item \textbf{The two families trace about the same curve}; R3 reaches slightly more riders at similar bookings, a small difference that was not tested. The frozen thresholds R2(15) and R3(2) sit in the middle of their curves, and nothing marks them as optimal.
+\item \textbf{A cost dial.} No threshold is best on both counts, so choosing one is a decision for the office about Lyft spending, which the study does not model (\D{45}).
+\end{itemize}
+
+\textbf{Failed checks.} 535 runs passed every check. Five failed the guardrail-attribution check; four are explained as the known no-show pattern. \textbf{One is not explained} (part S, R2(20), r18): 289~s over against an unavoidable minimum of 258~s, with two riders aboard. It is the first unexplained case since the M7 rule was written and was not investigated further. Under the frozen plan, night r18 is dropped from part S; parts G and J keep all 30 nights. The strict versions (every night with any failed check out) use 27, 28 and 26 nights; their two differences are stated above.
+
+\textbf{What M9 does not show:} a test of anything; TransLoc's dispatcher; busy, far-trip or high-load nights; six vans for parts J and S; calibrated behaviour; costs; any recommendation or best threshold.
+
 \subsection{A leader--follower reading (possible extension, not implemented)}\label{sec:bilevel}
 One possible extension is to optimize transfer policy while anticipating how the routing dispatcher responds. A bilevel formulation is a modelling choice: a threshold could also be tuned by simulation-based search with the dispatcher treated as a black box. One reading has two decision makers. The \emph{leader} is the policy designer, who chooses rule parameters $\theta$. The \emph{follower} is the routing optimizer, which responds to the requests left after transfers. As a bilevel program:
 \begin{equation}
@@ -1168,17 +1408,18 @@ Any single-level reduction would need specific assumptions and justification, an
 \subsection{Status by item}
 \begin{table}[H]
 \centering\small
-\caption{Status by item after M0--M3 (\fn{scenario_methodology.md} v1.7 §7).}\label{tab:statusitems}
+\caption{Status by item after M0--M9 (\fn{scenario_methodology.md} v1.9 §7).}\label{tab:statusitems}
 \begin{tabularx}{\textwidth}{@{}P{3.6cm}L@{}}
 \toprule
 \textbf{Status} & \textbf{Items}\\
 \midrule
 Implemented and verified & Event engine for L1--L4 events (requests, movement, boarding, drop-offs, curb waits and no-shows, designed cancellations, commitment, periodic re-planning, backlog completion); dispatcher C with pending price A (approved provisionally); the curb-wait convention \D{54}; the Lyft rules all evening on L4 with the full transfer lifecycle (M2); logs, narratives and reports\\
 Implemented, provisional & All \D{52} settings ($K = 3$, $\Psi = 1000$, solver budget, tie rule); presence $p = 0.089$ (L1--L4 do not depend on it); the conventions of \cref{sec:conventions}\\
-Implemented (M3 pilot and batch) & L5 pilot settings in the run configuration (\D{56}); resumable 30-night batch with per-run checks (\D{57}); descriptive trade-off analysis of saved outputs\\
-Implemented (M3 intervals) & Approved decision criteria (\D{50}) applied to the saved L5 batch: paired bootstrap intervals and the dominance rule (\D{58})\\
-Documented only & Pre-registration (criteria approved; frozen at the first L6 comparison run)\\
-Not started & Heuristic T; hindsight H; the L6 and L7 builders; calibration; the M5 benchmark; the experiment grid\\
+Implemented (M3) & L5 pilot settings (\D{56}); the 30-night batch (\D{57}); trade-off analysis; paired intervals and the dominance rule (\D{58})\\
+Implemented (M4--M8) & L6 builder and frozen nights (\cref{sec:m4}); greedy baseline G and the M5 runner; the C-F and C-S6 settings of C (tested, not adopted); full-evening runners for M6--M8; the guardrail-check fix of \D{62}\\
+Implemented (M9) & The M9 runner: the runtime wrapper pairing G with R2 and R3 (\D{67}; no fingerprinted file edited), the joint worst setting and the four sweep thresholds\\
+Frozen and applied & Pre-registration v2 (frozen 24 November; applied in M7 for the base pattern only)\\
+Not started & Heuristic T; hindsight H; the L7 builder and shift ends; calibration; the burst, far-trip and high-load rule grids (H1, H2); C against T (H4)\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1187,55 +1428,85 @@ Not started & Heuristic T; hindsight H; the L6 and L7 builders; calibration; the
 \begin{itemize}
 \item C is optimal \textbf{over its candidate set at each epoch, subject to solver status}; it is not optimal over all routes or over the evening, and it is myopic.
 \item $K = 3$ is a tractability choice for pure Python. It shapes ETAs and pending status, so it is part of the held-fixed dispatcher.
-\item Guardrail excesses can still arise between epochs (after a no-show wait, or where the travel matrix breaks the triangle inequality by up to 12.7~s). None occurred in the L1--L4 runs. In the L5 batch there were 36 excess events (16 distinct requests on 10 nights), all attributed to van no-shows by the batch check (\cref{sec:l5}). Reports must attribute any that occur.
+\item Guardrail excesses can still arise between epochs (after a no-show wait, or where the travel matrix breaks the triangle inequality by up to 12.7~s). None occurred in the L1--L4 runs. In the L5 batch there were 36 excess events (16 distinct requests on 10 nights), all attributed to van no-shows (\cref{sec:l5}). On L6 the attribution check proved too narrow: it failed once in M5b, once in M6, on 5 M7 runs, on 26 M8 runs and on 5 M9 runs, each diagnosed as an unavoidable excess after a van no-show, shared among the riders aboard, except one M9 run (part S, R2(20), r18), which is not explained and whose night was dropped from part S (\cref{sec:m9}).
 \item During an absent rider's curb wait the planner keeps the pickup committed and plans for a possible boarding at expiry (\D{54}, adopted 22 October; planning only, not Hopkins policy).
 \item Shift ends (tapering, L7) are not implemented, and the rule's wording is open.
 \item The off-duty trigger differs between the specification and the code (\cref{sec:shifts}); recorded, not changed.
 \end{itemize}
 
-\subsection{Next milestone and how the work grows}
-\textbf{M3 is complete:} the L5 pilot (\D{56}), the 30-night batch (\D{57}) and the paired-interval rehearsal under the approved criteria (\D{58}, \cref{sec:criteria}). With two vans and placeholder behaviour, it supports no conclusion about the real service.
+\subsection{Where the study stands, and what remains}\label{sec:next}
+\textbf{All planned compute is done.} M4--M9 ran between 10 and 27 November, each under a plan frozen before it ran; M9 was an exploratory follow-up. No further simulation is planned before the final presentation on 1 December. The team approved the \D{51} confirmation and \D{63} to \D{67} on 27 November; what remains is reporting and the few items still open (\cref{sec:open}).
+
+\begin{callout}[The result in five sentences (levels rest on \Assumed{} inputs)]
+\begin{enumerate}
+\item \textbf{Dispatcher.} On first-hour five-van base nights, C reaches 6.35 points [4.17, 8.65] more requests within 20 minutes than a greedy baseline that never revisits a decision (M5b, frozen test). C is not a model of the TransLoc dispatcher.
+\item \textbf{Lyft rules, five vans.} No rule dominates another; the rules trade riders reached against Lyft bookings, from R0 to R3(2) ($-8.2$ points [$-9.6$, $-6.8$] for 12.1 bookings per 100) (M7).
+\item \textbf{Sixth van.} With six vans the Lyft rules matter less (H3, $+2.74$ points [$+2.12$, $+3.42$], 98.3\%), and the sixth van alone does more than any rule at five vans (descriptive).
+\item \textbf{Sensitivity.} R2(15) and R3(2) beat R0 in every setting tried; R1(10) and R1(15) do not; rider patience moves the size of the gain most (M8, not a test).
+\item \textbf{Follow-ups} (M9, exploratory). The predicted-wait finding holds under the greedy dispatcher too, where those rules help more, and greedy plus R2(15) matches C with no Lyft at 11.4 bookings per 100. With impatient riders, a slow Lyft and 60\% acceptance together the Lyft gain nearly vanishes (R3(2) $-1.0$ points [$-2.0$, $-0.06$]; R2(15) a tie). Lower thresholds reach more riders at a falling rate per booking: the threshold is a cost dial the office sets, not one the model settles.
+\end{enumerate}
+\end{callout}
+
+\textbf{What remains before 1 December:} the items still open in \cref{sec:open}; folding M9 into the final report and presentation (under way), labelling every M9 reading exploratory and naming the one unexplained failed check among the limitations; the report and presentation should also put ``levels rest on assumed patience, presence and Lyft delay'' beside every level and call 168 a derived workload; and the M5b final analysis at the 28 November cutoff, which uses the same nights as the preview. Two wording proposals carry over from M7: report R1u(10) as ``never fires under an optimising dispatcher'', and state the Lyft cancellations after transfer in the same sentence as any Lyft-rule statement.
+
+\textbf{Not done, stated as limits:} calibration; the burst and far-trip patterns (H1, H2); high-load full evenings; heuristic T (H4) and hindsight H; a time budget per re-plan for C's compute tail; a full joint sensitivity beyond M9's single joint worst setting, and joint or threshold sensitivity at six vans; the Lyft rules under G on busy nights; the cause of the unexplained M9 check failure; the L7 taper and shift ends.
 
 \begin{table}[H]
 \centering\small
-\caption{Milestones (\fn{scenario_methodology.md} v1.7 §8). M0--M3 are done; the rest is a plan.}\label{tab:milestones}
-\begin{tabularx}{\textwidth}{@{}P{1.6cm}LLP{1.9cm}@{}}
+\caption{Milestones (\fn{scenario_methodology.md} v1.9 §8). All are done.}\label{tab:milestones}
+\begin{tabularx}{\textwidth}{@{}P{1.6cm}LP{3.6cm}@{}}
 \toprule
-\textbf{Milestone} & \textbf{Adds} & \textbf{Shows} & \textbf{State}\\
+\textbf{Milestone} & \textbf{Adds} & \textbf{State}\\
 \midrule
-M0--M1 & Referee; C on L4 under R0 & Exact answer keys; joint optimization on overlapping requests & Done, verified\\
-M2 & The Lyft rules all evening with C on L4 & Transfer bookkeeping through a full evening & Done, verified\\
-M3 & L5, 30 nights $\times$ 6 rules & Pairing, metrics, variability; paired intervals under \D{50} & Done (\D{58})\\
-M4 & The L6 builder, 64 / 50 / 54 (needs go-ahead) & Inputs for the demonstration & Planned\\
-M5 & First hour: 5 vans, 64 requests; benchmark & Whether C fits the budget, confirming or overturning \D{51} & Planned\\
-M6 & The full 168-request, five-van evening & One traced evening, end to end & Planned\\
-M7 & The experiment grid & The research answer & Planned\\
+M0--M1 & Referee; C on L4 under R0 & Done 22 Oct\\
+M2 & The Lyft rules all evening with C on L4 & Done 22 Oct (\D{55})\\
+M3 & L5, 30 nights $\times$ 6 rules; paired intervals & Done 22 Oct, 10 Nov (\D{58})\\
+M4 & L6 nights: base, sixth van, high load & Done 10 Nov (\D{59})\\
+M5 & Compute of C; C against G; C-F and C-S6 against C & Done 10--21 Nov (\D{60}--\D{64})\\
+M6 & One full base evening, timed & Done 21 Nov\\
+M7 & Lyft-rule grid, base pattern, five and six vans & Done 24 Nov (\D{65} approved 27 Nov)\\
+M8 & Sensitivity to patience, Lyft delay and acceptance & Done 26 Nov (\D{66} approved 27 Nov)\\
+M9 & Exploratory follow-ups: rules under G, all three assumptions worse at once, threshold sweep & Done 27 Nov (\D{67} approved 27 Nov)\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Open decisions for the team}
+\subsection{Open decisions for the team}\label{sec:open}
+A decision-log row records a decision only when it says ``Approved''. Running a plan, or recording its outcome, is not approval.
+
+\textbf{Approved by the team on 27 November 2026} (team sign-off, conveyed by the user):
+\begin{itemize}
+\item \textbf{\D{51} confirmation} \Accepted: hold C fixed exactly as tested in M5b, scoped to the base pattern at five and six vans, with high-load full evenings reported as a compute limitation.
+\item \textbf{\D{63}} and \textbf{\D{64}} \Accepted: the M5c outcome (``keep C as tested'') and the M5d outcome (C-S6 a validated safety valve; the \D{51} scope unchanged).
+\item \textbf{\D{65}} and \textbf{\D{66}} \Accepted: M7 as run, with the deviations stated before any run; the M8 record, with reading (a) reported as frozen and the per-rule table.
+\item \textbf{\D{67}} \Accepted: the three exploratory M9 follow-ups as run, including the runtime wrapper that pairs G with R2 and R3 for M9 only.
+\end{itemize}
+
+\textbf{Still open:}
 \begin{enumerate}
-\item The midterm timing is settled: a 30-minute slot, with the presentation planned at about 27 minutes.
-\item Review of the provisional \D{52} settings ($K = 3$, $\Psi$, solver budget, tie rule) and of the proposed conventions \D{46}, \D{47}(2) and \D{48}.
-\item Later, not now: accepting the dashboard status mapping that pins $p \approx 8.9\%$, and the calibration targets.
+\item \textbf{A tie clause for the dominance rule} (\Open): for example, ``if A dominates B and B dominates A, they are equivalent within the margins''. Adopting it now is a post-hoc amendment and must be labelled as one. It is not part of the 27 November approvals.
+\item Review of the provisional \D{52} settings and of the proposed conventions \D{46}, \D{47}(2) and \D{48} (unchanged since v1.7).
+\item Later, not before 1 December: the dashboard status mapping that pins $p \approx 8.9\%$, and calibration targets.
 \end{enumerate}
-Settled on 22 October: the pending price (A, provisionally, \D{53} approval), the curb-wait convention (\D{54}) and the L5 pilot settings (\D{56}). Settled on 10 November: the decision criteria (\D{50} approval and amendments 1--2).
+Settled in v1.8 and earlier: the bookings margin $\delta_B = 2$ per 100 requests (\D{50} amendment 2); the L6 builder (\D{59}); M5 widened to C against G (\D{60}); the M5b run order (\D{61}); keeping the frozen check rule after the r26 failure (\D{62}).
 
 \begin{table}[H]
 \centering\small
-\caption[Items that are provisional, proposed or open]{Items that are provisional, proposed or open in the source documents.}\label{tab:openitems}
+\caption[Items that are provisional, proposed or open]{Items that are provisional, proposed or open in the source documents, with the decisions approved on 27 November.}\label{tab:openitems}
 \begin{tabularx}{\textwidth}{@{}P{4.6cm}LP{3.4cm}@{}}
 \toprule
 \textbf{Item} & \textbf{Current value or state} & \textbf{Status}\\
 \midrule
-Held-fixed van dispatcher (\D{51}) & C, conditional on the M5 benchmark & \Provisional\\
+Held-fixed van dispatcher (\D{51}) & C as tested in M5b; confirmation scoped to base, 5 and 6 vans & \Accepted{} 27 Nov\\
+M5c, M5d outcomes (\D{63}, \D{64}) & keep C as tested; C-S6 a tested safety valve & \Accepted{} 27 Nov\\
+M7, M8 and M9 records (\D{65}--\D{67}) & run and recorded; M9 exploratory & \Accepted{} 27 Nov\\
+Tie clause in the dominance rule & missing; needed at six vans & \Open\\
 Simulator build conventions (\D{46}) & spec §17 & \Proposed\\
 Guardrail convention; solver settings (\D{47}(2), (4)) & no new or increased violation; gap 0, node limit & \Proposed\\
 Candidate rule (\D{52} and amendment) & $K = 3$ new pickups per route; all stops reordered & \Provisional\\
 Pending-price formulation (\D{53}) & A, the default; original and B kept as options & \Provisional\\
 Curb-wait convention (\D{54}) & pickup stays committed; possible boarding at expiry, planning only & \Provisional\\
-L5 pilot settings (\D{56}) & lag 2 min, consent 1.0, $p = 0.089$, in the run configuration & \Provisional\\
+L5 and L6 run settings (\D{56}) & lag 2 min, consent 1.0, $p = 0.089$, in the run configuration & \Provisional\\
 No-show probability $p$ (\D{48}) & $\approx$ 8.9\% per arrival under the mapping & \Proposed\\
 Margins and primary metric (\D{50}) & 2 points / 1 min / 2 per 100; share not reached in 20 min & \Accepted\\
 Request count (\D{35}, \D{36}) & 64 / 50 / 54 = 168 & \Provisional\\
@@ -1322,6 +1593,17 @@ D-52 (am.~5) & 22 Oct & Tie-search robustness: a failed tie re-solve is labelled
 D-56 & 22 Oct & L5 engineering pilot (two runs); L5 settings in the run configuration & Done; settings provisional\\
 D-57 & 22 Oct & L5 30-night batch (180 runs): pipeline verification and variability; descriptive only & Done\\
 D-58 & 10 Nov & L5 paired-interval rehearsal under the approved criteria & Done\\
+D-50 (am.~2) & 10 Nov & Bookings margin $\delta_B$ = 2 per 100 requests & Approved\\
+D-59 & 10 Nov & Go-ahead for the L6 builder (M4) & Approved\\
+D-60 & 10 Nov & M5 widened: compute benchmark of C, then C against greedy G & Approved\\
+D-61 & 11 Nov & M5b run order and fixed-order stopping rule & Approved (user)\\
+D-62 & 15 Nov & M5b r26 check failure: keep the frozen rule; check fixed after M5b & Approved (user); fix done 18 Nov\\
+D-51 (conf.) & 16 Nov & Confirm C as tested, scoped to the base pattern at five and six vans & Approved 27 Nov\\
+D-63 & 17 Nov & M5c: C-F against C before using it for high load & Approved 27 Nov; outcome recorded\\
+D-64 & 18 Nov & M5d: C-S6 against C on fresh nights & Approved 27 Nov; outcome recorded\\
+D-65 & 24 Nov & M7: the Lyft-rule grid on full base evenings, five and six vans & Approved 27 Nov; run and recorded\\
+D-66 & 25 Nov & M8: one-at-a-time sensitivity to patience, Lyft delay and acceptance & Approved 27 Nov; run and recorded\\
+D-67 & 26 Nov & M9: exploratory follow-ups (rules under G via a runtime wrapper, for M9 only; joint worst case; threshold sweep) & Approved 27 Nov; run and recorded\\
 \end{longtable}
 }
 
@@ -1412,8 +1694,12 @@ Off-duty trigger & \textbf{Open:} spec §17.4 and \D{46}(3) list it as a trigger
 \textbf{A last residue, also settled.} \fn{scenario_methodology.md} v1.1 §8 had said that ``a failed solve executes committed work only''\, without the other cases. It now matches \D{52} amendments 2--3: a solve with no plan executes committed work only; one reaching the node budget executes its best plan, labelled feasible, unproven; a solver error, an infeasible model or the wall-clock safety stop ends the run with an error.
 
 
+\textbf{The v1.8 round (26 November).} No conflict of substance was found between methodology v1.8, the decision log through \D{66}, the frozen pre-registration and the M4--M8 notes; every frozen-file fingerprint quoted in the notes matches the file. Four smaller points are recorded in \fn{CONFLICTS.md} and left to their owners: (1) the share of transferred riders who cancel before the Lyft arrives is pooled over riders in the M7 note (47\% for R1(10) at five vans) and averaged over nights in the M8 note (49\%, the same runs); both are right for their definition. (2) The \D{51} confirmation row quotes ``base first hour median 8 min per night (M5a, M5b)''; M5a alone measured 3.6 min on three nights, and 8.0 min is the largest M5b cell median under parallel load. This companion quotes 3.6 min for M5a. (3) The status lines of \fn{scenario_spec.md} v0.9 (``L6--L7 wait for calibration'') and \fn{model_design.md} v0.6 (G ``not implemented'') predate M4 and M5. (4) \fn{docs/plans/phase4/plan.md} v2 still lists M5 as planned, and its M4 text names \fn{FROZEN_v2.json} and 60 nights; the M4 note records the change to \fn{FROZEN_v2_L6.json} and 90 folders as a deviation.
+
+\textbf{The v1.9 round (27 November).} No conflict of substance was found between methodology v1.9, the decision log through \D{67} (with \D{51} confirmation and \D{63} to \D{67} approved on 27 November), the frozen M9 plan, the M9 result note and run record, and the test and compute summary; the M9 plan's fingerprint matches the prefix quoted in the result note. Two smaller points are recorded in \fn{CONFLICTS.md}: (5) the test and compute summary says the strict versions of every analysis give the same conclusions, but in M9 the strict version changes two readings (J1 for R3(2) no longer holds, and the last R3 step is not clearly better); this companion and methodology v1.9 state both. (6) Methodology v1.8 named \fn{model_design.md} v0.5 in two places, while the file is v0.6; corrected in v1.9.
+
 \section{Source documents and versions}\label{app:sources}
-This companion was prepared from the files below, last read on 10 November 2026. The SHA-256 fingerprints identify the exact versions; the full values are in \fn{methodology_pdf/SOURCES.md}.
+This companion was prepared from the files below, last read on 27 November 2026. The SHA-256 fingerprints identify the exact versions; the full values are in \fn{methodology_pdf/SOURCES.md}.
 
 {\small
 \begin{longtable}{@{}P{4.4cm}P{4.2cm}P{4.9cm}@{}}
@@ -1428,17 +1714,27 @@ This companion was prepared from the files below, last read on 10 November 2026.
 \endhead
 \bottomrule
 \endfoot
-\fn{scenario_methodology.md} & v1.7, 10 Nov 2026 & \texttt{f91b3208e0bfa71d}\\
+\fn{scenario_methodology.md} & v1.9, 27 Nov 2026 & \texttt{5e63aeb2e0263730}\\
 \fn{scenario_spec.md} & v0.9, 10 Nov 2026 & \texttt{8be990a62d984b72}\\
 \fn{model_design.md} & v0.6 draft, 10 Nov 2026 & \texttt{8c3f85695e8ca709}\\
-\fn{decision_log.md} & through \D{58}, 10 Nov 2026 & \texttt{a9746f8cc24ff107}\\
-\fn{preregistration_v2.md} & criteria approved 10 Nov 2026 & \texttt{e94a65a5c8fc30d6}\\
+\fn{decision_log.md} & through \D{67}, 27 Nov 2026 & \texttt{6629f79c4fc23e6f}\\
+\fn{preregistration_v2.md} & frozen 24 Nov 2026 & \texttt{34cf70eaab70cdb9}\\
 \fn{outputs/sim/}\newline\fn{L4_R0_M1_reference/}\newline\fn{epochs.jsonl} & M1 run, original price (\cref{tab:plan1815}), read only & \texttt{7b962cc5a96ee9e0}\\
 \fn{outputs/sim/}\newline\fn{d53_experiment/}\newline\fn{d53_comparison.md} & D-53 experiment (\cref{tab:d53}), read only & \texttt{38f11a09deafbc91}\\
 \fn{outputs/sim/}\newline\fn{m2_L4_report.md} & M2 report (\cref{tab:m2,tab:m2step}), read only & \texttt{dbc1e1dc841d5cf2}\\
 \fn{outputs/sim/batch_L5_v1/}\newline\fn{per_night_metrics.csv} & L5 batch (\cref{tab:l5fate,tab:l5desc}), read only & \texttt{1e26c95e1c92defd}\\
 \fn{outputs/sim/batch_L5_v1/}\newline\fn{tradeoff_rule_summary.csv} & \cref{fig:tradeoff}, read only & \texttt{e94a8c0f7588c798}\\
 \fn{outputs/sim/batch_L5_v1/}\newline\fn{intervals/}\newline\fn{pair_intervals.csv} & \cref{tab:intervals}, read only & \texttt{807b1023a2a07d28}\\
+\fn{research_notes/}\newline\fn{m4_l6_build_2026-11-10.md} & \cref{sec:m4} & \texttt{77e61beb5998a8e4}\\
+\fn{research_notes/}\newline\fn{m5a_compute_2026-11-10.md} & \cref{tab:m5steps} & \texttt{acfbae9ae7117d58}\\
+\fn{research_notes/}\newline\fn{m5b_preview_2026-11-16.md} & \cref{tab:m5steps,tab:m5b} & \texttt{0b0e2e99f88cbd2d}\\
+\fn{research_notes/}\newline\fn{m5c_results_2026-11-17.md} & \cref{tab:m5steps} & \texttt{39b90394ddd1efa8}\\
+\fn{research_notes/}\newline\fn{m5c_diagnostic_results_}\newline\fn{2026-11-18.md} & \cref{tab:m5steps} & \texttt{e0c28256e9b122e9}\\
+\fn{research_notes/}\newline\fn{m5d_results_2026-11-21.md} & \cref{tab:m5steps} & \texttt{57a859363b9ab754}\\
+\fn{research_notes/}\newline\fn{m6_results_2026-11-24.md} & \cref{sec:m6} & \texttt{3c725a66a3197e2f}\\
+\fn{research_notes/}\newline\fn{m7_results_2026-11-24.md} & \cref{sec:m7}, \cref{tab:m7five} & \texttt{b4d9ae6aa5cedd8c}\\
+\fn{research_notes/}\newline\fn{m8_results_2026-11-26.md} & \cref{sec:m8}, \cref{tab:m8} & \texttt{fdfab11fb498bbcf}\\
+\fn{research_notes/}\newline\fn{m9_results_2026-11-27.md} & \cref{sec:m9}, \cref{tab:m9g,tab:m9j,tab:m9s} & \texttt{c83caea5f7106793}\\
 \end{longtable}
 }
 
@@ -1450,11 +1746,12 @@ Literature and vendor sources are cited as the source documents cite them; full 
 
 \subsection*{Project documents}
 \begin{itemize}[leftmargin=1.2em]
-\item Team FourSight. \emph{Scenario-design methodology and build contract}, v1.7, 10 Nov 2026 (\fn{scenario_methodology.md}).
+\item Team FourSight. \emph{Scenario-design methodology and build contract}, v1.9, 27 Nov 2026 (\fn{scenario_methodology.md}).
 \item Team FourSight. \emph{Scenario specification}, v0.9, 10 Nov 2026 (\fn{scenario_spec.md}), especially §17, the simulator build contract.
 \item Team FourSight. \emph{Mathematical design and architecture}, v0.6 draft, 10 Nov 2026 (\fn{model_design.md}).
-\item Team FourSight. \emph{Decision log} (plan v2), D-01 to D-57 with the scenario design trail (\fn{decision_log.md}).
-\item Team FourSight. \emph{Pre-registration v2}, draft revised 22 Oct 2026 (\fn{preregistration_v2.md}).
+\item Team FourSight. \emph{Decision log} (plan v2), D-01 to D-67 with the scenario design trail (\fn{decision_log.md}).
+\item Team FourSight. \emph{Pre-registration v2}, criteria approved 10 Nov 2026, frozen 24 Nov 2026 (\fn{preregistration_v2.md}).
+\item Team FourSight. M4--M9 plans, preregistrations, run records and result notes, 10--27 Nov 2026 (\fn{research_notes/m4_*} to \fn{m9_*}).
 \end{itemize}
 
 \subsection*{Literature}
