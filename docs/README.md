@@ -1,58 +1,71 @@
 # Documentation index
 
-Start with the project [README](../README.md). This index lists every document, grouped by purpose. **Status** says whether a document is current, a draft awaiting agreement, or kept for the record.
+Start with the project [README](../README.md). This index lists every document, grouped by purpose. **Status** says whether a document is current, a draft, or kept for the record. Updated 28 Nov 2026.
 
 ## Where we are
 | Document | Status | What it is |
 |---|---|---|
-| [plans/README.md](plans/README.md) | Current | Every phase's plan, with archived versions and change logs. **Phase 3 is v4** (L1–L5 generated; design consolidated 21 Oct); **Phase 4 v1**: simulator M0–M1 done 22 Oct |
-| [plans/phase3/plan.md](plans/phase3/plan.md) | Current | What happens from spec approval to experiments |
+| [../final_package_2026-12-01/](../final_package_2026-12-01/README.md) | **Current (28 Nov)** | Copies of every final deliverable in one folder: deck v0.4, speaking script, Q&A handbook, report draft 4, figures A to H, supporting notes |
+| [plans/README.md](plans/README.md) | Current | Every phase's plan, with archived versions and change logs. Phase 4 (v2) is done through M9; reporting under way |
+| [plans/phase4/log.md](plans/phase4/log.md) | Current | Day-by-day history of the simulator, every run and every reporting round |
+
+## Final presentation and report (1 Dec 2026)
+| Document | Status | What it is |
+|---|---|---|
+| [presentations/final/deck/](presentations/final/deck/README.md) | Draft v0.4 (28 Nov) | Final deck (21 core slides, backups B1 to B20), speaking script, Q&A handbook, number check, review round 2 |
+| [report/final/](report/final/README.md) | Draft 4 (28 Nov) | Final written report (21 pages, ICML style), sources map, reviews, earlier drafts |
+| [presentations/final/tests_and_compute.md](presentations/final/tests_and_compute.md) | Current (28 Nov) | Each test (assumed, varied, showed), the assumptions we could not calibrate, compute per test, failed checks |
+| [presentations/final/figure_notes.md](presentations/final/figure_notes.md) | Current (28 Nov) | What each result figure A to H shows, with its numbers; drawn by `make_result_figures.py` into `figures/` |
+| [presentations/final/design_decisions.md](presentations/final/design_decisions.md) | Current | Why each design choice was made, for the talk and Q&A |
+| [presentations/status/](presentations/status/) | 27 Nov is current | Status-update PDFs for the instructor (17, 26 and 27 Nov) and their builders (older builders archived by date) |
 
 ## Research and design
 | Document | Status | What it is |
 |---|---|---|
-| [technical/research_review.md](technical/research_review.md) | Current (v1.0, 12 Oct) | Critical review of the research direction: what the evidence supports, research questions, Homewood scope, the audit of the 25 assumptions, missing angles, calibration limits |
-| [technical/transloc_operations.md](technical/transloc_operations.md) | Current (v1.1) | How TransLoc OnDemand, the Hopkins dispatchers and the Lyft overflow operate; peer campuses; assumptions register. v1.0 is in [technical/archive/](technical/archive/) |
-| [technical/scenario_methodology.md](technical/scenario_methodology.md) | **Current (v1.6, 23 Oct)** | **Start here for the design:** how the scenarios were built from April aggregates, the system diagram, the objective with a worked example, readiness, the next milestone, and which document governs what |
-| [technical/methodology_pdf/](technical/methodology_pdf/README.md) | Draft (22 Oct) | Explanatory companion PDF of the methodology and simulator contract, for teammates and the professor; not authoritative |
-| [technical/model_design.md](technical/model_design.md) | Draft (v0.5, 22 Oct) | The mathematics: dynamic dial-a-ride with rolling-horizon re-planning, the convex waiting penalty, the ride guardrail, players, the Lyft module, metrics, architecture diagrams |
-| [technical/scenario_spec.md](technical/scenario_spec.md) | **Scope approved 20 Oct; v0.8 (22 Oct) is the build contract**, whose §17 holds proposed and provisional conventions (see the decision log statuses) | Scenario inputs vs policies vs outcomes, Lyft rules, the L1–L7 ladder, experiment matrix, schemas, seeds, validation; **§17 simulator build rules** |
-| [technical/preregistration_v2.md](technical/preregistration_v2.md) | Draft (revised 21 Oct) | Metrics, non-inferiority decision rules and hypotheses; frozen when the first L6 comparison starts |
-| [technical/compute_feasibility.md](technical/compute_feasibility.md) | Draft (v0.1; environment section stale, estimates unverified) | Computing needs, solvers, OSRM portability, reproducibility, a benchmark proposal (not run) |
-| [technical/research_notes/](technical/research_notes/) | Working notes | The research notes behind the 12 Oct review (literature, operations and validity, computing) and the three 21 Oct design-review notes |
+| [technical/scenario_methodology.md](technical/scenario_methodology.md) | **Current (v1.9, 27 Nov)** | **Start here for the design and results:** how the evenings were built from April aggregates, the objective, the build contract, every milestone M0 to M9 (§7 to §7i), what is still open. v1.0 to v1.8 in `technical/archive/` |
+| [technical/methodology_pdf/](technical/methodology_pdf/README.md) | Current (for v1.9, 68 pages) | Explanatory companion PDF of the methodology; not authoritative |
+| [technical/research_notes/](technical/research_notes/) | Working notes, dated | Every plan, preregistration, run record and result note for M4 to M9, plus the October literature, operations and design reviews |
+| [technical/model_design.md](technical/model_design.md) | Draft (v0.6, 10 Nov) | The mathematics: dynamic dial-a-ride with rolling-horizon re-planning, the convex waiting penalty, the ride guardrail, the optimizer C and greedy G (§6.1), the Lyft module, metrics |
+| [technical/scenario_spec.md](technical/scenario_spec.md) | Approved scope; v0.9 (10 Nov) is the build contract | Scenario inputs vs policies vs outcomes, Lyft rules, the L1 to L7 ladder, schemas, seeds, validation; §17 simulator build rules |
+| [technical/preregistration_v2.md](technical/preregistration_v2.md) | **Frozen 24 Nov** (criteria approved 10 Nov) | Metrics, decision rules and hypotheses used by M7; later changes are dated amendments |
+| [technical/research_review.md](technical/research_review.md) | Kept (v1.0, 12 Oct) | Critical review of the research direction: evidence, questions, Homewood scope, the assumption audit, calibration limits |
+| [technical/transloc_operations.md](technical/transloc_operations.md) | Current (v1.1) | How TransLoc OnDemand, the Hopkins dispatchers and the Lyft overflow operate; peer campuses; assumptions register |
+| [technical/compute_feasibility.md](technical/compute_feasibility.md) | Superseded (v0.1, 12 Oct) | Pre-benchmark estimates. Measured compute is in `research_notes/m5a_compute_2026-11-10.md`, `compute_constraints_2026-11-18.md` and `presentations/final/tests_and_compute.md` §3 |
 
 ## Decisions and configuration
 | Document | Status | What it is |
 |---|---|---|
-| [technical/decision_log.md](technical/decision_log.md) | Current | Every decision that sets a number or rule (D-01 to D-51), status changes, **open proposals P-01 to P-12** (not yet decisions), and the report-ready scenario design trail |
+| [technical/decision_log.md](technical/decision_log.md) | Current | Every decision that sets a number or rule (D-01 to D-67; D-51 confirmation and D-63 to D-67 approved 27 Nov), status changes, open proposals P-01 to P-13 |
 | [technical/team_config.v2.json](technical/team_config.v2.json) | Current (v2.1) | Parameter values with evidence labels. Its `simultaneous_event_order` is superseded by `scenario_spec.md` §17.3 |
-| [ai_use_log.md](ai_use_log.md) | Current | AI-use disclosure (tool, purpose, how used, how verified), as the syllabus requires |
+| [ai_use_log.md](ai_use_log.md) | Current | AI-use disclosure (tool, purpose, how used, how verified), as the syllabus requires. Codex use by a teammate is unconfirmed |
 
-## Infrastructure
+## Setup and infrastructure
 | Document | Status | What it is |
 |---|---|---|
+| [onboarding/](onboarding/README.md) | Current (18 Nov) | Step-by-step setup for teammates: prerequisites, data, first simulation, optional OSRM |
 | [technical/osrm_local.md](technical/osrm_local.md) | Current | How to build, run, validate and update the local OSRM routing server; portability limits |
 | [plans/osrm/](plans/osrm/) | Complete | The OSRM workstream's plan, agent prompts and log |
 
 ## Team guide and diagrams
 | Document | Status | What it is |
 |---|---|---|
-| Team Technical Guide (`technical/build_team_guide.py`, PDF in `output/pdf/`) | v2.2 (1 Oct) | The team's plan-of-record guide. It **predates the 12 Oct review**; an update follows spec approval (versioning rule in [technical/guide_changelog.md](technical/guide_changelog.md)) |
-| [technical/architecture/](technical/architecture/README.md) | Partly outdated | The draw.io simulator diagrams and project map. The player pages predate the TransLoc-like baseline; the current architecture is in model_design.md §8 |
+| Team Technical Guide (`technical/build_team_guide.py`, PDF in `output/pdf/`) | v2.2 (1 Oct), not updated | The early plan-of-record guide. It predates the 12 Oct review and the simulator; the methodology (v1.9) replaced it as the design record. Versioning rule in [technical/guide_changelog.md](technical/guide_changelog.md); snapshots in [technical/guide_history/](technical/guide_history/README.md) |
+| [technical/architecture/](technical/architecture/README.md) | Outdated (kept) | The early draw.io simulator diagrams and project map. Not redrawn; the current architecture is in model_design.md §8 and the methodology |
 
-## Kept for the record (paused, not current)
-| Document | Why it is kept |
-|---|---|
-| [technical/scenario_contract.md](technical/scenario_contract.md) | The Phase 3 v1 scenario contract (5 vans, 30 requests, no Lyft). Superseded in draft by scenario_spec.md |
-| [technical/preregistration.md](technical/preregistration.md) | The v1 pre-registration. Replaced by `preregistration_v2.md` |
-| [plans/master/plan_v2_2026-09-29.md](plans/master/plan_v2_2026-09-29.md) | The master plan Phases 0–2 were executed from |
-
-## Midterm (Oct 2026)
-- [presentations/midterm/](presentations/midterm/README.md): draft midterm deck, speaking script and slide-by-slide explanations, built from saved outputs.
+## Midterm (Oct and Nov 2026)
+- [presentations/midterm/](presentations/midterm/README.md): midterm deck drafts; **v0.4** (`v0.4/`) is the deck that was presented.
+- [report/midterm/](report/midterm/README.md): mid-semester written report (2 Nov) and its review.
 
 ## Proposal stage (Sep 2026)
 - [proposal/](proposal/): written proposal (.docx, .tex).
 - [presentations/](presentations/): proposal deck, speaker notes and slide overlay. These describe the original plan (trip-level replay, a greedy-vs-MILP question), which was revised after the data arrived as aggregates only.
+
+## Kept for the record (paused, not current)
+| Document | Why it is kept |
+|---|---|
+| [technical/scenario_contract.md](technical/scenario_contract.md) | The Phase 3 v1 scenario contract (5 vans, 30 requests, no Lyft). Superseded by scenario_spec.md |
+| [technical/preregistration.md](technical/preregistration.md) | The v1 pre-registration. Replaced by `preregistration_v2.md` |
+| [plans/master/plan_v2_2026-09-29.md](plans/master/plan_v2_2026-09-29.md) | The master plan Phases 0 to 2 were executed from |
 
 ## Restricted (not in git)
 `evidence/` holds the chart briefs, insight briefs, the reconciliation ledger, the data-quality scorecard and source snapshots. It derives from the restricted JHU PDF, so it is gitignored. Ask the team.

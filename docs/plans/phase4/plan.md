@@ -1,6 +1,6 @@
 # Phase 4, Simulator and dispatcher: plan (v2, 10 Nov 2026)
 
-**Status:** in progress. M0–M3 done and verified. **D-59 and D-60 approved 10 Nov. M4 done 10 Nov; G built and reviewed 10 Nov; M5a passed 10 Nov (M5b with 30 nights); high-load probe 11 Nov (≈ 2–4 h per night); D-61 run order and stopping rule approved 11 Nov; M5b preregistration frozen 11 Nov; all 300 M5b runs done 15 Nov (299 pass; r26 C check failure handled by D-62); M5b preview analysis 16 Nov: **C better** on the primary measure (−6.35 pp [−8.65, −4.17]); next: team decision on D-51, figure, methodology v1.8, preview to Prof. Kearsley.**
+**Status (updated 28 Nov 2026):** compute done; final reporting. M0–M9 done and verified (milestone table below). D-51 (confirmation) and D-63 to D-67 approved by the team 27 Nov. Final deck v0.4 and final report draft 4 written 28 Nov; next: team read-through and rehearsal for the 1 Dec talk. History of this line and every run: `log.md`.
 
 **Authority.** This plan only sequences the work. What to build is in `docs/technical/scenario_spec.md` v0.9 §17 (build contract) and `docs/technical/model_design.md` v0.6 (G is defined in §6.1); decisions are in `docs/technical/decision_log.md`; the milestone list and its reasons are in `docs/technical/scenario_methodology.md` v1.7 §8.
 
@@ -20,9 +20,11 @@
 | M2 | Lyft rules all evening with C on L4 | **Done 22 Oct** (D-55) |
 | M3 | L5, 30 nights × 6 rules: pairing, metrics, bootstrap CIs, pilot variance | **Done**: batch 22 Oct (D-56, D-57); D-50 approved and paired-interval rehearsal 10 Nov (D-58) |
 | M4 | L6 builder, 64 / 50 / 54 (new scenario generation) | **Done 10 Nov** (D-59; `research_notes/m4_l6_build_2026-11-10.md`) |
-| M5 | First hour, 5 vans, 64 requests: (a) compute benchmark of C; (b) C vs greedy G | **Planned** (below); D-60 approved 10 Nov |
-| M6 | Full 168-request, five-van demonstration | **Prepared and frozen 19 Nov** (plan: `research_notes/m6_plan_2026-11.md`; runner `src/sim/m6.py`); runs after the M5d queues end |
-| M7 | Experiment grid | Not started; no Lyft-rule comparison before then. Expected after the 26 Nov preview |
+| M5 | First hour, 5 vans, 64 requests: (a) compute benchmark of C; (b) C vs greedy G | **Done**: M5a passed 10 Nov; M5b 15–16 Nov (C better, −6.35 pp [−8.65, −4.17]); follow-ons M5c (17 Nov, C-F failed its gate) and M5d (21 Nov, C-S6); D-60 approved 10 Nov; D-63, D-64 approved 27 Nov |
+| M6 | Full 168-request, five-van demonstration | **Prepared and frozen 19 Nov** (plan: `research_notes/m6_plan_2026-11.md`; runner `src/sim/m6.py`); **done 21 Nov** (`research_notes/m6_results_2026-11-24.md`; C median 8.5 min per full evening) |
+| M7 | Experiment grid | **Done 24 Nov** (D-65 approved 27 Nov; plan `research_notes/m7_plan_2026-11.md`, results `research_notes/m7_results_2026-11-24.md`): base pattern, six rules × 5/6 vans, 30 full evenings; H3 supported |
+| M8 | Sensitivity (patience, Lyft delay, acceptance) | **Done 26 Nov** (D-66 approved 27 Nov; `research_notes/m8_results_2026-11-26.md`): 780 runs, 30 nights; R2(15)/R3(2) beat R0 in every setting, R1 rules do not; patience moves the effect most |
+| M9 | Follow-ups: Lyft rules under greedy G; everything worse at once; threshold sweep | **Done 27 Nov** (D-67 approved 27 Nov; `research_notes/m9_results_2026-11-27.md`): 540 runs, exploratory. Predicted-wait rules help more under greedy; G + R2(15) beats C alone at 5 vans (11.4 bookings/100). All three bad assumptions together leave almost no Lyft gain (R3(2) −1.0, R2(15) tie). Thresholds trade riders for bookings with diminishing returns |
 
 Not in Phase 4 scope until decided: heuristic T, hindsight H, calibration, the L7 taper and shift ends, R4(14, 6) (P-13).
 
@@ -137,3 +139,6 @@ Cell 4 holds G fixed because G acts on arrival; its re-plan interval changes not
 - **G's implementation biases the result.** Mitigation: G scores insertions with C's own route evaluator; it gets a hand-checked test and an independent review before any comparison run.
 - **First hour only.** Results are stated for the 18:00–19:00 peak with the backlog finished; whole-evening results wait for M6/M7.
 - **Placeholder behaviour** (patience, presence, Lyft delay are ASSUMED until calibration). This affects C and G equally, but absolute levels are not Hopkins facts.
+
+## After the compute (26 Nov 2026)
+All Phase 4 compute is done (M0–M9). D-51 (confirmation) and D-63 to D-67 were approved by the team on 27 Nov (conveyed by the user). Remaining work is reporting: fold M9 into the report, deck, guide (v1.9) and status PDF, then the team's review before the 1 Dec talk.

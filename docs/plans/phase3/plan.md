@@ -1,6 +1,6 @@
 # Phase 3, Build the world: plan (v4, 21 Oct 2026)
 
-**Status:** in progress.
+**Status:** done (closed 28 Nov 2026 by a status-only note: the open items below were settled in Phase 4; D-51 approved, L6 built at M4 on 10 Nov; L7 and calibration were not done and are reported as limits). Status as of 21 Oct:
 - 3A research: done, and reviewed critically on 12 Oct.
 - 3B scenario definition: **approved 20 Oct** (spec v0.2; decisions D-27–D-32).
 - 3C data generation: **L1–L5 generated 20 Oct** (`data/scenarios/v2/`); L6–L7 after calibration.

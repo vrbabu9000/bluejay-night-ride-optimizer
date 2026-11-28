@@ -49,8 +49,8 @@ Started 17 Nov 2026 at the user's request: "these are very valuable design decis
 - **Why:** any change made after the benchmark (K, cadence, budget) then can't be influenced by which dispatcher looks better.
 
 ## 7. Freeze the criteria before running, and commit them to git (D-60, D-61)
-- **Chose:** a preregistration fixing the measure, margin, bootstrap, seed and stopping rule. It was frozen and committed (`e84f73b`) before the first M5b run.
-- **Why:** the result can't have been tuned after the fact. Git timestamps prove the order.
+- **Chose:** a preregistration fixing the measure, margin, bootstrap, seed and stopping rule. It was frozen before the first M5b run (runs started 11 Nov 02:41 ET) and committed later that morning (`e84f73b`, 10:00 ET).
+- **Why:** the result can't have been tuned after the fact. The proof is the frozen file's SHA-256 (`ed2e7d71c937…`), recorded in all 300 run manifests and identical to the committed file; the runner refused to start without a frozen file. The git timestamp alone does not prove the order (corrected 26 Nov 2026).
 - **Slide idea:** a timeline of freeze → runs → analysis.
 
 ## 8. A fixed-order stopping rule instead of fewer nights or a changed C (D-61)

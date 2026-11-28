@@ -1,0 +1,32 @@
+# Final presentation materials (talk Mon 1 Dec 2026)
+
+Working folder for the final talk. A copy of every deliverable is also in [`final_package_2026-12-01/`](../../../final_package_2026-12-01/README.md) at the repository root; edit the files here, then re-copy.
+
+| Path | What it is |
+|---|---|
+| [`deck/`](deck/README.md) | The deck (draft v0.4, 28 Nov; 21 core slides, backups B1 to B20), speaking script, Q&A handbook, number check, reviews, earlier drafts |
+| [`tests_and_compute.md`](tests_and_compute.md) | Single source for the talk and report: each test (assumed, varied, showed, kind), the assumptions we could not calibrate, compute per test, what was painful, failed checks |
+| [`figure_notes.md`](figure_notes.md) | What each result figure shows, with its numbers and sign convention |
+| [`design_decisions.md`](design_decisions.md) | Why each design choice was made |
+| [`figures/`](figures/) | Result figures A to H (PNG and SVG) |
+| [`make_result_figures.py`](make_result_figures.py) | Draws the figures from saved outputs (`outputs/sim/m5`, `m7`, `m8`, `m9`); asserts every plotted value against the result notes |
+
+## The figures
+| Figure | Shows | Used on slide |
+|---|---|---|
+| A `fig_a_gap_by_condition` | Optimizer minus greedy, by fleet and load (positive = optimizer reaches more) | 11 |
+| B `fig_b_every_night` | The same comparison night by night | B6 |
+| C `fig_c_speed_vs_riders` | Computing time against riders reached for the optimizer and its two speed-ups | 12 |
+| D `fig_d_lyft_rules` | Lyft rules: requests not reached against Lyft bookings, 5 and 6 vans (lower is better) | 13 |
+| E `fig_e_sensitivity` | Each rule's gain over vans only, one assumption moved at a time | 16 |
+| F `fig_f_greedy_vs_optimizer` | Lyft rules under greedy vs the optimizer alone | 14 |
+| G `fig_g_all_at_once` | Each rule's gain at base, impatient riders only, and all three assumptions worse | 17 |
+| H `fig_h_thresholds` | Threshold sweep of the predicted-wait rules (29 evenings) | 18 |
+
+**One sign convention.** Differences are drawn as "more requests reached" (positive = better); levels carry a "lower is better" cue.
+
+## Rebuild (from the repository root)
+```bash
+.venv/bin/python docs/presentations/final/make_result_figures.py
+```
+Pass figure letters (for example `F G H`) to redraw only those. Then rebuild the deck as in [`deck/README.md`](deck/README.md).
