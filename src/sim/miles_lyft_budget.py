@@ -1,4 +1,5 @@
-"""Lyft budget (Phase 2 hard per-night cap), run against Phase 1's R0-R3 baseline.
+"""MP-1 Lyft budget/pacing (design doc Phases 2-5: hard cap, pacing, demand flex, month-spread), run against
+Phase 1's R0-R3 baseline.
 
 Personal, additive-only work (docs/technical/miles_dispatcher_lyft_budget_design.md). Never writes into
 outputs/sim/batch_L5_v1/ and never touches src/sim/batch.py, m5.py or m6.py. Requires the baseline already
