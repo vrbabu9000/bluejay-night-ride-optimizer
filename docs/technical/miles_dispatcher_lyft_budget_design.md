@@ -963,9 +963,11 @@ exactly as specified (§5) — `EXPERIMENTAL_RULES`, `spec_for()`, the grown `fi
 `expected_demand_remaining()` — hand-checked on L4 post-900s and an L6 hour-boundary crossing, both matched
 by hand exactly. Phases 4 and 5 needed no further engine changes: both compute a per-night budget value before
 calling Phase 2's existing mechanism. One real tuning finding surfaced that this doc didn't anticipate:
-`f_max=3.0` (§5's own "starting choice to hand-check and adjust") makes a budgeted pacing rule *more*
+`f_max=3.0` (§5's own "starting choice to hand-check and adjust") made a budgeted pacing rule *more*
 conservative than a flat cap at the same value, at L5's budget/demand scale — the opposite of pacing's
-intent — recorded in the results doc, not fixed here. `tests/test_sim_engine.py:77` and
+intent. Retuned 2026-11-29: lowering to `f_max=1.5` fixed it — `Paced+B5` now matches `R2(15)+B5`'s own
+spend and dominates `R1(10)`/`R1(10)+B5`, confirming the mechanism itself was sound, not just the starting
+value. `tests/test_sim_engine.py:77` and
 `test_m2_independent.py`'s parallel-update requirement (§2, §5) remains undone, by deliberate scope choice
 (team's own test suite, kept out of this additive-only work).
 

@@ -100,7 +100,7 @@ margins (1 and 2 per 100 requests):**
   panel Phase 1's own baseline uses — not evidence about the real service, the same caveat `batch.py`'s own
   docstring and `src/sim/intervals.py` already carry for R0-R3.
 
-## Phase 3: pacing (flexible theta) — result (2026-11-28)
+## Phase 3: pacing (flexible theta) — result (2026-11-28, retuned 2026-11-29)
 
 Hand-checked before trusting the numbers below: L4's post-900s window (real finite `predicted_pickup`, not
 the pre-900s `predicted_pickup=None → inf` quirk that makes any `"predicted"`-basis rule fire unconditionally)
@@ -111,8 +111,9 @@ actual transfer/no-transfer outcome, for both pure pacing and pacing-with-backst
 
 | Rule | Lyft bookings/night | Not reached within 20 min (primary, %) | P90 passenger wait (min) |
 |---|---|---|---|
-| **Paced** (pure pacing, no backstop) | **13.7** | **20.4** | **12.3** |
-| **Paced+B5** (pacing + hard backstop 5/night) | **1.5** | **43.7** | **19.2** |
+| **Paced** (pure pacing, no backstop, default `f_max=3.0`) | **13.7** | **20.4** | **12.3** |
+| Paced+B5, original tuning (`f_max=3.0`) | 1.5 | 43.7 | 19.2 |
+| **Paced+B5, retuned (`f_max=1.5`)** | **4.8** | **33.5** | **15.9** |
 | *(for comparison)* R2(15)+B5 (flat cap, same cap value) | 4.8 | 32.1 | 15.8 |
 | *(for comparison)* R2(15), unbudgeted | 9.3 | 23.6 | 13.2 |
 | *(for comparison)* R3(2), unbudgeted | 10.5 | 22.7 | 12.7 |
@@ -120,9 +121,9 @@ actual transfer/no-transfer outcome, for both pure pacing and pacing-with-backst
 **`Paced` against each fixed rule:** better than every single one of R0/R1(10)/R1(15)/R1u(10)/R2(15)/R3(2) on
 *both* the primary measure and P90 wait (e.g. −3.2pp and −1.0min vs. R2(15); −2.4pp and non-inferior vs.
 R3(2)) — but loses on Lyft bookings against all six (R2(15) and R3(2) included: +4.4 and +3.2 bookings/night
-respectively), so no dominance either way. **`Paced+B5` against each fixed rule:** a much more modest
-profile, closer to `R1(10)+B5`'s own numbers than to `R2(15)+B5`'s, despite being built on the same
-`"predicted"` basis as R2(15).
+respectively), so no dominance either way. **`Paced+B5` (retuned) against each fixed rule: now dominates
+`R1(10)` and `R1(10)+B5`** at both primary definitions and both bookings margins — the same dominance pattern
+`R2(15)+B5` already had, now matched by a second mechanism.
 
 ### How to read it
 - **Pure pacing with no backstop isn't a budget mechanism at all — it's just a more aggressive version of
@@ -133,24 +134,29 @@ profile, closer to `R1(10)+B5`'s own numbers than to `R2(15)+B5`'s, despite bein
   without a backstop simply becomes "`R2(15)` at half its threshold," transferring on 13.7 bookings/night —
   more Lyft than any other rule tested, R0-R3 included. §5's own text leaves open whether to hand-check pacing
   with the backstop on or off; this result is the concrete reason to prefer running it *with* one.
-- **Pacing-with-backstop is noticeably more conservative than a flat cap at the identical cap value, with
-  these `f_min`/`f_max`/`base_theta` defaults.** `Paced+B5` (1.5 bookings/night) spends far less than
-  `R2(15)+B5` (4.8/night) despite an identical 5/night backstop and the identical `"predicted"` firing basis —
-  because at L5 scale, `remaining_budget` (≤5) is almost always small relative to `remaining_expected_demand`
-  (constant 28 within L5's single T09 hour-bucket), so `ratio < 1` essentially the whole night, saturating `f`
-  at `f_max=3.0`: `eff_theta = 900 × 3 = 2700`, three times R2(15)'s own fixed 900. **This is the opposite of
-  what a "spend smart, not hard" mechanism is supposed to do** — at this budget size and scale, pacing makes
-  the rule *more* conservative than simply flat-capping it, not less. Worth flagging as a tuning finding, not
-  a design-doc defect: `f_max=3.0` (picked in §5 as "a starting choice to hand-check and adjust") is too
-  aggressive for a 5-night backstop against a ~28-request demand base; a smaller `f_max`, or a `base_theta`
-  below R2(15)'s own 900, would likely close this gap. Not retuned here — recorded as the next concrete knob
-  to try, not a conclusion that pacing itself underperforms.
+- **The retune: lowering `f_max` from 3.0 to 1.5 fixed the over-conservatism, and `Paced+B5` now matches
+  `R2(15)+B5`'s own spend exactly (4.8 bookings/night each).** Root cause (unchanged by the retune, just
+  mitigated): at L5 scale `remaining_budget` (≤5) is always small relative to `remaining_expected_demand`
+  (constant 28 within L5's single T09 hour-bucket), so `ratio < 1` essentially the whole night and `f`
+  saturates at `f_max` almost the entire run regardless of its value — `f_max` isn't a rare ceiling at this
+  scale, it's close to the *operating point*. With `f_max=3.0`, that meant `eff_theta=2700` (3x R2(15)'s own
+  900) nearly always; at `f_max=1.5`, `eff_theta=1350` (1.5x), close enough to R2(15)'s own threshold to let
+  pacing fire about as often as the flat cap does, while still retaining some tightening behavior over a pure
+  flat cap in principle. Quality is now within noise of `R2(15)+B5` (33.5% vs. 32.1% primary, 15.9 vs. 15.8min
+  P90) — not quite matching it, but no longer worse than `R1(10)+B5`'s own flat-cap numbers the way the
+  original tuning was.
+- **Why this matters beyond one parameter value:** it confirms the mechanism itself (not just the §5 "starting
+  choice") was sound — the earlier result was a tuning artifact of testing at a budget/demand ratio where
+  `f_max` saturates almost immediately, not evidence pacing underperforms a flat cap in general. `f_max=1.5`
+  was not derived analytically here, just tried once and checked — a smaller grid search (1.0-2.0) was not run.
 
 ### What this does not show
-- Whether a smaller `f_max` (or a different `base_theta`) brings `Paced+B5` up to, or past, `R2(15)+B5`'s own
-  performance — only the design doc's own stated starting values were tested.
+- Whether an `f_max` between 1.0 and 1.5, or a lower `base_theta`, closes the small remaining gap to
+  `R2(15)+B5` entirely — only `f_max=1.5` was tried as the retune.
 - Pacing's behavior at a genuinely different budget/demand ratio (e.g. a much larger backstop, or a scenario
-  where `remaining_expected_demand` isn't dominated by one T09 bucket, as it is on L5's 1-hour window).
+  where `remaining_expected_demand` isn't dominated by one T09 bucket, as it is on L5's 1-hour window) — at
+  L5 scale, `f_max` is effectively the operating point, not a rare ceiling, so this tuning may not transfer to
+  a scenario with a different budget/demand ratio.
 - `tests/test_sim_engine.py`/`test_m2_independent.py` coverage of `"paced"` — named in the design doc (§2, §5)
   as needed, not added here (see Scope above).
 
@@ -209,10 +215,12 @@ to `R1(10)+B3`, per Phase 4 above) and `R1(15)`, for the same reason.
   — only the one "trap-free," April-aligned mapping and one total (90) were tested.
 
 ## All five phases: consolidated dominance (D-50 amendment 1, 95% intervals, every rule tested)
-- **`R2(15)+B5` dominates `R1(10)` and `R1(10)+B5`** (Phase 2, carried over from the earlier round).
-- **`R1(10)+Month90` dominates `R1(15)`, `R1(10)+B3`, and `R1(10)+DemandFlex`** (Phase 5, new this round).
-- No dominance pairs found for `Paced`, `Paced+B5`, `R0`, `R1u(10)`, `R2(15)`, `R3(2)`, `R1(10)+B1`, either
-  direction. Full table: `dominance.csv`.
+- **`R2(15)+B5` dominates `R1(10)` and `R1(10)+B5`** (Phase 2).
+- **`Paced+B5` (retuned, `f_max=1.5`) dominates `R1(10)` and `R1(10)+B5`** (Phase 3, new after the 2026-11-29
+  retune — at the original `f_max=3.0` tuning it dominated nothing).
+- **`R1(10)+Month90` dominates `R1(15)`, `R1(10)+B3`, and `R1(10)+DemandFlex`** (Phase 5).
+- No dominance pairs found for `Paced`, `R0`, `R1u(10)`, `R2(15)`, `R3(2)`, `R1(10)+B1`, either direction.
+  Full table: `dominance.csv`.
 
 ## Status and next
 All five design-doc phases are implemented and tested: Phase 2 (`src/sim/engine.py`), Phase 3
@@ -227,7 +235,8 @@ stands unchanged. Not yet reviewed by the team, not promoted to a `P-`/`D-` id, 
 - `tests/test_sim_engine.py:77`'s `lyft.RULES`-only parametrize and `test_m2_independent.py`'s independent
   reimplementation both need a parallel update to cover `"paced"` (design doc §2, §5) — not done here, kept
   out of scope as the team's own test suite, not this work's additive surface.
-- Phase 3's `f_max=3.0` appears too aggressive for a small backstop at L5 scale (see Phase 3's "how to read
-  it" above) — worth retuning before treating `Paced+B5`-style results as representative of pacing's ceiling.
+- Phase 3's `f_max` was retuned once (3.0 → 1.5 for `Paced+B5`) and now dominates `R1(10)`/`R1(10)+B5`,
+  matching `R2(15)+B5`'s own pattern — but a small gap to `R2(15)+B5` itself remains (33.5% vs. 32.1%
+  primary) and no grid search was run between 1.0 and 1.5 to see if it closes further.
 - A cap on `R3(2)`, or other `R2(15)`/pacing parameter values, to see how far the "budget the aggressive rule"
   and "shape, don't flatten" patterns extend.

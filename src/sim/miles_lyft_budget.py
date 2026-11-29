@@ -39,11 +39,14 @@ BUDGET_RULES = {
     "R2(15)+B5": ("R2(15)", 5),
 }
 
-# Phase 3 (design doc §5): tag -> ("paced", fixed hard backstop or None for pure pacing, no backstop).
-# base_theta=900 and f_min/f_max=0.5/3.0 are lyft.py's own defaults (§5's "starting choice to hand-check").
+# Phase 3 (design doc §5): tag -> ("paced", fixed hard backstop or None for pure pacing, pace_f_max override or
+# None for lyft.py's own default (3.0)). At L5 scale remaining_budget/remaining_expected_demand stays ~5/28=0.18
+# all night (demand constant within L5's single T09 hour-bucket), so f=1/ratio~5.6 saturates at whatever f_max
+# is set to the whole night regardless — f_max=3.0 made Paced+B5 more conservative than a flat cap at the same
+# budget (eff_theta=2700 vs R2(15)'s 900). Retuned f_max=1.5 (eff_theta=1350, half the inflation) for Paced+B5.
 PACED_RULES = {
-    "Paced": ("paced", None),      # pure pacing: Policy.lyft_budget left None, per §5's explicitly-open choice
-    "Paced+B5": ("paced", 5),      # pacing plus Phase 2's hard backstop at 5/night
+    "Paced": ("paced", None, None),         # pure pacing: lyft_budget=None, f_max irrelevant (ratio=inf saturates f_min)
+    "Paced+B5": ("paced", 5, 1.5),          # pacing plus Phase 2's hard backstop at 5/night, retuned f_max
 }
 
 # Phase 5 (design doc §7): tag -> (base rule, one monthly total spread over L5's 30 nights by T07 weekday weight).
@@ -58,8 +61,7 @@ MONTH_RULES = {"R1(10)+Month90": ("R1(10)", 90)}   # tag -> (base rule, monthly_
 # fixed number every night — this is expected to reproduce R1(10)+B3's flat cap exactly, not a bug.
 PHASE4_RULES = {"R1(10)+DemandFlex": ("R1(10)", 3 / 28)}
 
-BUDGET_LIKE_RULES = {**BUDGET_RULES, **PACED_RULES}   # same fixed-or-None cap every night
-ALL_RULES = BASELINE_RULES + list(BUDGET_LIKE_RULES) + list(MONTH_RULES) + list(PHASE4_RULES)
+ALL_RULES = BASELINE_RULES + list(BUDGET_RULES) + list(PACED_RULES) + list(MONTH_RULES) + list(PHASE4_RULES)
 
 
 def night_weekday(night_idx):
@@ -75,7 +77,7 @@ def run_dir(night, rule):
     return (BASELINE_BATCH if rule in BASELINE_RULES else OUT_DIR) / night / rule_tag(rule)
 
 
-def run_one(night, tag, base_rule, budget):
+def run_one(night, tag, base_rule, budget, pace_f_max=None):
     level = f"L5/{night}"
     final = run_dir(night, tag)
     tmp = final.with_name(final.name + ".tmp")
@@ -85,6 +87,8 @@ def run_one(night, tag, base_rule, budget):
     m = scen.params["travel_multiplier"]
     travel = inputs.Travel(m, m)
     pol = dataclasses.replace(policy_for(scen, base_rule), lyft_budget=budget)
+    if pace_f_max is not None:
+        pol = dataclasses.replace(pol, pace_f_max=pace_f_max)
     eng = E.Engine(scen, travel, pol)
     t0 = time.perf_counter()
     eng.run()
@@ -107,11 +111,11 @@ def run_one(night, tag, base_rule, budget):
     return met, man
 
 
-def _run_if_needed(night, tag, base_rule, budget):
+def _run_if_needed(night, tag, base_rule, budget, pace_f_max=None):
     d = run_dir(night, tag)
     if (d / "manifest.json").exists():
         return
-    met, man = run_one(night, tag, base_rule, budget)
+    met, man = run_one(night, tag, base_rule, budget, pace_f_max)
     rem = man["lyft_remaining_at_end"]
     if rem is not None and rem < 0:
         raise SystemExit(f"{night} {tag}: _lyft_remaining went negative ({rem})")
@@ -121,9 +125,12 @@ def _run_if_needed(night, tag, base_rule, budget):
 
 def cmd_run():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for tag, (base_rule, budget) in BUDGET_LIKE_RULES.items():          # Phase 2 + Phase 3: same cap every night
+    for tag, (base_rule, budget) in BUDGET_RULES.items():                # Phase 2: same cap every night
         for night in NIGHTS:
             _run_if_needed(night, tag, base_rule, budget)
+    for tag, (base_rule, budget, f_max) in PACED_RULES.items():          # Phase 3: pacing, optional f_max override
+        for night in NIGHTS:
+            _run_if_needed(night, tag, base_rule, budget, f_max)
     for tag, (base_rule, monthly_total) in MONTH_RULES.items():         # Phase 5: T07-weighted per-night split
         for i, night in enumerate(NIGHTS):
             _run_if_needed(night, tag, base_rule, month_budget_for_night(i, monthly_total))
@@ -191,8 +198,9 @@ def fmt(r):
 def report(d, iv, dom):
     g = d.groupby("rule")
     budget_desc = "; ".join(f"`{tag}` ({base} capped at {budget}/night)" for tag, (base, budget) in BUDGET_RULES.items())
-    paced_desc = "; ".join(f"`{tag}` ({'pure pacing, no backstop' if b is None else f'pacing + hard backstop {b}/night'})"
-                           for tag, (_, b) in PACED_RULES.items())
+    paced_desc = "; ".join(f"`{tag}` ({'pure pacing, no backstop' if b is None else f'pacing + hard backstop {b}/night'}"
+                           f"{f', f_max={fm}' if fm is not None else ''})"
+                           for tag, (_, b, fm) in PACED_RULES.items())
     month_desc = "; ".join(f"`{tag}` ({base}, monthly total {total} split by T07 weekday weight, r00=Apr 1 2026)"
                            for tag, (base, total) in MONTH_RULES.items())
     phase4_desc = "; ".join(f"`{tag}` ({base}, cap = round({rate:.4f} x that night's actual request count))"
