@@ -41,6 +41,27 @@ existing `test_sim_engine.py` suite (32/32) was re-run after every engine/lyft e
 | `R1(10)+DemandFlex` | 4 | R1(10) | cap = round(3/28 × that night's actual request count) |
 | `R1(10)+Month90` | 5 | R1(10) | cap = round(90 × T07 weekday rate / 10,821), per night |
 
+## Headline comparison: predictive vs. wait-based, same budget cap
+
+The motivating question behind this whole thread: given a fixed Lyft budget per night, does assigning Lyft
+*predictively* (send it the moment the shuttle's ETA says it'll be late, `R2(15)`'s "predicted" basis) beat
+real TransLoc's strategy of assigning Lyft only *after* a rider has already waited too long (`R1(10)`'s
+"elapsed" basis) — when both are capped at the same number of Lyfts per night?
+
+| Rule | Basis | Cap | Lyft bookings/night | Not reached in 20 min | P90 passenger wait |
+|---|---|---|---|---|---|
+| `R1(10)+B5` | wait-based (elapsed time) | 5/night | 4.6 | 41.1% | 18.2 min |
+| `R2(15)+B5` | predictive (ETA-based) | 5/night | 4.8 | 32.1% | 15.8 min |
+| `Paced+B5` | predictive, pacing | 5/night | 4.8 | 33.5% | 15.9 min |
+
+**Yes.** At an identical cap, both predictive variants spend about the same (or marginally more) Lyft than
+the wait-based rule, yet cut the share of riders not reached within 20 minutes by roughly 8-9 percentage
+points and cut P90 wait by ~2.4 minutes. Confirmed statistically, not just by the means: `R2(15)+B5` and
+`Paced+B5` both **dominate** `R1(10)+B5` (D-50 amendment 1, 95% intervals, both bookings margins) — strictly
+better on service, non-inferior on spend. The budget constraint doesn't erase predictive assignment's
+advantage over TransLoc's real wait-then-assign strategy; it holds under an equal-spend comparison. Detail
+and caveats for each rule in Phase 2 and Phase 3 below.
+
 ## Phase 2: hard per-night cap — result (28 Nov 2026, extended 2026-11-28)
 
 | Rule | Lyft bookings/night | Not reached within 20 min (primary, %) | Not reached within 15 min (sensitivity, %) | P90 passenger wait (min) |
@@ -181,14 +202,23 @@ scale. A scenario with real per-night volume variation (none exists in this code
 April 1, 2026, a Wednesday), giving each night a cap of 2 (Sun), 3 (Mon/Tue/Wed/Thu/Sat) or 4 (Fri) — the
 same *average* (3/night) as the flat `R1(10)+B3`, just shaped instead of flat.
 
-| Rule | Lyft bookings/night | Not reached within 20 min (primary, %) | P90 passenger wait (min) |
-|---|---|---|---|
-| `R1(10)+B3` (flat cap, 3/night every night) | 2.7 | 42.4 | 18.8 |
-| **`R1(10)+Month90` (shaped, 2-4/night by weekday)** | **2.7** | **42.3** | **18.5** |
+| Rule | Lyft bookings/night | Not reached within 20 min (primary, %) | P90 passenger wait (min) | Mean of per-night median wait (min) |
+|---|---|---|---|---|
+| `R1(10)+B3` (flat cap, 3/night every night) | 2.7 | 42.4 | 18.8 | 8.85 |
+| **`R1(10)+Month90` (shaped, 2-4/night by weekday)** | **2.7** | **42.3** | **18.5** | 8.95 |
 
 **Dominance: `R1(10)+Month90` dominates `R1(10)+B3`** — its own flat-cap twin, same average spend — at both
 primary definitions and both bookings margins. It also dominates `R1(10)+DemandFlex` (statistically identical
 to `R1(10)+B3`, per Phase 4 above) and `R1(15)`, for the same reason.
+
+**Nuance: the win is in the tail, not the typical rider.** D-50's own dominance definition only checks the
+primary share and P90 wait (both improve here), not a median/typical-wait measure. Checked separately: the
+mean of each night's *median* passenger wait is actually marginally *worse* under `Month90` (8.95 vs. 8.85
+min) — a ~0.1min difference, likely within noise, but real and in the opposite direction. So "shaping beats
+flattening" means trading a slightly worse typical wait for a meaningfully better worst-case tail (P90, and
+the 20-minute threshold the primary measure tracks), not an unambiguous improvement on every measure. That's
+consistent with the mechanism: giving Friday/Saturday more room helps those nights' worst cases, while
+Sunday's reduced cap very slightly worsens its typical case.
 
 ### How to read it
 - **The headline finding of this round: shaping the same total budget by weekday beats spreading it flat.**
