@@ -954,9 +954,20 @@ by round 21.
 **Pattern worth keeping in mind:** rounds 11, 16, 18→19, and 20 each showed a round that read as thorough or
 reported "clean" still missed something a subsequent skeptical round found — residue has kept surfacing at a
 low but nonzero rate even past round 18's and 20's confident verdicts. Round 21's own findings were a stale
-header date and an unexplained table-flooring choice — both cosmetic, but real. No code written yet. Next
-action is Phase 1's baseline batch run (unaffected by any fix above — it uses `batch.py` unmodified), followed
-by Phase 2's implementation.
+header date and an unexplained table-flooring choice — both cosmetic, but real.
+
+**Built, 2026-11-28: all five phases are now implemented and tested.** Results:
+`docs/technical/research_notes/miles_lyft_budget_results.md`. Phase 1 baseline ran via `batch.py` unmodified.
+Phase 2 landed in `engine.py` exactly as specified (§4); hand-checked on L4. Phase 3 landed in `lyft.py`
+exactly as specified (§5) — `EXPERIMENTAL_RULES`, `spec_for()`, the grown `fires()` signature, `pace_theta()`,
+`expected_demand_remaining()` — hand-checked on L4 post-900s and an L6 hour-boundary crossing, both matched
+by hand exactly. Phases 4 and 5 needed no further engine changes: both compute a per-night budget value before
+calling Phase 2's existing mechanism. One real tuning finding surfaced that this doc didn't anticipate:
+`f_max=3.0` (§5's own "starting choice to hand-check and adjust") makes a budgeted pacing rule *more*
+conservative than a flat cap at the same value, at L5's budget/demand scale — the opposite of pacing's
+intent — recorded in the results doc, not fixed here. `tests/test_sim_engine.py:77` and
+`test_m2_independent.py`'s parallel-update requirement (§2, §5) remains undone, by deliberate scope choice
+(team's own test suite, kept out of this additive-only work).
 
 **A recurring environment fault, not a document issue:** twice this session (rounds 14 and 16), an OS-level
 file-permission fault blocked reads of most of `src/sim/*.py` and even `git status` itself, for both a review

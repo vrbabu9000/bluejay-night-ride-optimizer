@@ -29,18 +29,49 @@ from .run import OUT, policy_for, rule_tag
 
 OUT_DIR = OUT / "miles_lyft_budget_v1"
 BASELINE_RULES = ["R0", "R1(10)", "R1(15)", "R1u(10)", "R2(15)", "R3(2)"]
-# tag -> (base rule whose fires() basis is reused, per-night cap on Lyft transfers)
+
+# Phase 2 (design doc §4): tag -> (base rule whose fires() basis is reused, fixed per-night cap)
 BUDGET_RULES = {
     "R1(10)+B3": ("R1(10)", 3),
     "R1(10)+B1": ("R1(10)", 1),
     "R1(10)+B5": ("R1(10)", 5),
     "R2(15)+B5": ("R2(15)", 5),
 }
-ALL_RULES = BASELINE_RULES + list(BUDGET_RULES)
+
+# Phase 3 (design doc §5): tag -> ("paced", fixed hard backstop or None for pure pacing, no backstop).
+# base_theta=900 and f_min/f_max=0.5/3.0 are lyft.py's own defaults (§5's "starting choice to hand-check").
+PACED_RULES = {
+    "Paced": ("paced", None),      # pure pacing: Policy.lyft_budget left None, per §5's explicitly-open choice
+    "Paced+B5": ("paced", 5),      # pacing plus Phase 2's hard backstop at 5/night
+}
+
+# Phase 5 (design doc §7): tag -> (base rule, one monthly total spread over L5's 30 nights by T07 weekday weight).
+# r00 aligned with April 1, 2026 (a Wednesday) — the "trap-free" mapping (§7) that reproduces April's real
+# 4/4/5/5/4/4/4 weekday day-counts exactly, so T07's own 10,821 denominator applies with no recompute.
+APRIL_1_2026_WEEKDAY = 2                                           # Mon=0 .. Sun=6; 2026-04-01 is a Wednesday
+T07_RATE = {0: 393, 1: 309, 2: 378, 3: 315, 4: 496, 5: 412, 6: 229}  # Lyft riders/day, t07.md (Mon..Sun)
+MONTH_RULES = {"R1(10)+Month90": ("R1(10)", 90)}   # tag -> (base rule, monthly_total)
+
+# Phase 4 (design doc §6): tag -> (base rule, per-request rate). Honesty point (§6): at L5 scale every night
+# has exactly 28 requests (generator_v2.py's L5_N, not random), so "that night's actual demand" is the same
+# fixed number every night — this is expected to reproduce R1(10)+B3's flat cap exactly, not a bug.
+PHASE4_RULES = {"R1(10)+DemandFlex": ("R1(10)", 3 / 28)}
+
+BUDGET_LIKE_RULES = {**BUDGET_RULES, **PACED_RULES}   # same fixed-or-None cap every night
+ALL_RULES = BASELINE_RULES + list(BUDGET_LIKE_RULES) + list(MONTH_RULES) + list(PHASE4_RULES)
+
+
+def night_weekday(night_idx):
+    return (APRIL_1_2026_WEEKDAY + night_idx) % 7
+
+
+def month_budget_for_night(night_idx, monthly_total):
+    denom = sum(T07_RATE[(APRIL_1_2026_WEEKDAY + i) % 7] for i in range(len(NIGHTS)))
+    return round(monthly_total * T07_RATE[night_weekday(night_idx)] / denom)
 
 
 def run_dir(night, rule):
-    return (OUT_DIR if rule in BUDGET_RULES else BASELINE_BATCH) / night / rule_tag(rule)
+    return (BASELINE_BATCH if rule in BASELINE_RULES else OUT_DIR) / night / rule_tag(rule)
 
 
 def run_one(night, tag, base_rule, budget):
@@ -75,19 +106,30 @@ def run_one(night, tag, base_rule, budget):
     return met, man
 
 
+def _run_if_needed(night, tag, base_rule, budget):
+    d = run_dir(night, tag)
+    if (d / "manifest.json").exists():
+        return
+    met, man = run_one(night, tag, base_rule, budget)
+    rem = man["lyft_remaining_at_end"]
+    if rem is not None and rem < 0:
+        raise SystemExit(f"{night} {tag}: _lyft_remaining went negative ({rem})")
+    print({"night": night, "rule": tag, "lyft_bookings": met["bookings_standard"] + met["bookings_xl"],
+           "lyft_remaining_at_end": rem, "reached_20_share": met["reached_20_share"]}, flush=True)
+
+
 def cmd_run():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for tag, (base_rule, budget) in BUDGET_RULES.items():
+    for tag, (base_rule, budget) in BUDGET_LIKE_RULES.items():          # Phase 2 + Phase 3: same cap every night
         for night in NIGHTS:
-            d = run_dir(night, tag)
-            if (d / "manifest.json").exists():
-                continue
-            met, man = run_one(night, tag, base_rule, budget)
-            if man["lyft_remaining_at_end"] < 0:
-                raise SystemExit(f"{night} {tag}: _lyft_remaining went negative ({man['lyft_remaining_at_end']})")
-            print({"night": night, "rule": tag, "lyft_bookings": met["bookings_standard"] + met["bookings_xl"],
-                   "lyft_remaining_at_end": man["lyft_remaining_at_end"], "reached_20_share": met["reached_20_share"]},
-                  flush=True)
+            _run_if_needed(night, tag, base_rule, budget)
+    for tag, (base_rule, monthly_total) in MONTH_RULES.items():         # Phase 5: T07-weighted per-night split
+        for i, night in enumerate(NIGHTS):
+            _run_if_needed(night, tag, base_rule, month_budget_for_night(i, monthly_total))
+    for tag, (base_rule, rate) in PHASE4_RULES.items():                 # Phase 4: rate x that night's actual count
+        for night in NIGHTS:
+            n = len(inputs.load(f"L5/{night}").requests)
+            _run_if_needed(night, tag, base_rule, round(rate * n))
     print("budget runs complete", flush=True)
 
 
@@ -148,13 +190,22 @@ def fmt(r):
 def report(d, iv, dom):
     g = d.groupby("rule")
     budget_desc = "; ".join(f"`{tag}` ({base} capped at {budget}/night)" for tag, (base, budget) in BUDGET_RULES.items())
-    lines = ["# L5: budgeted Lyft rules vs. the R0-R3 fixed baseline", "",
-             "**What this is.** Phase 1's baseline (`sim.batch`, D-57) plus new, additive budgeted rules — "
-             f"{budget_desc} — each a hard per-night cap on Lyft transfers "
-             "(`Engine._lyft_remaining`, `docs/technical/miles_dispatcher_lyft_budget_design.md` §4) — "
-             "over the same 30 frozen L5 nights (r00-r29; 28 requests each), using the project's D-50 "
-             "methodology (`src/sim/intervals.py`'s `verdict`/`dominance`, generalized to this rule set). "
+    paced_desc = "; ".join(f"`{tag}` ({'pure pacing, no backstop' if b is None else f'pacing + hard backstop {b}/night'})"
+                           for tag, (_, b) in PACED_RULES.items())
+    month_desc = "; ".join(f"`{tag}` ({base}, monthly total {total} split by T07 weekday weight, r00=Apr 1 2026)"
+                           for tag, (base, total) in MONTH_RULES.items())
+    phase4_desc = "; ".join(f"`{tag}` ({base}, cap = round({rate:.4f} x that night's actual request count))"
+                            for tag, (base, rate) in PHASE4_RULES.items())
+    lines = ["# L5: all MP-1 Lyft budget/pacing strategies vs. the R0-R3 fixed baseline", "",
+             "**What this is.** Phase 1's baseline (`sim.batch`, D-57) plus every MP-1 phase built so far "
+             "(`docs/technical/miles_dispatcher_lyft_budget_design.md`), run over the same 30 frozen L5 nights "
+             "(r00-r29; 28 requests each), compared using the project's D-50 methodology "
+             "(`src/sim/intervals.py`'s `verdict`/`dominance`, generalized to this rule set). "
              "`src/sim/batch.py`, `m5.py`, `m6.py` and `outputs/sim/batch_L5_v1/` are untouched.", "",
+             f"- **Phase 2 (hard per-night cap, §4):** {budget_desc}",
+             f"- **Phase 3 (pacing, flexible theta, §5):** {paced_desc}",
+             f"- **Phase 4 (per-night demand flex, §6):** {phase4_desc}",
+             f"- **Phase 5 (month-spread, §7):** {month_desc}", "",
              "## Rule means (per night)", "",
              "| Rule | Not reached in 20 min (primary, %) | Not reached in 15 min (sensitivity, %) | "
              "Passenger P90 wait (min) | Lyft bookings |", "|---|---|---|---|---|"]
@@ -162,7 +213,7 @@ def report(d, iv, dom):
         lines.append(f"| {r} | {g.not_reached_20_pp.mean()[r]:.1f} | {g.not_reached_15_pp.mean()[r]:.1f} | "
                      f"{g.wait_pax_p90_min.mean()[r]:.1f} | {g.lyft_bookings.mean()[r]:.1f} |")
     t = iv[iv.level == 95.0]
-    for budget_rule in BUDGET_RULES:
+    for budget_rule in [r for r in ALL_RULES if r not in BASELINE_RULES]:
         lines += ["", f"## {budget_rule} against each fixed rule", "",
                   "Read: a negative difference means the budgeted rule does better on that measure.", "",
                   "| vs. | Primary: not reached in 20 min, pp | Verdict | P90 wait, min | Verdict | "

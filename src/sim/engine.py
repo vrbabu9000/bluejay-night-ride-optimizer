@@ -36,6 +36,10 @@ class Policy:
     lag_s: int = 120
     consent_p: float = 1.0
     lyft_budget: int = None          # hard per-night cap on Lyft transfers; None = no budget (today's behavior)
+    # Phase 3 (docs/technical/miles_dispatcher_lyft_budget_design.md §5): f(ratio) = clip(1/ratio, f_min, f_max)
+    # clip bounds for rule="paced"'s flexible theta; unused by every other rule. 0 < pace_f_min <= 1 <= pace_f_max.
+    pace_f_min: float = 0.5
+    pace_f_max: float = 3.0
     p_absent: float = 0.089          # PROVISIONAL (D-48); L1-L4 outcomes are identical for any 0 < p <= 0.99
     rule_active_before_s: float = math.inf   # M0 harness: rules act only before this time (L4: 900)
     # Planning view of an absent rider's 180-s curb wait (D-54). "possible_boarding": the pickup stays committed and
@@ -97,7 +101,8 @@ class Engine:
             self._solve = lambda obs: D.solve(obs, self.travel, self.pol.dispatcher)
         elif policy.algorithm == "G":
             from .greedy import Greedy
-            if L.RULES[policy.rule] is not None and L.RULES[policy.rule][0] in ("predicted", "van_vs_lyft"):
+            spec = L.spec_for(policy.rule)
+            if spec is not None and spec[0] in ("predicted", "van_vs_lyft", "paced"):
                 raise ValueError(f"G gives pending requests no ETA, so rule {policy.rule} is not meaningful with G")
             self._solve = Greedy(travel, policy.dispatcher).solve
         else:
@@ -324,6 +329,12 @@ class Engine:
         if self.pol.rule != "R0" and self.now < self.pol.rule_active_before_s:
             plan_read = self._plan_summary(plan)
             self._update_assignment(plan)
+            # Phase 3 (§5): remaining_budget=inf when unbudgeted (always "ahead of pace"); remaining_expected_demand
+            # from T09 keyed on self.now, using len(self.req) as "the night's total request count" — a fixed design
+            # constant at L4/L5 scale (both are generated with a fixed N, not drawn), so it carries no Phase-4-style
+            # hindsight here even though it's computed from Engine's already-realized request set.
+            remaining_budget = math.inf if self.pol.lyft_budget is None else self._lyft_remaining
+            remaining_expected_demand = L.expected_demand_remaining(self.now, len(self.req))
             for x in obs.open:
                 st = self.rs[x.rid]
                 if st.declined_s is not None:
@@ -334,8 +345,12 @@ class Engine:
                     pred = plan.pending_info.get(x.rid, {}).get("tentative_eta_s")
                     src = "tentative ETA (pending)" if pred is not None else "no feasible insertion (infinite)"
                 rule_reads[x.rid] = {"elapsed_s": self.now - x.t, "unassigned_since_s": st.unassigned_since,
-                                     "predicted_pickup_s": pred, "source": src}
-                if L.fires(self.pol.rule, self.now, x.t, st.unassigned_since, pred, self.pol.lag_s):
+                                     "predicted_pickup_s": pred, "source": src,
+                                     "remaining_budget": remaining_budget,
+                                     "remaining_expected_demand": remaining_expected_demand}
+                if L.fires(self.pol.rule, self.now, x.t, st.unassigned_since, pred, self.pol.lag_s,
+                           remaining_budget=remaining_budget, remaining_expected_demand=remaining_expected_demand,
+                           f_min=self.pol.pace_f_min, f_max=self.pol.pace_f_max):
                     if self.pol.lyft_budget is None or self._lyft_remaining > 0:
                         if self._hidden[x.rid].consent_u < self.pol.consent_p:
                             transfers.append(x.rid)
