@@ -37,7 +37,7 @@ existing `test_sim_engine.py` suite (32/32) was re-run after every engine/lyft e
 | `R1(10)+B3` / `+B1` / `+B5` | 2 | R1(10) | flat cap, 3 / 1 / 5 per night |
 | `R2(15)+B5` | 2 | R2(15) | flat cap, 5 per night |
 | `Paced` | 3 | paced | pure pacing, no backstop (`lyft_budget=None`) |
-| `Paced+B5` | 3 | paced | pacing + Phase 2 hard backstop, 5 per night |
+| `Paced+B5` | 3 | paced | pacing + Phase 2 hard backstop, 5 per night, retuned `f_max=1.5` |
 | `R1(10)+DemandFlex` | 4 | R1(10) | cap = round(3/28 × that night's actual request count) |
 | `R1(10)+Month90` | 5 | R1(10) | cap = round(90 × T07 weekday rate / 10,821), per night |
 
