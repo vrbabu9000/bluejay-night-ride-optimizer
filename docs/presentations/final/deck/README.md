@@ -1,5 +1,7 @@
 # Final presentation, draft v0.4 (28 Nov 2026)
 
+> **v0.5 (29 Nov 2026, Miles):** `BlueJay_Final_draft_v0.5_lyft_addendum.pptx`, built by `build_deck_v0.5_lyft_addendum.js` (a fork of `build_deck.js`, which is unchanged and still writes v0.4). It adds two exploratory slides on a Lyft budget after slide 18 (now slides 19 and 20; limits, takeaways and closing are 21 to 23; backups B1 to B20 are 25 to 44). `speaking_script.md` and `slide_explanations.md` now follow v0.5 and name the presenters (P1 Irfan, P2 Youzhi, P3 Vignesh, P4 Miles); their v0.4 text is in git history. `numbers_check.md` still covers v0.4 only: the slide 19 and 20 numbers were checked by hand against `research_notes/miles_lyft_budget_results.md`. The team prep pack is in `../team_share/v1.0/`. The rest of this README describes v0.4.
+
 The talk is on **Mon 1 Dec 2026**. This is a content draft for the team. v0.4 applies the vetted round-2 review list (`reviews/fix_list_round2.md`, critiques in `reviews/`): the outcome is defined early, slide 9 is a roadmap, slide 10 says how we judge "better", slides 4, 6 and 8 are native diagrams, and codes are off the core slides; see "v0.3 → v0.4" below. The v0.1 to v0.3 files are kept unchanged. It follows the midterm package's conventions and the BlueJayStyle look, and the designer owns the final visual polish.
 
 ## Files

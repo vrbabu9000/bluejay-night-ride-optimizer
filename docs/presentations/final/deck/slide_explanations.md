@@ -1,6 +1,6 @@
-# Preparation handbook: slide explanations (final presentation, draft v0.4, 28 Nov 2026)
+# Preparation handbook: slide explanations (final presentation, deck v0.5, 29 Nov 2026)
 
-This handbook backs every slide of [BlueJay_Final_draft_v0.4.pptx](BlueJay_Final_draft_v0.4.pptx). **v0.4 (28 Nov, review round 2, `reviews/fix_list_round2.md`):** the outcome is defined on slides 3 and 10 (a Lyft at the curb within 20 min counts as reached); slide 9 is a roadmap of five questions; slide 10 is "How we judge better" with the evidence-tag key, and the freeze timeline moved to backup B20; slides 4, 6 and 8 are native diagrams; codes, "pp", Greek symbols and "MILP" are off the core slides except slide 7; result figures A, C, E and G now show differences with positive = better; footnote lines carrying test codes are cropped off Figures D, E, F and H on the slides. v0.3 rebalanced the talk around the Lyft-rule findings (M7, M8, M9), adds the chain of tests (slide 9), the freeze timeline (slide 10), the compute story (slide 12, backups B15 to B17), the assumptions we moved (slides 15 to 17) and M9 (slides 14, 17, 18). For each core slide it gives the purpose, how the test was told (assumed, showed, varied, showed), the evidence, the sources, and likely questions with answers a teammate can defend at the board. The narration is in [speaking_script.md](speaking_script.md) under the same anchor (`#s01` to `#s21`); every number is traced in [numbers_check.md](numbers_check.md).
+This handbook backs every slide of [BlueJay_Final_draft_v0.5_lyft_addendum.pptx](BlueJay_Final_draft_v0.5_lyft_addendum.pptx). **v0.5 (29 Nov, Miles):** the v0.4 deck plus two exploratory slides on a Lyft budget (slides 19 and 20, new sections below); limits, takeaways and closing are now slides 21 to 23 and backups B1 to B20 are slides 25 to 44. Presenters: Irfan Setiadi (1 to 5), Youzhi Zhang (6 to 10), Vignesh Rajesh Babu (11 to 14), Miles Zhou (15 to 23). **v0.4 (28 Nov, review round 2, `reviews/fix_list_round2.md`):** the outcome is defined on slides 3 and 10 (a Lyft at the curb within 20 min counts as reached); slide 9 is a roadmap of five questions; slide 10 is "How we judge better" with the evidence-tag key, and the freeze timeline moved to backup B20; slides 4, 6 and 8 are native diagrams; codes, "pp", Greek symbols and "MILP" are off the core slides except slide 7; result figures A, C, E and G now show differences with positive = better; footnote lines carrying test codes are cropped off Figures D, E, F and H on the slides. v0.3 rebalanced the talk around the Lyft-rule findings (M7, M8, M9), adds the chain of tests (slide 9), the freeze timeline (slide 10), the compute story (slide 12, backups B15 to B17), the assumptions we moved (slides 15 to 17) and M9 (slides 14, 17, 18). For each core slide it gives the purpose, how the test was told (assumed, showed, varied, showed), the evidence, the sources, and likely questions with answers a teammate can defend at the board. The narration is in [speaking_script.md](speaking_script.md) under the same anchor (`#s01` to `#s23`); every number is traced in [numbers_check.md](numbers_check.md).
 
 **Statement labels** (as at the midterm): **observed** (read from April's dashboards), **derived** (computed from observed numbers), **assumed** (our modelling choice), **simulated** (produced by our model). A simulated result is never a Hopkins fact.
 
@@ -8,11 +8,11 @@ This handbook backs every slide of [BlueJay_Final_draft_v0.4.pptx](BlueJay_Final
 
 **Signs (v0.4).** Figures and core slides show differences as "more requests reached" (positive = better). The results notes and backup tables report changes in the share not reached (negative = better); every backup table says its sign in the header.
 
-**Result labels** (shown on slides with the same pills; slide 10 gives the key: confirmatory = pass mark fixed before the run; sensitivity = assumptions moved; exploratory = planned after earlier results were seen). **Confirmatory:** the M5b primary test (5 vans, normal), the M5c and M5d shortcut tests against their frozen pass marks, and H3 in M7 (98.3% interval). **Pre-specified estimate:** an effect named in a frozen plan and reported with its 95% interval, but not a test (each M7 rule against Never, such as Lyft sooner by 2 min −8.2 [−9.6, −6.8]). **Sensitivity:** M8 (planned after M7 was seen; one assumption at a time; no multiplicity control). **Exploratory:** M9 (G, J, S; planned after M7 and M8 were seen; no test), and everything descriptive (other M5b rows, full evenings, the 5-vs-6-van gap difference, the busy-vs-normal contrast).
+**Result labels** (shown on slides with the same pills; slide 10 gives the key: confirmatory = pass mark fixed before the run; sensitivity = assumptions moved; exploratory = planned after earlier results were seen). **Confirmatory:** the M5b primary test (5 vans, normal), the M5c and M5d shortcut tests against their frozen pass marks, and H3 in M7 (98.3% interval). **Pre-specified estimate:** an effect named in a frozen plan and reported with its 95% interval, but not a test (each M7 rule against Never, such as Lyft sooner by 2 min −8.2 [−9.6, −6.8]). **Sensitivity:** M8 (planned after M7 was seen; one assumption at a time; no multiplicity control). **Exploratory:** M9 (G, J, S; planned after M7 and M8 were seen; no test), and everything descriptive (other M5b rows, full evenings, the 5-vs-6-van gap difference, the busy-vs-normal contrast). **Exploratory, and not frozen before its runs:** Miles's Lyft-budget follow-up on slides 19 and 20 (MP-1, run 28 to 29 Nov on the small pilot setting, not yet reviewed by the team).
 
 **Wording rules.** The optimizer is "best among its candidate routes" (exact over the candidate set), never just "optimal". ±2 points is the margin for "no worse" (non-inferiority) and for equivalence, never "no real difference"; "reached more riders" means the 95% interval's upper bound is below 0. Figure E's title is true one assumption at a time only: always pair it with slide 17. Strict versions: say "no headline changes", not "the same conclusions everywhere" (three single M9 comparisons differ; slide 17, B14, B17).
 
-**Decision status.** The decision log (`docs/technical/decision_log.md`) wins any conflict. D-50, D-60, D-61 and D-62 are approved; **D-51 (confirmation) and D-63 to D-67 were approved by the team on 27 Nov 2026.** Approval came after the runs; each test's criteria were frozen before its runs.
+**Decision status.** The decision log (`docs/technical/decision_log.md`) wins any conflict. D-50, D-60, D-61 and D-62 are approved; **D-51 (confirmation) and D-63 to D-67 were approved by the team on 27 Nov 2026.** Approval came after the runs; each test's criteria were frozen before its runs. **Slides 19 and 20 are the exception:** Miles's follow-up has no decision-log entry and no frozen plan, and the team has not reviewed it yet (its MP-1 label is Miles's own proposal number, not a D- or P- entry).
 
 **AI use.** The deck has no AI-disclosure slide. If asked: the team used Claude Code as a tool (`docs/ai_use_log.md`; the report's disclosure). Do not claim use of any other AI tool.
 
@@ -23,6 +23,7 @@ This handbook backs every slide of [BlueJay_Final_draft_v0.4.pptx](BlueJay_Final
 - design choices: `docs/presentations/final/design_decisions.md`;
 - April evidence: `docs/evidence/briefs/` (p07 status, p10 van/Lyft, p11 wait);
 - evenings: `research_notes/m4_l6_build_2026-11-10.md`;
+- Lyft-budget follow-up (slides 19, 20): `docs/technical/research_notes/miles_lyft_budget_results.md` and `docs/technical/miles_dispatcher_lyft_budget_design.md` (Miles, 28 to 29 Nov); code in `src/sim/lyft.py`, `src/sim/engine.py`, `src/sim/miles_lyft_budget.py`;
 - instructor's review (25 Nov): recorded in D-66 and in the team's unsent reply `output/email/2026-11-25_kearsley_review/reply_draft.md`.
 
 ---
@@ -48,8 +49,8 @@ This handbook backs every slide of [BlueJay_Final_draft_v0.4.pptx](BlueJay_Final
 - *Is the 18-min wait per rider or per request?* The dashboard does not say. It covers riders who were picked up only, so riders who cancelled are not in it (a selection effect, p11 brief).
 - *Does "Canceled" mean riders gave up?* Not only. The label also hides transfers to Lyft; we treat the rider share of "Canceled" as a range (D-39, D-49).
 - *What does a Lyft trip cost Hopkins?* Unknown to us. We count bookings, never dollars (D-45).
-- *What is today's rule for sending a Lyft?* The JHU page says a dispatcher sends the Lyft (`scenario_methodology.md` §3). The shuttle office has described a practice of transferring after about 14 min without a van assignment, but it is unverified and was not modelled (decision log P-13; slide 19 notes). So none of our five rules is "today's rule"; Never (vans only) is the reference, not the status quo.
-- *What is TransLoc?* The vendor dispatch software Night Ride uses; the April dashboards are its reports. We did not model it (slide 19).
+- *What is today's rule for sending a Lyft?* The JHU page says a dispatcher sends the Lyft (`scenario_methodology.md` §3). The shuttle office has described a practice of transferring after about 14 min without a van assignment, but it is unverified and was not modelled (decision log P-13; slide 21 notes). So none of our five rules is "today's rule"; Never (vans only) is the reference, not the status quo.
+- *What is TransLoc?* The vendor dispatch software Night Ride uses; the April dashboards are its reports. We did not model it (slide 21).
 
 **Sources.** `docs/evidence/briefs/p11_wait.md`, `p07_status.md`, `p10_vanlyft.md`; midterm `v0.4/derived/numbers.json`.
 
@@ -471,7 +472,76 @@ Steps: 0.47, 0.33 (predicted wait) and 0.44, 0.32 (Lyft sooner) extra riders rea
 ---
 
 <a id="s19"></a>
-## 19 · What this does not show
+## 19 · Same Lyft cap, which rule should spend it? (Lyft-budget follow-up; new in v0.5)
+**Purpose.** Miles's follow-up (MP-1): if every rule is capped at the same number of Lyft bookings a night, does acting on the predicted wait still beat waiting for time to pass?
+
+**Status (say it if asked).** Exploratory. Planned and run after M7 to M9 (28 to 29 Nov), with no plan frozen before its runs and no decision-log entry; the team has not reviewed it yet. The slide carries the EXPLORATORY tag and says so.
+
+**Setting: different from slides 13 to 18.** The small pilot (L5): 2 vans, 28 requests, one hour, 30 nights, the optimizer as dispatcher. Slides 13 to 18 use full evenings (5 or 6 vans, 168 requests). Levels are far worse on the pilot (vans only misses 45.8% of requests, against about 24% on a full five-van evening) because two vans meet a deliberate burst. Compare the rules on this slide with each other only; never with slide 13's 16%.
+
+**What it shows** (means over 30 nights; results note, "Headline comparison"):
+| Plain name | Code | Bookings per night | Not reached in 20 min | Slowest tenth of waits (P90) |
+|---|---|---|---|---|
+| Wait ten minutes, capped at five | R1(10)+B5 | 4.6 | 41.1% | 18.2 min |
+| Predicted wait, capped at five | R2(15)+B5 | 4.8 | 32.1% | 15.8 min |
+| Predicted wait, paced threshold, capped at five | Paced+B5 | 4.8 | 33.5% | 15.9 min |
+
+- About 9 points fewer requests missed (41.1 − 32.1 = 9.0) for 0.2 more bookings a night. By the decision rule of D-50 amendment 1 (95% paired intervals, both bookings margins), both predicted-wait versions come out ahead of the capped wait-ten-minutes rule (results note, Phase 2 and Phase 3).
+- The cap binds harder on the predicted-wait rule: uncapped it books 9.3 a night (23.6% not reached); capped at five, 4.8. Capping costs it 8.6 points, and it still does better than the wait rule under the same cap.
+- **Pacing** loosens or tightens the threshold with the budget left: effective threshold = 15 min × clip(1 / ratio, 0.5, f_max), ratio = remaining budget / remaining expected demand. On the pilot the ratio is below 1 almost all night, so f_max is in effect the operating point.
+
+**What was tuned on these nights.** Pacing's f_max was changed from 3.0 to 1.5 after the first run on the same 30 nights (at 3.0 it booked 1.5 a night and missed 43.7%). So the paced row is fitted to these nights and is not an independent test; the predicted-wait row was not tuned (one cap value, five).
+
+**Wording guards.**
+- Say "predict, don't wait still holds under a fixed cap, on the pilot setting". Not "on Night Ride", not "on full evenings".
+- Do not say the wait rule is "what TransLoc does" or "today's rule". The shuttle office's stated practice (about 14 min without a van assignment, P-13) is unverified and was not modelled.
+- A cap counts bookings, not dollars (D-45).
+
+**Likely questions.**
+- *Why the pilot, not full evenings?* The budget code was built and hand-checked on it, and full evenings were not run for this follow-up (results note, "What this does not show").
+- *Was this planned in advance like the other tests?* No. It is a follow-up with no frozen plan, and the paced version was tuned on the same nights. Treat it as a lead for future work.
+- *Would a cap on "Lyft sooner by two minutes" do better?* Not tested; only one capped predicted-wait rule (five a night) was run.
+- *Does the cap ever bind for the wait rule?* Yes: uncapped it books 5.9 a night, capped 4.6.
+
+**Sources.** `research_notes/miles_lyft_budget_results.md` (headline comparison; Phase 2; Phase 3); `miles_dispatcher_lyft_budget_design.md` §4, §5; `src/sim/lyft.py`, `src/sim/engine.py`, `src/sim/miles_lyft_budget.py`.
+
+---
+
+<a id="s20"></a>
+## 20 · Dynamic allocation: shape the budget, don't flatten it (Lyft-budget follow-up; new in v0.5)
+**Purpose.** Same monthly Lyft total, split across nights by weekday instead of evenly: does the shape alone change outcomes?
+
+**Status and setting.** Exploratory, same pilot setting as slide 19, not yet reviewed by the team.
+
+**The recipe** (results note, Phase 5; design doc §7). A night's cap = round(90 × that weekday's rate / 10,821). Rates are April's Lyft riders per day by weekday (insight T07): Mon 393, Tue 309, Wed 378, Thu 315, Fri 496, Sat 412, Sun 229. Night r00 is mapped to Wednesday 1 April 2026, so the 30 nights have April's day counts (Wednesday and Thursday 5 each, other days 4), and the rate-weighted total is exactly 10,821. Caps: Sunday 2, Friday 4, every other day 3. The month total is 90, an average of 3 a night: the same as the flat cap of 3.
+
+**What it shows** (means over 30 nights):
+| | Flat cap (3 a night) | Shaped by weekday |
+|---|---|---|
+| Bookings per night | 2.7 | 2.7 |
+| Not reached in 20 min | 42.4% | 42.3% |
+| P90 wait | 18.8 min | 18.5 min |
+| Typical (median) wait | 8.85 min | 8.95 min |
+
+**How to read it.**
+- Under the D-50 amendment 1 rule the shaped split comes out ahead of the flat cap (results note). The effect is **0.1 point** on the primary measure and 0.3 min on the P90 wait; the typical wait is 0.1 min longer.
+- Only the 4 Friday and 4 Sunday nights have a different cap from the flat version; the other 22 nights have the same cap in both. So the difference comes from 8 nights.
+- The pilot nights are independent draws with no weekday pattern; the weekday is a label from the mapping above. Any gain comes from moving bookings between nights (a cap of 4 on some nights helps a little more than a cap of 2 on others hurts), not from following real weekday demand. The design doc says this itself.
+- Fair summary: **shaping the budget costs nothing here; whether it helps needs evenings with real weekday demand**, which the project has not built.
+
+**Wording guards.** Do not repeat the slide's "statistically dominates" as a finding about Night Ride; say "comes out ahead under our comparison rule, by a tenth of a point". Miles tried eight budgeted or paced variants (nine counting the first pacing setting) with no multiplicity control, so a small winner among them is weak evidence.
+
+**Likely questions.**
+- *Why 90?* Thirty nights × 3, so the shaped and flat versions have the same average.
+- *Would this work at Hopkins?* Not shown. It needs scenarios whose demand really varies by weekday.
+- *Is 0.1 point within noise?* The interval clears zero under the comparison rule, but the effect is tiny, rests on 8 nights and is exploratory. Treat it as "no cost", not "a gain".
+
+**Sources.** `research_notes/miles_lyft_budget_results.md` (Phase 5, including the median-wait note added 29 Nov); `miles_dispatcher_lyft_budget_design.md` §7; insight T07 (`docs/evidence/insights/`, restricted).
+
+---
+
+<a id="s21"></a>
+## 21 · What this does not show
 **Purpose.** State the limits plainly, in the words the results notes use.
 
 **Items and where each comes from.**
@@ -484,48 +554,49 @@ Steps: 0.47, 0.33 (predicted wait) and 0.44, 0.32 (Lyft sooner) extra riders rea
 - K = 3 checked against K = 4 on 8 moments only; M8 and M9 have no multiplicity control (descriptive); the shuttle office's stated 14-minute practice was not modelled.
 - TransLoc is the vendor dispatch software Night Ride uses; it also re-plans (D-25). We did not model it: greedy is a simple baseline and the optimizer is not a model of TransLoc (D-25, D-51; M5b). The card is worded so it does not undercut the comparison: the comparison is optimizer vs a simple baseline, stated as such from slide 6.
 - No recommendation and no best threshold (M7 §9, M8 §7, M9 §5); M9 G prices re-planning in bookings, not dollars (D-45).
+- Spoken only (the slide is unchanged from v0.4): the Lyft-budget follow-ups on slides 19 and 20 use the small pilot setting (2 vans, 28 requests, one hour) and are exploratory.
 
 **Likely question.** *So what is the use?* A defensible comparison within a stated model: which kinds of rules work and why (predict early rather than wait), and how much a sixth van is worth relative to Lyft, ready to be re-run with real trip data.
 
 ---
 
-<a id="s20"></a>
-## 20 · Takeaways
+<a id="s22"></a>
+## 22 · Takeaways
 **Purpose.** Four sentences a listener can repeat.
 **Wording guard.** Takeaway 3 says the predicted-wait rules "reach the most riders", "under either dispatcher and with one guess moved at a time"; the script keeps "one assumption at a time". Do not upgrade it to "best value per booking" (M8 §4), "robust to all assumptions" (M9 J) or "recommended" (M7 §9). Takeaway 1's 11.4 bookings is the cheapest tested rule with which greedy overtakes the optimizer alone (M9 G, exploratory): not a break-even and not a cost comparison.
 **Sources.** As slides 11 to 18.
 
 ---
 
-<a id="s21"></a>
-## 21 · Thank you
-Closing slide; backups follow (jump table in the script and on slide 22).
+<a id="s23"></a>
+## 23 · Thank you
+Closing slide; backups follow (jump table in the script and on slide 24).
 
 ---
 
 ## Backup slides (B1 to B20)
 | Backup | Slide | Content | Sources |
 |---|---|---|---|
-| B1 | 23 | Plain names and codes, including M9 thresholds and the joint setting | scenario_spec.md §6; M7 §3; M9 plan; D-60, D-63, D-64, D-67; M4 note |
-| B2 | 24 | How the optimizer chooses: cost terms, waiting penalty figure, K and M | D-51 (update), D-52 and amendments; model_design.md; M6 §1; midterm figure f5_phi |
-| B3 | 25 | The chain of tests in full, M5a to M6 (question, assumed, varied, showed, kind) | tests_and_compute.md §1; M5a to M6 notes; D-51 |
-| B4 | 26 | The chain of tests in full, M7 to M9 | tests_and_compute.md §1; M7, M8, M9 notes |
-| B5 | 27 | Optimizer vs greedy, all six M5b cells; why the re-plan timer barely matters | M5b preview; design_decisions.md §11 |
-| B6 | 28 | Figure B: every night (core slide 11 in v0.2) | figure_notes.md Figure B; M5b preview; M6 §3 |
-| B7 | 29 | Secondary measures (first hour) and five full evenings | M5b preview; M6 §1, §3 |
-| B8 | 30 | The shortcut that failed its pre-set bar (core slide 13 in v0.2) | M5c results; diagnostic; D-63 |
-| B9 | 31 | The two shortcut tests; where the compute goes | M5c, diagnostic, M5d notes |
-| B10 | 32 | Lyft rules at 5 vans, all measures | M7 §2, §6 |
-| B11 | 33 | Lyft rules at 6 vans; H3; the dominance tie problem | M7 §1, §4, §8 |
-| B12 | 34 | One-at-a-time sensitivity table; cancellations after transfer | M8 §2, §5; figure_notes.md Figure E |
-| B13 | 35 | Lyft rules under greedy, 5 and 6 vans, G1 to G4 | M9 §2 |
-| B14 | 36 | All three at once (detail) and the threshold steps; strict versions | M9 §3, §4b |
-| B15 | 37 | Computing per test (runs, machine time, elapsed, per run) | tests_and_compute.md §3a; run records |
-| B16 | 38 | What was painful, and why (six tiles) | tests_and_compute.md §3b |
-| B17 | 39 | Why some nights failed a self-check; the one unexplained case (hypotheses labelled untested) | tests_and_compute.md §3c; run records |
-| B18 | 40 | Stopping rule and the r26 check failure | D-61, D-62; M5b run record |
-| B19 | 41 | Decision status: all approved (D-51 confirmation, D-63 to D-67 on 27 Nov) | decision_log.md |
-| B20 | 42 | Freeze timeline: when each test was frozen, run and analysed (core slide 10 in v0.3); the pink bar is the M5b pause | result notes and run records; design_decisions.md §6, §7, §10 |
+| B1 | 25 | Plain names and codes, including M9 thresholds and the joint setting | scenario_spec.md §6; M7 §3; M9 plan; D-60, D-63, D-64, D-67; M4 note |
+| B2 | 26 | How the optimizer chooses: cost terms, waiting penalty figure, K and M | D-51 (update), D-52 and amendments; model_design.md; M6 §1; midterm figure f5_phi |
+| B3 | 27 | The chain of tests in full, M5a to M6 (question, assumed, varied, showed, kind) | tests_and_compute.md §1; M5a to M6 notes; D-51 |
+| B4 | 28 | The chain of tests in full, M7 to M9 | tests_and_compute.md §1; M7, M8, M9 notes |
+| B5 | 29 | Optimizer vs greedy, all six M5b cells; why the re-plan timer barely matters | M5b preview; design_decisions.md §11 |
+| B6 | 30 | Figure B: every night (core slide 11 in v0.2) | figure_notes.md Figure B; M5b preview; M6 §3 |
+| B7 | 31 | Secondary measures (first hour) and five full evenings | M5b preview; M6 §1, §3 |
+| B8 | 32 | The shortcut that failed its pre-set bar (core slide 13 in v0.2) | M5c results; diagnostic; D-63 |
+| B9 | 33 | The two shortcut tests; where the compute goes | M5c, diagnostic, M5d notes |
+| B10 | 34 | Lyft rules at 5 vans, all measures | M7 §2, §6 |
+| B11 | 35 | Lyft rules at 6 vans; H3; the dominance tie problem | M7 §1, §4, §8 |
+| B12 | 36 | One-at-a-time sensitivity table; cancellations after transfer | M8 §2, §5; figure_notes.md Figure E |
+| B13 | 37 | Lyft rules under greedy, 5 and 6 vans, G1 to G4 | M9 §2 |
+| B14 | 38 | All three at once (detail) and the threshold steps; strict versions | M9 §3, §4b |
+| B15 | 39 | Computing per test (runs, machine time, elapsed, per run) | tests_and_compute.md §3a; run records |
+| B16 | 40 | What was painful, and why (six tiles) | tests_and_compute.md §3b |
+| B17 | 41 | Why some nights failed a self-check; the one unexplained case (hypotheses labelled untested) | tests_and_compute.md §3c; run records |
+| B18 | 42 | Stopping rule and the r26 check failure | D-61, D-62; M5b run record |
+| B19 | 43 | Decision status: all approved (D-51 confirmation, D-63 to D-67 on 27 Nov) | decision_log.md |
+| B20 | 44 | Freeze timeline: when each test was frozen, run and analysed (core slide 10 in v0.3); the pink bar is the M5b pause | result notes and run records; design_decisions.md §6, §7, §10 |
 
 Every backup table of differences says its sign in the header (negative = fewer requests missed = better, as in the results notes); B5, B10 and B14 point to the core slide that shows the same numbers flipped.
 
