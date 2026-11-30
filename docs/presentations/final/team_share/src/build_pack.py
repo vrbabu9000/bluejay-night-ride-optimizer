@@ -4,12 +4,12 @@
 
 Inputs (read-only):
   deck/speaking_script.md, deck/slide_explanations.md          narration, transitions, context, preparation notes
-  deck/BlueJay_Final_draft_v0.5_lyft_addendum.pptx             the deck (or set DECK_PPTX=<path> to a byte-identical copy)
+  deck/BlueJay_Final_draft_v0.6.pptx                           the deck (or set DECK_PPTX=<path> to a byte-identical copy)
   docs/technical/methodology_pdf/BlueJay_Scenario_Methodology.pdf   methodology v1.9
-  docs/report/final/BlueJayNightRide_Final.pdf                 final report (draft 4)
+  docs/report/final/BlueJayNightRide_Final.pdf                 final report (draft 5)
   docs/presentations/final/tests_and_compute.md                test chain and compute story (rendered to PDF)
   content.py                                                   assignments, handoffs, activities, Q&A ownership
-Output: team_share/v1.0/ (PDFs, presenter_briefs/, designer_copy/). LaTeX intermediates go to team_share/_build/
+Output: team_share/v1.1/ (PDFs, presenter_briefs/, scripts/, designer_copy/). LaTeX intermediates go to team_share/_build/
 (not kept). Requires XeLaTeX (TinyTeX) and LibreOffice (soffice) for the deck PDF.
 """
 import os
@@ -26,7 +26,7 @@ import content as C  # noqa: E402
 FIN = HERE.parents[1]                      # docs/presentations/final
 V04 = FIN / "deck"                         # name kept from the midterm builder: the folder holding script and handbook
 REPO = FIN.parents[2]
-OUT = FIN / "team_share" / "v1.0"
+OUT = FIN / "team_share" / "v1.1"
 BUILD = FIN / "team_share" / "_build"
 DECK_PPTX = Path(os.environ.get("DECK_PPTX", str(V04 / C.DECK_PPTX)))
 SOFFICE = os.environ.get("SOFFICE", "soffice")
@@ -555,9 +555,10 @@ def start_here():
     files = [(C.GUIDE_FILE, "Shared reference for everyone, also during the presentation: assignments, handoffs, Q\\&A navigation, terms, key numbers, and every slide's narration and preparation notes."),
              (C.DECK_FILE, f"The deck as a PDF ({C.DECK_VERSION}): {C.NCORE} core slides, the backup divider on slide {C.NDIVIDER}, backups B1 to B20 on slides 25 to 44. The slide count and order are frozen."),
              (C.METH_FILE, f"The scenario methodology {C.METH_VERSION}: the scientific source. Use the page references in the guide; you do not need to read it all."),
-             (C.REPORT_FILE, "The final written report (draft 4): the full study, every result with its interval, and the limits."),
+             (C.REPORT_FILE, "The final written report (draft 5): the full study, every result with its interval, and the limits."),
              (C.TESTS_FILE, "Every test in one table (what we assumed, varied and found), the assumptions we moved, compute per test and the failed checks."),
              ("presenter\\_briefs/", "One brief per presenter: your narration, handoffs, concepts, questions you lead on, your verification activity and a readiness checklist."),
+             ("scripts/", "The speaking script and the preparation handbook as Markdown (the same text as the guide), and the list of what changed in deck v0.6, for whoever re-edits the slides."),
              ("designer\\_copy/", "The editable PowerPoint, for whoever does the visual polish. Content is frozen; restyling must not change meaning.")]
     fl = "\n".join(r"\item " + (r"\href{" + f + "}{" + esc(f) + "}" if f.endswith(".pdf") else r"\texttt{" + f + "}") + ": " + d for f, d in files)
     body = rf"""
@@ -673,6 +674,9 @@ def main():
     compile_tex("05_Tests_and_Compute", tests_doc(), OUT, passes=2)
     (OUT / "designer_copy").mkdir(exist_ok=True)
     shutil.copy(DECK_PPTX, OUT / "designer_copy" / C.DECK_PPTX)
+    (OUT / "scripts").mkdir(exist_ok=True)
+    for f in (V04 / "speaking_script.md", V04 / "slide_explanations.md", V04 / "reviews" / "changes_v0.5_to_v0.6.md"):
+        shutil.copy(f, OUT / "scripts" / f.name)
     print("slide pages in guide:", pages)
 
 

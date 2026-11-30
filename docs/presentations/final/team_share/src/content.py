@@ -1,4 +1,4 @@
-"""Team-pack content for the final presentation that is not already in the v0.5 script and handbook.
+"""Team-pack content for the final presentation that is not already in the v0.6 script and handbook.
 
 Everything here is LaTeX (XeLaTeX). The slide narration, transitions, context and preparation notes are read from
 docs/presentations/final/deck/speaking_script.md and slide_explanations.md by build_pack.py, so the shared guide
@@ -6,11 +6,11 @@ and the four presenter briefs always use the same words. Same scheme as the midt
 (docs/presentations/midterm/team_share/src/content.py).
 """
 
-PACK_VERSION = "v1.0"
-PACK_DATE = "29 November 2026"
+PACK_VERSION = "v1.1"
+PACK_DATE = "30 November 2026"
 TALK_DATE = "Monday 1 December 2026"
-DECK_VERSION = "v0.5 (v0.4 plus Miles's two Lyft-budget slides)"
-DECK_PPTX = "BlueJay_Final_draft_v0.5_lyft_addendum.pptx"
+DECK_VERSION = "v0.6 (v0.5 with slide 19 on full evenings, M10)"
+DECK_PPTX = "BlueJay_Final_draft_v0.6.pptx"
 NCORE = 23                      # core slides; 24 is the backup divider; backups B1 to B20 are slides 25 to 44
 NDIVIDER = 24
 TARGET = "18 to 20 minutes"
@@ -79,7 +79,7 @@ METH = {
     22: [("7.19", "Where the study stands", 55)],
     23: [],
 }
-METH_NONE = {19: "not in the methodology (Miles's follow-up, after v1.9); see the handbook notes above",
+METH_NONE = {19: "not in the methodology (M10, after v1.9; results note m10\\_results\\_2026-11-30.md); see the handbook notes above",
              20: "not in the methodology (Miles's follow-up, after v1.9); see the handbook notes above"}
 
 BACKUPS = [
@@ -132,7 +132,7 @@ SHARED = [
     ("How far the finding holds",
      r"One assumption at a time, the predicted-wait rules keep their gain. With all three assumptions worse together, the gain nearly vanishes. The threshold trades requests for bookings; choosing one needs a price, which our model does not have, so nothing is a recommendation. (Slides 16 to 18.)"),
     ("What the tags mean, and where slides 19 and 20 sit",
-     r"Confirmatory: pass mark fixed before the run. Sensitivity: assumptions moved. Exploratory: planned after earlier results were seen. Slides 19 and 20 are exploratory, on the small pilot setting (2 vans, 28 requests, one hour), not frozen in advance and not yet reviewed by the team. (Slides 10, 19, 20.)"),
+     r"Confirmatory: pass mark fixed before the run. Sensitivity: assumptions moved. Exploratory: planned after earlier results were seen. Slide 19 is exploratory: full evenings, comparisons frozen before its runs but after the pilot was seen, not yet reviewed by the team. Slide 20 is exploratory on the small pilot setting (2 vans, 28 requests, one hour), not frozen in advance, not yet reviewed. (Slides 10, 19, 20.)"),
 ]
 
 HUMAN_VERIFICATION = (r"A program can generate and check an answer. Human verification means a teammate independently "
@@ -154,7 +154,7 @@ TERMS = [
     ("Paired comparison", "Every policy runs on the same evenings and random draws; results are evening-by-evening differences with 95\\% bootstrap ranges."),
     ("2-point margin", "Agreed in advance: within 2 points counts as ``no worse''. Never say ``no real difference''."),
     ("Pass mark", "A criterion written down before a test ran (for example: median computing time at most 15 minutes)."),
-    ("Pilot setting (slides 19, 20)", "The small L5 setting: 2 vans, 28 requests, one hour, 30 evenings. Not comparable with the full evenings."),
+    ("Pilot setting (slide 20; slide 19's origin)", "The small L5 setting: 2 vans, 28 requests, one hour, 30 evenings. Not comparable with the full evenings."),
 ]
 RULES = [
     ("Never (vans only)", "never", "R0"),
@@ -171,7 +171,8 @@ KEYNUM = [
     ("Under greedy", "greedy + predicted wait over 15 min beats the optimizer alone at 11.4 bookings per 100 (cheapest tested rule, not a break-even)"),
     ("All three assumptions worse", "best rule's gain falls from about 8 points to 1; about 2 in 3 riders handed to Lyft give up"),
     ("Threshold sweep", "extra riders per extra booking fall from about 0.47 to 0.33"),
-    ("Lyft budget (pilot setting)", "capped at 5 a night: waiting 41.1\\% vs predicted 32.1\\% not reached; weekday split 42.3\\% vs flat 42.4\\%"),
+    ("Lyft cap (full evenings, slide 19)", "capped at 11 an evening: after 10 min 22.0\\% vs predicted wait 19.0\\% not reached, 3.0 points [2.0, 4.0]; pilot gap was about 9"),
+    ("Weekday split (pilot, slide 20)", "42.3\\% vs flat 42.4\\% not reached; same bookings"),
 ]
 REFS = [
     ("D-xx, P-xx", "Rows of the project decision log (repository). The methodology summarizes the history in Appendix~A (p.~58)."),
@@ -403,12 +404,13 @@ CONCEPTS = {
     "Miles Zhou": ["the three assumptions we could not calibrate and how far each was moved",
                    "one at a time vs all at once, and why the gain nearly vanishes (about 2 in 3 riders handed to Lyft give up)",
                    "the threshold as a cost dial: diminishing extra riders per extra booking, no best value",
-                   "the Lyft-budget follow-up: the pilot setting, the equal-cap comparison, what was tuned, and the weekday split's 0.1 point",
+                   "the Lyft-cap follow-up: 3 points on full evenings, the pilot (9 points) as its origin, why look back loses, and the weekday split's 0.1 point",
                    "the limits and the four takeaways, word for word"],
 }
 
 OPEN_ACTIONS = [
-    r"\textbf{Whole team, before the talk:} review Miles's slides 19 and 20. They are exploratory, run on the pilot setting after the other tests, with no plan frozen before the runs; backup B19 (slide 43) says everything the deck relies on is approved, which does not yet cover them. Decide whether they stay in the core or move to backup.",
+    r"\textbf{Whole team, before the talk:} review slides 19 and 20. Slide 19 now shows the full-evening re-run (M10; exploratory, frozen before its runs, D-68 proposed). Slide 20 is still Miles's pilot result, not frozen in advance. Backup B19 (slide 43) now marks both as not yet reviewed. Decide whether slide 20 stays in the core.",
+    r"\textbf{Slide editor:} deck v0.6 changed only slides 19, 20 (one line) and B19; the list of changes is in this pack's scripts folder (changes\_v0.5\_to\_v0.6.md). Copy those changes into any re-edited version.",
     r"\textbf{Timing:} the script is about 21 minutes against an " + "18 to 20 minute" + r" target. The cut order is in the guide (Presenters section). A timed full rehearsal replaces the estimate.",
     r"\textbf{Vignesh:} confirm with the team the reason given for the 15-minute speed pass mark on slide 12.",
     r"\textbf{Miles:} confirm whether Codex was used anywhere in the project (report AI disclosure; nothing claims it now).",
@@ -419,6 +421,6 @@ DESIGNER_NOTES = [
     r"\textbf{The slide count and order are frozen} (23 core slides, the divider on slide 24, backups on 25--44): every slide number in the guide, the briefs and the Q\&A table depends on them.",
     r"Keep the evidence tags (CONFIRMATORY, SENSITIVITY, EXPLORATORY) and the not-yet-reviewed caveat on slides 19 and 20. Do not rely on colour alone.",
     r"Keep the sign cues: differences drawn as ``more requests reached'' (higher is better); levels with ``lower is better''.",
-    r"Keep sources and scope lines readable (for example ``first hour of service, no Lyft, 30 evenings'' on slide 11 and the pilot-setting line on slides 19 and 20).",
+    r"Keep sources and scope lines readable (for example ``first hour of service, no Lyft, 30 evenings'' on slide 11 the full-evening scope line on slide 19 and the pilot-setting line on slide 20).",
     r"Check slides 7, 12, 13, 19 and 20 for text fit after any font change; the preview was rendered with LibreOffice.",
 ]

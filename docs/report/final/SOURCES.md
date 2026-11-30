@@ -1,4 +1,4 @@
-# Sources for every number in the final report (draft 4, 28 Nov 2026)
+# Sources for every number in the final report (draft 5, 30 Nov 2026)
 
 Each row maps the numbers in one part of `BlueJayNightRide_Final.tex` to the note (and section) they were copied from. Paths are relative to the repository root. `notes/` means `docs/technical/research_notes/`. Nothing in the report was computed for the report except what `make_report_figures.py` recomputes and asserts (Figures 6 to 13) and one exploratory number added in draft 2 (the 5-vs-6-van gap difference, Section 6.1 below).
 
@@ -182,3 +182,14 @@ Draft 4 adds no new result. Every number below was already in draft 3 or comes f
 | Figure 10 (E) | unchanged values; y-label now "More requests reached within 20 min than vans only (pp)" | as before |
 | Appendix D, "Plans, code and approvals" | moved from §4.2 and §5 unchanged: 02:41 ET, `e84f73b`, 10:00 ET, `ed2e7d71c937…`, 300 manifests, `1f318cef8ad4` (M7, M8, M9 run under it), decision status | as draft 2/3 rows above; `notes/m7_results_2026-11-24.md`, `notes/m8_results_2026-11-26.md`, m9/ headers (fingerprint) |
 | Table 8 (AI use) | "approved by the team (10 Nov)" for the primary measure and margins | decision log D-50 (approved 10 Nov); `preregistration_v2.md` line 74 |
+
+## Draft 5 additions (30 Nov 2026): M10, the equal Lyft cap
+| Number | Source |
+|---|---|
+| Pilot: cap 5 a night; R2(15) about 9 pp fewer than R1(10) (32.1% vs 41.1%) | `notes/miles_lyft_budget_results.md` (headline comparison) |
+| Cap 11 per evening = 0.85 × 12.8 (R1(10) uncapped mean 12.77) | `notes/m10_plan_2026-11.md` §3 |
+| 19.0% vs 22.0% not reached; −3.0 pp [−4.0, −2.0]; +0.5 [+0.1, +0.9] bookings per 100; dominates; strict 27 evenings −3.1 [−4.2, −2.0] | `notes/m10_results_2026-11-30.md` "Results"; `outputs/sim/m10/comparison_m10.md` |
+| 49% vs 32% of transferred riders cancel before the Lyft arrives | `notes/m10_results_2026-11-30.md` "D1" |
+| 9 of 9 event logs identical to M7; capping cost R2(15) 1.5 pp [0.7, 2.4] for 2.8 fewer bookings per 100; R1(10) −0.4 [−0.9, +0.1] | `notes/m10_results_2026-11-30.md` "Run record", "D1" |
+| Table 5 row M10; Table 10 row (69 runs, 13 CPU-h = sum of run wall times in `outputs/sim/m10/run_log.jsonl`, 2 h 02 min elapsed: 08:11 to 08:55 and 11:24 to 12:42 ET; means 12.9 / 10.2 min); Table 11 row (4 failed, 4 explained) | `notes/m10_results_2026-11-30.md` "Run record"; `outputs/sim/m10/comparison_m10.md`; `outputs/sim/m10/explain_failures.json` |
+| Fingerprint `d86a748df9bd`; D-68 proposed | `notes/m10_plan_2026-11.md` §4; `docs/technical/decision_log.md` D-68 |

@@ -1,6 +1,6 @@
 # Final-presentation team pack: authoring source
 
-This folder holds the source of the team-facing pack in `../v1.0/`. It uses the same scheme as the midterm pack (`docs/presentations/midterm/team_share/`). Teammates use only the files in `../v1.0/`; nothing here needs to be shared.
+This folder holds the source of the team-facing pack in `../v1.1/` (30 Nov: deck v0.6, script and handbook v0.6, report draft 5, plus a `scripts/` folder with the Markdown script, handbook and the v0.5-to-v0.6 change list; `../v1.0/`, 29 Nov, is kept). It uses the same scheme as the midterm pack (`docs/presentations/midterm/team_share/`). Teammates use only the files in `../v1.1/`; nothing here needs to be shared.
 
 ## What is in `../v1.0/`
 | File | What it is |

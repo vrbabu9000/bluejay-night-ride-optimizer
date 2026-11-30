@@ -1,8 +1,8 @@
-# Final written report (draft 4, 28 Nov 2026)
+# Final written report (draft 5, 30 Nov 2026)
 
-`BlueJayNightRide_Final.pdf` is the team's final written report (21 pages: main text, references and the AI-use disclosure on pages 1 to 18; appendices A to E on pages 18 to 21). It follows the midterm report's conventions (`docs/report/midterm/`): the ICML 2026 style, the same title block and author list, numbered references, evidence labels (OBSERVED, DERIVED, ASSUMED, DESIGNED, SIMULATED) and an AI-use disclosure with the syllabus's four items per use.
+`BlueJayNightRide_Final.pdf` is the team's final written report (22 pages: main text, references and the AI-use disclosure on pages 1 to 19; appendices A to E after them). It follows the midterm report's conventions (`docs/report/midterm/`): the ICML 2026 style, the same title block and author list, numbered references, evidence labels (OBSERVED, DERIVED, ASSUMED, DESIGNED, SIMULATED) and an AI-use disclosure with the syllabus's four items per use.
 
-**Status: draft 4, 28 Nov 2026.** Draft 3 with the round-2 fixes (`docs/presentations/final/deck/reviews/fix_list_round2.md`, "Report"): new Figures 11 to 13 (G, F, H), one sign convention, Table 5 moved to the start of Section 5, decision-log codes out of the main text, a shorter abstract. Earlier drafts are in `versions/` (`draft1_2026-11-26/`, `draft2_2026-11-26/`, `draft3_2026-11-27/`). Open items are listed below.
+**Status: draft 5, 30 Nov 2026.** Draft 4 plus the equal-Lyft-cap re-run (M10); see "Revision draft 4 → draft 5". Draft 4 is archived in `versions/draft4_2026-11-28/`. **Draft 4 (28 Nov):** Draft 3 with the round-2 fixes (`docs/presentations/final/deck/reviews/fix_list_round2.md`, "Report"): new Figures 11 to 13 (G, F, H), one sign convention, Table 5 moved to the start of Section 5, decision-log codes out of the main text, a shorter abstract. Earlier drafts are in `versions/` (`draft1_2026-11-26/`, `draft2_2026-11-26/`, `draft3_2026-11-27/`). Open items are listed below.
 
 ## Build
 
@@ -40,8 +40,20 @@ All figures follow `fig_style.py` (copied from the midterm): drawn at printed wi
 - **Codex (corrected 28 Nov):** the user has not used Codex; one team member may have. The report does not claim Codex use. A `% TEAM:` comment marks where to add it if that member confirms.
 - Decide whether to add a tie clause to the dominance rule (labelled post-hoc) or keep reporting the six-van problem as found.
 - Figure 6 (A) keeps its approved title, "The busier each van, the more re-planning pays", followed by a hedge in the caption.
-- Page count is 21 (20 in draft 3). If a limit applies, Appendix D and Table 5 are the first places to trim.
+- Page count is 22 (21 in draft 4, 20 in draft 3). If a limit applies, Appendix D and Table 5 are the first places to trim.
 - Assign presenters and confirm who answers which section at the board.
+
+## Revision draft 4 → draft 5 (30 Nov 2026)
+
+Draft 4 is archived in `versions/draft4_2026-11-28/` (tex, pdf and `make_report_figures.py`). Only M10 was added (`docs/technical/research_notes/m10_results_2026-11-30.md`, D-68 proposed); nothing else changed:
+
+1. **§6.3** ends its "predicted wait spends bookings better" paragraph with "An equal-cap comparison follows below" (it used to say an exactly matched baseline was not run) and gains a paragraph "Under the same Lyft cap, predicted wait still wins" (exploratory): Miles Zhou's pilot (about 9 pp at cap 5), then M10 on the M7 evenings (cap 11): −3.0 pp [−4.0, −2.0], +0.5 bookings per 100, dominates; strict agrees; cancellation shares; equivalence with M7 and what capping cost each rule.
+2. **Tables.** Table 5 gains an M10 row (caption now 10 to 30 November); Table 10 (compute) and Table 11 (failed checks) gain M10 rows. The §6.2 run total stays "about 2,250 … 38 failed" with "M10 later added 69 runs and 4 explained failed checks", so it still matches the deck.
+3. **One clause each** in the abstract, Section 8 (one cap value, five vans; M10 is exploratory), Section 9 (conclusion), Appendix C, Appendix D ("Plans, code and approvals": fingerprint `d86a748df9bd`, not yet approved), the AI-use table and the Responsibility paragraph (M10 design drafted by AI, not yet approved).
+4. `SOURCES.md` has a "Draft 5 additions" section for every new number.
+5. **Cross-check fix (30 Nov, same draft).** The revalidation against the deck and the midterm report found one stale count: §1 said "the ten tests … three exploratory follow-ups" and §5 "(M5a to M9-S)". With M10 these read "eleven tests … four exploratory follow-ups" and "(M5a to M10)". Every other headline number checked agrees with the deck and its results notes (`docs/presentations/final/deck/reviews/revalidation_v0.6_2026-11-30.md`).
+
+Build clean (no overfull boxes, no undefined references, no LaTeX warnings); 22 pages. The figure PDFs are rewritten by every build (new timestamps only); none changed in content.
 
 ## Revision draft 3 → draft 4 (28 Nov 2026)
 
