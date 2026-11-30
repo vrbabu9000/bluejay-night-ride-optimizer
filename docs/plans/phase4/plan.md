@@ -1,6 +1,6 @@
 # Phase 4, Simulator and dispatcher: plan (v2, 10 Nov 2026)
 
-**Status (updated 28 Nov 2026):** compute done; final reporting. M0–M9 done and verified (milestone table below). D-51 (confirmation) and D-63 to D-67 approved by the team 27 Nov. Final deck v0.4 and final report draft 4 written 28 Nov; next: team read-through and rehearsal for the 1 Dec talk. History of this line and every run: `log.md`.
+**Status (updated 28 Nov 2026):** compute done; final reporting. M0–M9 done and verified (milestone table below); M10 (Lyft cap on full evenings, exploratory) done 30 Nov, D-68 proposed. D-51 (confirmation) and D-63 to D-67 approved by the team 27 Nov. Final deck v0.4 and final report draft 4 written 28 Nov; next: team read-through and rehearsal for the 1 Dec talk. History of this line and every run: `log.md`.
 
 **Authority.** This plan only sequences the work. What to build is in `docs/technical/scenario_spec.md` v0.9 §17 (build contract) and `docs/technical/model_design.md` v0.6 (G is defined in §6.1); decisions are in `docs/technical/decision_log.md`; the milestone list and its reasons are in `docs/technical/scenario_methodology.md` v1.7 §8.
 
@@ -25,6 +25,7 @@
 | M7 | Experiment grid | **Done 24 Nov** (D-65 approved 27 Nov; plan `research_notes/m7_plan_2026-11.md`, results `research_notes/m7_results_2026-11-24.md`): base pattern, six rules × 5/6 vans, 30 full evenings; H3 supported |
 | M8 | Sensitivity (patience, Lyft delay, acceptance) | **Done 26 Nov** (D-66 approved 27 Nov; `research_notes/m8_results_2026-11-26.md`): 780 runs, 30 nights; R2(15)/R3(2) beat R0 in every setting, R1 rules do not; patience moves the effect most |
 | M9 | Follow-ups: Lyft rules under greedy G; everything worse at once; threshold sweep | **Done 27 Nov** (D-67 approved 27 Nov; `research_notes/m9_results_2026-11-27.md`): 540 runs, exploratory. Predicted-wait rules help more under greedy; G + R2(15) beats C alone at 5 vans (11.4 bookings/100). All three bad assumptions together leave almost no Lyft gain (R3(2) −1.0, R2(15) tie). Thresholds trade riders for bookings with diminishing returns |
+| M10 | Lyft cap on full evenings (re-run of Miles's MP-1 headline under M7 settings) | **Done 30 Nov** (D-68 proposed, not yet approved; plan `research_notes/m10_plan_2026-11.md`, results `research_notes/m10_results_2026-11-30.md`): 69 runs, exploratory. Under a cap of 11 Lyft handovers an evening, R2(15) leaves 3.0 points fewer requests not reached in 20 min than R1(10) (19.0% vs 22.0%; 95% −4.0 to −2.0), +0.5 bookings/100; dominates. Pilot gap was about 9 points |
 
 Not in Phase 4 scope until decided: heuristic T, hindsight H, calibration, the L7 taper and shift ends, R4(14, 6) (P-13).
 
