@@ -1,5 +1,7 @@
 # Blue Jay Night Ride: final package (talk 1 Dec 2026)
 
+> **29 Nov 2026: for the talk, use the team prep pack instead:** [`docs/presentations/final/team_share/v1.0/`](../docs/presentations/final/team_share/v1.0/) (deck v0.5 with Miles's two slides, presenters named, guide, briefs, report, methodology). The deck and script in `1_presentation/` here are v0.4 and out of date; the report, figures and supporting files are unchanged and still current.
+
 Copies made 28 Nov 2026 from the working files (checked identical to the originals on 28 Nov). If anything is edited again, edit the originals (paths below) and re-copy. Project overview: the [repository README](../README.md); all documents: [docs/README.md](../docs/README.md).
 
 | Folder | File | What it is | Original |

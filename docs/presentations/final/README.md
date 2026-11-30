@@ -1,10 +1,11 @@
 # Final presentation materials (talk Mon 1 Dec 2026)
 
-Working folder for the final talk. A copy of every deliverable is also in [`final_package_2026-12-01/`](../../../final_package_2026-12-01/README.md) at the repository root; edit the files here, then re-copy.
+Working folder for the final talk. **Team prep pack (29 Nov, same scheme as the midterm): [`team_share/v1.0/`](team_share/v1.0/)**, built from the script and handbook by [`team_share/src/`](team_share/src/README.md); start with `00_Start_Here.pdf`. An earlier copy of the deliverables (deck v0.4) is in [`final_package_2026-12-01/`](../../../final_package_2026-12-01/README.md).
 
 | Path | What it is |
 |---|---|
-| [`deck/`](deck/README.md) | The deck (draft v0.4, 28 Nov; 21 core slides, backups B1 to B20), speaking script, Q&A handbook, number check, reviews, earlier drafts |
+| [`deck/`](deck/README.md) | The deck (v0.5, 29 Nov: v0.4 plus Miles's two Lyft-budget slides; 23 core slides, backups B1 to B20 on 25 to 44), speaking script and Q&A handbook (v0.5, presenters named), number check (v0.4), reviews, earlier drafts |
+| [`team_share/`](team_share/src/README.md) | Team preparation pack: start-here, guide, deck PDF, methodology, report, tests and compute, four presenter briefs with verification activities, designer copy |
 | [`tests_and_compute.md`](tests_and_compute.md) | Single source for the talk and report: each test (assumed, varied, showed, kind), the assumptions we could not calibrate, compute per test, what was painful, failed checks |
 | [`figure_notes.md`](figure_notes.md) | What each result figure shows, with its numbers and sign convention |
 | [`design_decisions.md`](design_decisions.md) | Why each design choice was made |
