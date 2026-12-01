@@ -1,4 +1,4 @@
-"""Team-pack content for the final presentation that is not already in the v0.6 script and handbook.
+"""Team-pack content for the final presentation that is not already in the v0.7 script and handbook.
 
 Everything here is LaTeX (XeLaTeX). The slide narration, transitions, context and preparation notes are read from
 docs/presentations/final/deck/speaking_script.md and slide_explanations.md by build_pack.py, so the shared guide
@@ -6,13 +6,22 @@ and the four presenter briefs always use the same words. Same scheme as the midt
 (docs/presentations/midterm/team_share/src/content.py).
 """
 
-PACK_VERSION = "v1.1"
+PACK_VERSION = "v1.2"
 PACK_DATE = "30 November 2026"
 TALK_DATE = "Monday 1 December 2026"
-DECK_VERSION = "v0.6 (v0.5 with slide 19 on full evenings, M10)"
-DECK_PPTX = "BlueJay_Final_draft_v0.6.pptx"
-NCORE = 23                      # core slides; 24 is the backup divider; backups B1 to B20 are slides 25 to 44
-NDIVIDER = 24
+DECK_VERSION = "v0.7 (the team's redesign, with slide 19 on full evenings and the revalidation fixes)"
+DECK_PPTX = "BlueJay_Final_v0.7.pptx"
+NCORE = 23                      # core slides, numbered 1 to 23 as printed on the slides
+NDIVIDER = 24                   # v0.6 numbering of the divider; backups B1 to B20 are 25 to 44 in v0.6 numbering
+OPENING = 4                     # v0.7: logo, team, artwork and cover slides come before slide 1
+
+
+def pos(n):
+    """Position in the v0.7 PowerPoint (= page of its PDF) of slide n in v0.6 numbering (core 1-23, divider 24, backups 25-44)."""
+    return OPENING + 1 if n == 1 else n + OPENING
+
+
+POSITIONS = "48 slides: 4 opening slides, core slides 1 to 23 at positions 5 to 27, backup divider at 28, backups B1 to B20 at 29 to 48"
 TARGET = "18 to 20 minutes"
 
 METH_VERSION = "v1.9"
@@ -409,8 +418,8 @@ CONCEPTS = {
 }
 
 OPEN_ACTIONS = [
-    r"\textbf{Whole team, before the talk:} review slides 19 and 20. Slide 19 now shows the full-evening re-run (M10; exploratory, frozen before its runs, D-68 proposed). Slide 20 is still Miles's pilot result, not frozen in advance. Backup B19 (slide 43) now marks both as not yet reviewed. Decide whether slide 20 stays in the core.",
-    r"\textbf{Slide editor:} deck v0.6 changed only slides 19, 20 (one line) and B19; the list of changes is in this pack's scripts folder (changes\_v0.5\_to\_v0.6.md). Copy those changes into any re-edited version.",
+    r"\textbf{Whole team, before the talk:} review slides 19 and 20. Slide 19 now shows the full-evening re-run (M10; exploratory, frozen before its runs, D-68 proposed). Slide 20 is still Miles's pilot result, not frozen in advance. Backup B19 (position 47) marks both as not yet reviewed. v0.7 removes slide 20's overclaim; decide whether slide 20 stays in the core.",
+    r"\textbf{Slide editor:} v0.7 is your redesign with the v0.6 changes and five wording fixes applied; every change is listed in this pack's scripts folder (changes\_v0.6\_to\_v0.7.md). Edit v0.7 from now on, not an older copy. Two points are left for the team: the course number on the team slide and slide 20's title.",
     r"\textbf{Timing:} the script is about 21 minutes against an " + "18 to 20 minute" + r" target. The cut order is in the guide (Presenters section). A timed full rehearsal replaces the estimate.",
     r"\textbf{Vignesh:} confirm with the team the reason given for the 15-minute speed pass mark on slide 12.",
     r"\textbf{Miles:} confirm whether Codex was used anywhere in the project (report AI disclosure; nothing claims it now).",
@@ -418,7 +427,7 @@ OPEN_ACTIONS = [
 
 DESIGNER_NOTES = [
     r"The presentation content is frozen. Restyling must not change meaning, numbers, rule names or slide order.",
-    r"\textbf{The slide count and order are frozen} (23 core slides, the divider on slide 24, backups on 25--44): every slide number in the guide, the briefs and the Q\&A table depends on them.",
+    r"\textbf{The slide count and order are frozen} (48 slides: 4 opening slides, core slides 1--23 at positions 5--27, the divider at 28, backups at 29--48): every slide number in the guide, the briefs and the Q\&A table depends on them.",
     r"Keep the evidence tags (CONFIRMATORY, SENSITIVITY, EXPLORATORY) and the not-yet-reviewed caveat on slides 19 and 20. Do not rely on colour alone.",
     r"Keep the sign cues: differences drawn as ``more requests reached'' (higher is better); levels with ``lower is better''.",
     r"Keep sources and scope lines readable (for example ``first hour of service, no Lyft, 30 evenings'' on slide 11 the full-evening scope line on slide 19 and the pilot-setting line on slide 20).",

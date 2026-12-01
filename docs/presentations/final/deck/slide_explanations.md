@@ -1,6 +1,6 @@
-# Preparation handbook: slide explanations (final presentation, deck v0.6, 30 Nov 2026)
+# Preparation handbook: slide explanations (final presentation, deck v0.7, 30 Nov 2026)
 
-This handbook backs every slide of [BlueJay_Final_draft_v0.6.pptx](BlueJay_Final_draft_v0.6.pptx). **v0.6 (30 Nov):** slide 19 now shows the Lyft cap re-run on full evenings (M10, D-68 proposed; section rewritten below); slide 20's scope line and B19's status table changed; nothing else (`reviews/changes_v0.5_to_v0.6.md`). **v0.5 (29 Nov, Miles):** the v0.4 deck plus two exploratory slides on a Lyft budget (slides 19 and 20, new sections below); limits, takeaways and closing are now slides 21 to 23 and backups B1 to B20 are slides 25 to 44. Presenters: Irfan Setiadi (1 to 5), Youzhi Zhang (6 to 10), Vignesh Rajesh Babu (11 to 14), Miles Zhou (15 to 23). **v0.4 (28 Nov, review round 2, `reviews/fix_list_round2.md`):** the outcome is defined on slides 3 and 10 (a Lyft at the curb within 20 min counts as reached); slide 9 is a roadmap of five questions; slide 10 is "How we judge better" with the evidence-tag key, and the freeze timeline moved to backup B20; slides 4, 6 and 8 are native diagrams; codes, "pp", Greek symbols and "MILP" are off the core slides except slide 7; result figures A, C, E and G now show differences with positive = better; footnote lines carrying test codes are cropped off Figures D, E, F and H on the slides. v0.3 rebalanced the talk around the Lyft-rule findings (M7, M8, M9), adds the chain of tests (slide 9), the freeze timeline (slide 10), the compute story (slide 12, backups B15 to B17), the assumptions we moved (slides 15 to 17) and M9 (slides 14, 17, 18). For each core slide it gives the purpose, how the test was told (assumed, showed, varied, showed), the evidence, the sources, and likely questions with answers a teammate can defend at the board. The narration is in [speaking_script.md](speaking_script.md) under the same anchor (`#s01` to `#s23`); every number is traced in [numbers_check.md](numbers_check.md).
+This handbook backs every slide of [BlueJay_Final_v0.7.pptx](BlueJay_Final_v0.7.pptx). **v0.7 (30 Nov, the team's redesign):** the slides were restyled by a teammate from v0.5; v0.7 applies the v0.6 changes and the revalidation fixes to that redesign (`reviews/changes_v0.6_to_v0.7.md`). **Slide numbers in this handbook are the numbers printed on the slides (1 to 23).** The redesign opens with four slides (logo, team, artwork, cover title) before slide 1, so in PowerPoint each core slide sits 4 places later (slide 1 at position 5, slide 22 at 26, slide 23 at 27); the backup divider is position 28 and B1 to B20 are positions 29 to 48. **v0.6 (30 Nov):** slide 19 now shows the Lyft cap re-run on full evenings (M10, D-68 proposed; section rewritten below); slide 20's scope line and B19's status table changed; nothing else (`reviews/changes_v0.5_to_v0.6.md`). **v0.5 (29 Nov, Miles):** the v0.4 deck plus two exploratory slides on a Lyft budget (slides 19 and 20, new sections below); limits, takeaways and closing are now slides 21 to 23 and backups B1 to B20 are slides 25 to 44. Presenters: Irfan Setiadi (1 to 5), Youzhi Zhang (6 to 10), Vignesh Rajesh Babu (11 to 14), Miles Zhou (15 to 23). **v0.4 (28 Nov, review round 2, `reviews/fix_list_round2.md`):** the outcome is defined on slides 3 and 10 (a Lyft at the curb within 20 min counts as reached); slide 9 is a roadmap of five questions; slide 10 is "How we judge better" with the evidence-tag key, and the freeze timeline moved to backup B20; slides 4, 6 and 8 are native diagrams; codes, "pp", Greek symbols and "MILP" are off the core slides except slide 7; result figures A, C, E and G now show differences with positive = better; footnote lines carrying test codes are cropped off Figures D, E, F and H on the slides. v0.3 rebalanced the talk around the Lyft-rule findings (M7, M8, M9), adds the chain of tests (slide 9), the freeze timeline (slide 10), the compute story (slide 12, backups B15 to B17), the assumptions we moved (slides 15 to 17) and M9 (slides 14, 17, 18). For each core slide it gives the purpose, how the test was told (assumed, showed, varied, showed), the evidence, the sources, and likely questions with answers a teammate can defend at the board. The narration is in [speaking_script.md](speaking_script.md) under the same anchor (`#s01` to `#s23`); every number is traced in [numbers_check.md](numbers_check.md).
 
 **Statement labels** (as at the midterm): **observed** (read from April's dashboards), **derived** (computed from observed numbers), **assumed** (our modelling choice), **simulated** (produced by our model). A simulated result is never a Hopkins fact.
 
@@ -474,11 +474,11 @@ Steps: 0.47, 0.33 (predicted wait) and 0.44, 0.32 (Lyft sooner) extra riders rea
 
 <a id="s19"></a>
 ## 19 · Same Lyft cap: which rule should spend it? (M10 on full evenings; rewritten in v0.6)
-**Purpose.** If nobody can price a Lyft trip, cap the number of bookings instead: when both rules have the same cap, does acting on the predicted wait still beat waiting for time to pass?
+**Purpose.** If nobody can price a Lyft trip, cap the number of Lyft handovers instead: when both rules have the same cap, does acting on the predicted wait still beat waiting for time to pass?
 
 **Status (say it if asked).** Exploratory. Miles first ran the idea on the small pilot (MP-1, 28 to 29 Nov). On 30 Nov the team re-ran his headline comparison on full evenings (M10). Its comparisons, nights, cap and decision rules were frozen before any M10 run (plan sha `30cc07b67391`), but after the pilot results were seen, so it is exploratory, not confirmatory. D-68 is proposed and not yet approved by the team.
 
-**Setting: the same as slide 13** (the slide says "same rider assumptions as slides 13 to 18"; read it as slide 13: slides 16 and 17 moved the assumptions, slide 19 uses the base ones). Full normal evenings (L6 base, 168 requests), 5 vans, M7's 30 evenings, the optimizer as in M7, base rider assumptions (patience median 18 min, Lyft median 8 min, everyone accepts). **The cap:** at most 11 handovers to Lyft per evening for each rule; once spent, the rule stops firing. 11 = 0.85 × 12.77, the mean bookings of "after 10 min" uncapped in M7, the same ratio as Miles's pilot cap (5 against 5.9).
+**Setting: the same as slide 13** (v0.7 says "base rider assumptions, as on slide 13"; v0.6 said "slides 13 to 18", which was loose: slides 16 and 17 moved the assumptions, slide 19 uses the base ones). Full normal evenings (L6 base, 168 requests), 5 vans, M7's 30 evenings, the optimizer as in M7, base rider assumptions (patience median 18 min, Lyft median 8 min, everyone accepts). **The cap:** at most 11 handovers to Lyft per evening for each rule; once spent, the rule stops firing. 11 = 0.85 × 12.77, the mean bookings of "after 10 min" uncapped in M7, the same ratio as Miles's pilot cap (5 against 5.9).
 
 **What it shows** (`m10_results_2026-11-30.md`; paired bootstrap over 30 evenings, B 10,000, seed 20261110):
 | Plain name | Code | Not reached in 20 min | Bookings per 100 requests | P90 wait |
@@ -536,17 +536,18 @@ Steps: 0.47, 0.33 (predicted wait) and 0.44, 0.32 (Lyft sooner) extra riders rea
 | Typical (median) wait | 8.85 min | 8.95 min |
 
 **How to read it.**
-- Under the D-50 amendment 1 rule the shaped split comes out ahead of the flat cap (results note). The effect is **0.1 point** on the primary measure and 0.3 min on the P90 wait; the typical wait is 0.1 min longer.
-- Only the 4 Friday and 4 Sunday nights have a different cap from the flat version; the other 22 nights have the same cap in both. So the difference comes from 8 nights.
+- Under the D-50 amendment 1 rule the shaped split comes out ahead of the flat cap (results note), **through the P90 wait only**. Re-run 30 Nov, paired 95%: primary −0.12 points [−0.60, +0.36] (not better); P90 −0.27 min [−0.56, −0.03] (better); bookings identical. The typical wait is 0.1 min longer.
+- Only the 4 Friday and 4 Sunday nights have a different cap from the flat version; the other 22 nights have the same cap in both. So the difference comes from 8 nights (on the primary measure, 5 nights differ at all).
 - The pilot nights are independent draws with no weekday pattern; the weekday is a label from the mapping above. Any gain comes from moving bookings between nights (a cap of 4 on some nights helps a little more than a cap of 2 on others hurts), not from following real weekday demand. The design doc says this itself.
 - Fair summary: **shaping the budget costs nothing here; whether it helps needs evenings with real weekday demand**, which the project has not built.
 
-**Wording guards.** Do not repeat the slide's "statistically dominates" as a finding about Night Ride; say "comes out ahead under our comparison rule, by a tenth of a point". Miles tried eight budgeted or paced variants (nine counting the first pacing setting) with no multiplicity control, so a small winner among them is weak evidence.
+**Wording guards.** Do not say "statistically dominates" (v0.6's wording, removed from the slide in v0.7); say "same bookings and share reached, slightly shorter slowest waits". Miles tried eight budgeted or paced variants (nine counting the first pacing setting) with no multiplicity control, so a small winner among them is weak evidence.
 
 **Likely questions.**
 - *Why 90?* Thirty nights × 3, so the shaped and flat versions have the same average.
 - *Would this work at Hopkins?* Not shown. It needs scenarios whose demand really varies by weekday.
-- *Is 0.1 point within noise?* The interval clears zero under the comparison rule, but the effect is tiny, rests on 8 nights and is exploratory. Treat it as "no cost", not "a gain".
+- *Is 0.1 point within noise?* Yes. Re-run on 30 Nov: −0.12 points [−0.60, +0.36]. The interval includes 0, and only 5 of 30 nights differ at all (3 better, 2 worse). The comparison rule counts it as "dominates" only because the P90 wait is shorter, −0.27 min [−0.56, −0.03], with the same bookings. Treat it as "no cost", not "a gain" (`reviews/revalidation_v0.6_2026-11-30.md` §3).
+- *Does it dominate on the primary measure?* No. It is no worse on the primary measure and better only on the P90 wait. v0.7's slide says exactly that; v0.6's overclaimed.
 
 **Sources.** `research_notes/miles_lyft_budget_results.md` (Phase 5, including the median-wait note added 29 Nov); `miles_dispatcher_lyft_budget_design.md` §7; insight T07 (`docs/evidence/insights/`, restricted).
 
@@ -594,7 +595,7 @@ Steps: 0.47, 0.33 (predicted wait) and 0.44, 0.32 (Lyft sooner) extra riders rea
 
 <a id="s23"></a>
 ## 23 · Thank you
-Closing slide; backups follow (jump table in the script and on slide 24).
+Closing slide; backups follow (jump table in the script and on the backup divider, PowerPoint position 28).
 
 ---
 

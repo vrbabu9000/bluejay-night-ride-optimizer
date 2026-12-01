@@ -1,6 +1,6 @@
-# Final presentation speaking script (deck v0.6, 30 Nov 2026)
+# Final presentation speaking script (deck v0.7, 30 Nov 2026)
 
-**Talk:** Monday 1 December 2026. **Deck:** [BlueJay_Final_draft_v0.6.pptx](BlueJay_Final_draft_v0.6.pptx) (23 core slides, backup divider 24, backups B1 to B20 = slides 25 to 44). **v0.6 (30 Nov):** slide 19 now shows the Lyft cap re-run on full evenings (M10); the narration of slides 19, 20 and 21 changed to match, nothing else (list: `reviews/changes_v0.5_to_v0.6.md`). Slide numbers are as in v0.5. **v0.5 (29 Nov, Miles):** the v0.4 deck unchanged, plus two exploratory slides on a Lyft budget, inserted as slides 19 and 20; every slide after 18 moves down two (limits 21, takeaways 22, closing 23). This script follows v0.5: slides 19 and 20 are new, the rest is renumbered, and the presenters are named. v0.4 applied the round-2 review fixes (`reviews/fix_list_round2.md`): the outcome is defined on slides 3 and 10, slide 9 is a roadmap of five questions, slide 10 says how we judge "better" (the freeze timeline is now backup B20), slides 4, 6 and 8 are native diagrams, and codes are off the core slides; see the README.
+**Talk:** Monday 1 December 2026. **Deck:** [BlueJay_Final_v0.7.pptx](BlueJay_Final_v0.7.pptx) (48 slides: 4 opening slides, core slides 1 to 23 at positions 5 to 27, backup divider 28, backups B1 to B20 at 29 to 48). **v0.7 (30 Nov, the team's redesign):** the slides were restyled by a teammate from v0.5; v0.7 applies the v0.6 changes and the revalidation fixes to that redesign (`reviews/changes_v0.6_to_v0.7.md`). **Slide numbers in this script are the numbers printed on the slides (1 to 23).** The redesign opens with four slides (logo, team, artwork, cover title) before slide 1, so in PowerPoint each core slide sits 4 places later (slide 1 at position 5, slide 22 at 26, slide 23 at 27); the backup divider is position 28 and B1 to B20 are positions 29 to 48. **v0.6 (30 Nov):** slide 19 now shows the Lyft cap re-run on full evenings (M10); the narration of slides 19, 20 and 21 changed to match, nothing else (list: `reviews/changes_v0.5_to_v0.6.md`). Slide numbers are as in v0.5. **v0.5 (29 Nov, Miles):** the v0.4 deck unchanged, plus two exploratory slides on a Lyft budget, inserted as slides 19 and 20; every slide after 18 moves down two (limits 21, takeaways 22, closing 23). This script follows v0.5: slides 19 and 20 are new, the rest is renumbered, and the presenters are named. v0.4 applied the round-2 review fixes (`reviews/fix_list_round2.md`): the outcome is defined on slides 3 and 10, slide 9 is a roadmap of five questions, slide 10 says how we judge "better" (the freeze timeline is now backup B20), slides 4, 6 and 8 are native diagrams, and codes are off the core slides; see the README.
 
 **How to read this file.**
 - Each slide has a short **context** line, the **spoken** narration (quoted, `>`) and the spoken **transition**. Only quoted text is said aloud.
@@ -44,26 +44,26 @@ Handoffs are marked **⇄** after slides 5, 10 and 14. Miles's section is the lo
 | roadmap question 1; 2; 3; 4; 5 | M5b; M5c and M5d; M7; M9 part G; M8, M9 parts J and S |
 
 ## Q&A jump table
-In PowerPoint slide show, type the number and press Enter. Type **22** and press Enter to return to the takeaways.
+In PowerPoint slide show, type the number in brackets (the slide's position in the v0.7 file) and press Enter. Type **26** and press Enter to return to the takeaways (slide 22).
 
 | Question is about | Go to |
 |---|---|
-| Weighted vs lexicographic, time windows, "exact" | slide 7 notes, then B2 (26) |
-| A code in a file or note | B1 (25) |
-| The optimizer's cost terms, the waiting penalty | B2 (26) |
-| Any single test in detail (assumed, varied, showed, dates) | B3 (27), B4 (28) |
-| When each test was frozen, run and analysed | B20 (44) |
-| Other conditions, the re-plan timer | B5 (29) |
-| Night by night, full evenings, waits, ride times | B6 (30), B7 (31) |
-| The shortcut tests, the pass mark that failed | B8 (32), B9 (33) |
-| Any Lyft-rule number at 5 or 6 vans; the pre-registered test | B10 (34), B11 (35) |
-| Any one-at-a-time sensitivity number | B12 (36) |
-| Lyft rules under greedy, 6 vans | B13 (37) |
-| All three at once, threshold steps, strict versions | B14 (38) |
-| Computing time per test; "why so slow?" | B15 (39), B16 (40) |
-| Failed checks; the unexplained night | B17 (41) |
-| The stopping rule, night r26 | B18 (42) |
-| What is approved | B19 (43) |
+| Weighted vs lexicographic, time windows, "exact" | slide 7 notes, then B2 (30) |
+| A code in a file or note | B1 (29) |
+| The optimizer's cost terms, the waiting penalty | B2 (30) |
+| Any single test in detail (assumed, varied, showed, dates) | B3 (31), B4 (32) |
+| When each test was frozen, run and analysed | B20 (48) |
+| Other conditions, the re-plan timer | B5 (33) |
+| Night by night, full evenings, waits, ride times | B6 (34), B7 (35) |
+| The shortcut tests, the pass mark that failed | B8 (36), B9 (37) |
+| Any Lyft-rule number at 5 or 6 vans; the pre-registered test | B10 (38), B11 (39) |
+| Any one-at-a-time sensitivity number | B12 (40) |
+| Lyft rules under greedy, 6 vans | B13 (41) |
+| All three at once, threshold steps, strict versions | B14 (42) |
+| Computing time per test; "why so slow?" | B15 (43), B16 (44) |
+| Failed checks; the unexplained night | B17 (45) |
+| The stopping rule, night r26 | B18 (46) |
+| What is approved | B19 (47) |
 | Cost of a van vs Lyft trips; which threshold to use | Out of scope: no money in the model (D-45) |
 
 ---
@@ -216,15 +216,15 @@ In PowerPoint slide show, type the number and press Enter. Type **22** and press
 ## 19 · Same Lyft cap: which rule should spend it? (P4 Miles, 1:00)
 **Context.** Lyft cap on full evenings (M10, D-68 proposed), exploratory, not yet reviewed by the team. Same setting as slide 13: 5 vans, full normal evenings, the optimizer, base rider assumptions (slides 16 and 17 moved those assumptions; slide 19 does not). The cap counts handovers to Lyft; if asked why bookings (9 to 10 an evening) are below 11, a rider who gives up during the 2-minute ordering lag is never booked. Comparisons were frozen before the runs, after Miles's small pilot was seen. Say the plain names; codes are in the notes.
 
-> One follow-up, which I first tried on our small pilot: if only a fixed number of Lyfts can be booked each evening, which rule should use them? We re-ran it on the full evenings from slide thirteen, with both rules capped at eleven Lyfts an evening. Waiting ten minutes, then sending a Lyft, leaves twenty-two percent of requests not reached within twenty minutes. Acting on the predicted wait, with the same cap and about the same bookings, leaves nineteen: three points fewer, with a range of two to four. On the pilot the gap looked like nine points; on full evenings it is three. So predict, don't wait holds under a fixed cap too.
+> One follow-up, which I first tried on our small pilot: if only a fixed number of Lyfts can be booked each evening, which rule should use them? We re-ran it on the full evenings from slide thirteen, with both rules capped at eleven Lyft handovers an evening. Waiting ten minutes, then sending a Lyft, leaves twenty-two percent of requests not reached within twenty minutes. Acting on the predicted wait, with the same cap and about the same bookings, leaves nineteen: three points fewer, with a range of two to four. On the pilot the gap looked like nine points; on full evenings it is three. So predict, don't wait holds under a fixed cap too.
 
 **Transition** > And if the budget is set for the whole month?
 
 <a id="s20"></a>
 ## 20 · Dynamic allocation: shape the budget, don't flatten it (P4 Miles, 0:55)
-**Context.** Exploratory, on the small pilot (2 vans, 28 requests, one hour, 30 nights); unlike slide 19, not re-run on full evenings. The weekday shape follows April's Lyft use, but the pilot evenings carry no real weekday pattern, and the gain is a tenth of a point. Say it plainly; do not repeat the slide's "statistically dominates" as a finding about Night Ride.
+**Context.** Exploratory, on the small pilot (2 vans, 28 requests, one hour, 30 nights); unlike slide 19, not re-run on full evenings. The weekday shape follows April's Lyft use, but the pilot evenings carry no real weekday pattern, and the gain is a tenth of a point. Say it plainly; do not call it "statistically dominates" (v0.6's wording, removed in v0.7).
 
-> Second, back on the small pilot: if the month's total is fixed, should every night get the same share? Here ninety Lyfts a month are split by weekday, following April's Lyft use: Fridays four, Sundays two, other nights three, against a flat three. Bookings are the same. The shaped split comes out ahead under our comparison rule, but only just: forty-two point four to forty-two point three percent not reached, the slowest waits about twenty seconds shorter, the typical wait slightly longer. Our pilot evenings have no real weekday pattern, so the fair reading is: shaping costs nothing here, and real weekday demand would show whether it helps.
+> Second, back on the small pilot: if the month's total is fixed, should every night get the same share? Here ninety Lyfts a month are split by weekday, following April's Lyft use: Fridays four, Sundays two, other nights three, against a flat three. Bookings are the same. The shaped split comes out ahead under our comparison rule, but only on the slowest waits, about fifteen seconds shorter. The share not reached is the same within noise, forty-two point four against forty-two point three percent, and the typical wait is slightly longer. Our pilot evenings have no real weekday pattern, so the fair reading is: shaping costs nothing here, and real weekday demand would show whether it helps.
 
 **Transition** > It is just as important to say what this does not show.
 

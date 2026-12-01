@@ -42,3 +42,11 @@ Slides 1 to 18, 21 to 23, the backup divider and B1 to B18, B20. The fix-list fr
 - `speaking_script.md`: slide 19 narration rewritten for the full-evening numbers; slide 20 opens "Second, back on the small pilot"; one sentence on slide 21 adjusted; presenter reference updated; **Q&A jump table backup numbers corrected** (they still had v0.4's numbers, two too low; B1 is slide 25). About 2,414 words, about 21 min with pauses.
 - `slide_explanations.md`: slide 19 section rewritten (setting, table, checks, wording guards, likely questions); slide 20 and 21 status lines and the B19 row adjusted.
 - `numbers_check.md` / `check_numbers.py` were not extended to slide 19's new numbers; each number above was copied from `m10_results_2026-11-30.md` and `outputs/sim/m10/comparison_m10.md`.
+
+## Found after v0.6 was built (revalidation, 30 Nov): suggested, not applied
+The full check of v0.6 (`revalidation_v0.6_2026-11-30.md`) found no number errors. It found five wording points; they are **not** in the PPTX, so apply them in your copy if the team agrees:
+1. **Slide 1:** drop "· draft v0.4" from the date line (stale label).
+2. **Slide 19, subtitle and table header:** the cap counts **handovers**, not bookings. Say "capped at 11 Lyft handovers an evening" (subtitle: "If the number of Lyft handovers is capped instead of priced…"). The table shows 9.3 and 10.1 bookings under a cap of 11; riders who give up during the 2-minute ordering lag use a handover without a booking.
+3. **Slide 19, scope line:** "Same rider assumptions as slides 13 to 18" → "Same base rider assumptions as slide 13" (slides 16 and 17 move them).
+4. **B19 (slide 43), source line:** add D-68 and `miles_lyft_budget_results.md` (MP-1), since the table now has that row.
+5. **Slide 20, conclusion line and takeaway bar:** a re-run with paired intervals shows that the shaped cap is **not** better on the main measure (−0.12 points [−0.60, +0.36]). It "dominates" only through a shorter P90 wait (−0.27 min [−0.56, −0.03]). Suggested: "Same bookings and the same share reached; the slowest waits slightly shorter. Pilot only." Drop "statistically dominates" (fix list §B).

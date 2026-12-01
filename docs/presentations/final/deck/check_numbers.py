@@ -1,9 +1,13 @@
-"""Self fact-check for the final deck (draft v0.4, 28 Nov 2026; slide numbers follow v0.4).
+"""Self fact-check for the final deck (draft v0.6, 30 Nov 2026; slide numbers follow v0.6).
+
+v0.6 numbering: 23 core slides (19 and 20 are the Lyft-cap addendum, 21 limits, 22 takeaways,
+23 questions), divider 24, backups B1 to B20 on slides 25 to 44. Rows written for v0.4 had the
+takeaways on slide 20; they now say 22.
 
 For every number used on a slide or in the speaker notes, list where it appears, the exact
 string expected in its source note, and the source file. The script checks that the string
 really occurs in the source (after normalising minus signs and spaces) and that it occurs in
-build_deck.js or speaking_script.md, then writes numbers_check.md.
+build_deck_v0.6.js, speaking_script.md or slide_explanations.md, then writes numbers_check.md.
 
 Run from the repository root:  python3 docs/presentations/final/deck/check_numbers.py
 """
@@ -37,6 +41,10 @@ CC = RN + "compute_constraints_2026-11-18.md"
 M5A = RN + "m5a_compute_2026-11-10.md"
 MD = "docs/technical/model_design.md"
 FIX = "docs/report/final/reviews/fix_list.md"
+M10 = RN + "m10_results_2026-11-30.md"
+M10O = "outputs/sim/m10/comparison_m10.md"
+MP1 = RN + "miles_lyft_budget_results.md"
+T07 = "docs/evidence/insights/t07.md"
 
 # (slides where used, what it is, value as shown, string to find in source, source file)
 ROWS = [
@@ -64,10 +72,10 @@ ROWS = [
     ("B20", "M5b preregistration frozen", "11 Nov", "FROZEN 2026-11-11", M5B),
     ("B20", "M7 plan frozen", "24 Nov", "FROZEN 2026-11-24", M7),
     ("B20", "M8 plan frozen", "25 Nov", "FROZEN 2026-11-25", M8),
-    ("11, 20, B5", "Primary C − G (5 vans, normal)", "−6.35 [−8.65, −4.17]", "−6.35 pp [−8.65, −4.17]", M5B),
+    ("11, 22, B5", "Primary C − G (5 vans, normal)", "−6.35 [−8.65, −4.17]", "−6.35 pp [−8.65, −4.17]", M5B),
     ("11, B5", "Primary levels", "22.3% vs 28.7%", "| Not reached within 20 min | 22.3% | 28.7% |", M5B),
     ("11, B5", "6 vans C − G", "−4.17 [−5.68, −2.71]", "−4.17 [−5.68, −2.71]", M5B),
-    ("11, 20, B5, B18", "Busy C − G, 26 nights", "−12.47 [−14.78, −10.10]", "−12.47 [−14.78, −10.10]", M5B),
+    ("11, 22, B5, B18", "Busy C − G, 26 nights", "−12.47 [−14.78, −10.10]", "−12.47 [−14.78, −10.10]", M5B),
     ("11, B18", "Busy C − G, all 30 nights", "−11.89 [−14.22, −9.48]", "−11.89 pp [−14.22, −9.48]", M5B),
     ("11, B5", "Fresh nights, normal", "−7.60 [−8.85, −6.30]", "base −7.60 pp [−8.85, −6.30]", M5D),
     ("11, B5", "Fresh nights, busy", "−10.72 [−12.73, −8.80]", "high load −10.72 pp [−12.73, −8.80]", M5D),
@@ -90,12 +98,12 @@ ROWS = [
     ("B7", "Secondary: P90 ride", "+0.07 min [−0.24, +0.41]", "+0.07 min [−0.24, +0.41]", M5B),
     ("B7", "Secondary: van-km per ride", "−0.18 [−0.28, −0.08]", "−0.18 [−0.28, −0.08]", M5B),
     ("B7", "Secondary: cancellations", "−2.73 [−3.73, −1.77]", "−2.73 [−3.73, −1.77]", M5B),
-    ("12, 20", "Optimizer, busy first hour, median compute", "60.6 min (slide: 61 min per hour of service)", "60.6 min", FN),
+    ("12, 22", "Optimizer, busy first hour, median compute", "60.6 min (slide: 61 min per hour of service)", "60.6 min", FN),
     ("12", "Exact MILP on fresh nights", "58.0 min", "C: 58.0 / 385.4", M5D),
     ("12, B8, B9", "C-F compute median / max", "15.2 / 47.9 min", "15.2 / 47.9", M5C),
-    ("12, B8, 20, B9", "C-F − C riders", "+2.08 [+0.50, +3.78]", "+2.08 [+0.50, +3.78]", M5C),
-    ("12, 20, B9", "C-S6 compute median / max", "38.2 / 127.3 min", "38.2 / 127.3", M5D),
-    ("12, 20, B9", "C-S6 − C riders", "+0.12 [−0.68, +0.92]", "+0.12 [−0.68, +0.92]", M5D),
+    ("12, B8, 22, B9", "C-F − C riders", "+2.08 [+0.50, +3.78]", "+2.08 [+0.50, +3.78]", M5C),
+    ("12, 22, B9", "C-S6 compute median / max", "38.2 / 127.3 min", "38.2 / 127.3", M5D),
+    ("12, 22, B9", "C-S6 − C riders", "+0.12 [−0.68, +0.92]", "+0.12 [−0.68, +0.92]", M5D),
     ("12", "Greedy compute", "0.24 s", "0.24 s", FN),
     ("12 notes", "Greedy vs optimizer, busy", "+12.47 [+10.10, +14.78]", "+12.47 [+10.10, +14.78]", FN),
     ("12", "Normal nights, first hour compute", "4.5 to 8 min", "4.5–8 min per first hour", FN),
@@ -111,9 +119,9 @@ ROWS = [
     ("13, B10", "5 vans, After 15 min", "22.4%, 1.9", "| R1(15) | 22.4 | 26.6 | 13.1 | 1.9 |", M7),
     ("13, B10", "5 vans, After 10 min", "22.4%, 7.6", "| R1(10) | 22.4 | 25.6 | 12.2 | 7.6 |", M7),
     ("13, B10", "5 vans, Predicted wait", "17.5%, 8.8", "| R2(15) | 17.5 | 18.6 | 11.3 | 8.8 |", M7),
-    ("13, B10, 20", "5 vans, Lyft sooner", "15.6%, 12.1", "| R3(2) | 15.6 | 17.4 | 10.8 | 12.1 |", M7),
+    ("13, B10, 22", "5 vans, Lyft sooner", "15.6%, 12.1", "| R3(2) | 15.6 | 17.4 | 10.8 | 12.1 |", M7),
     ("B10", "Cancellations per evening (Never / Lyft sooner)", "37.8 / 26.0", "| 0.0 | 37.8 |", M7),
-    ("13, 16, 20, B10, B12", "Lyft sooner vs Never", "−8.2 [−9.6, −6.8]", "−8.2 [−9.6, −6.8]", M7),
+    ("13, 16, 22, B10, B12", "Lyft sooner vs Never", "−8.2 [−9.6, −6.8]", "−8.2 [−9.6, −6.8]", M7),
     ("13, B10", "Predicted wait vs Never", "−6.3 [−7.6, −5.1]", "−6.3 [−7.6, −5.1]", M7),
     ("13, B10", "After 10 min vs Never", "−1.4 [−2.6, −0.2]", "−1.4 [−2.6, −0.2]", M7),
     ("13, B10", "After 15 min vs Never", "−1.4 [−2.2, −0.7]", "−1.4 [−2.2, −0.7]", M7),
@@ -122,7 +130,7 @@ ROWS = [
     ("13, B10", "Cancel before Lyft arrives (M7)", "28–47%", "28–47%", M7),
     ("13, B11", "6 vans: Never / After 15 / After 10", "14.2% / 14.3% / 14.5%", "| R1(10) | 14.5 |", M7),
     ("13, B11", "6 vans: Predicted / Lyft sooner", "13.3% (2.2) / 12.4% (3.4)", "| R3(2) | 12.4 |", M7),
-    ("13, 20", "Sixth van, Never", "23.8% → 14.2%", "falls from 23.8% to 14.2%", M7),
+    ("13, 22", "Sixth van, Never", "23.8% → 14.2%", "falls from 23.8% to 14.2%", M7),
     ("13, B11", "6 vans best gain", "1.8 [1.0, 2.6], 3.4 per 100", "1.8 pp [1.0, 2.6]", M7),
     ("B11", "6 vans predicted wait gain", "0.9 [0.2, 1.7]", "0.9 pp [0.2, 1.7]", M7),
     ("13, B11", "H3 contrast (98.3%)", "+2.74 [+2.12, +3.42]", "**+2.74** | [+2.12, +3.42]", M7),
@@ -144,7 +152,7 @@ ROWS = [
     ("16", "Settings: patience medians", "12 / 18 / 27 min", "median 12 / 27 min", DL),
     ("16", "Settings: Lyft delay medians", "5.3 / 8 / 12 min", "median 5.3 / 12 min", DL),
     ("16", "Settings: acceptance", "100% / 80% / 60%", "p_c = 0.8 and 0.6", DL),
-    ("16, 20", "Gain range for best rule", "about 5 to 11 points", "5–11 points for R3(2)", M8),
+    ("16, 22", "Gain range for best rule", "about 5 to 11 points", "5–11 points for R3(2)", M8),
     ("16", "Grey-rule transfers cancelling, impatient riders (R1(10) / R1(15))", "56–74% (66 / 74)", "| patience × 2/3 | 66 | 74 |", M8),
     ("16", "Grey-rule transfers cancelling, slow Lyft (R1(10) / R1(15))", "56–74% (60 / 56)", "| Lyft delay × 3/2 | 60 | 56 |", M8),
     ("B12", "Cancel before Lyft, base: 49 / 41 / 32 / 30", "49%, 41%, 32%, 30%", "| base | 49 | 41 | 32 | 30 |", M8),
@@ -162,7 +170,7 @@ ROWS = [
     ("7, B2", "HiGHS node limit", "100,000", "node limit 100,000", "docs/report/final/BlueJayNightRide_Final.tex"),
     ("B8 notes", "C-S6 code fingerprint", "1f318cef8ad4", "1f318cef8ad4", M5D),
     ("B20 notes", "M5b preregistration SHA-256", "ed2e7d71c937…", "ed2e7d71c937", RN + "m5b_run_record_2026-11.md"),
-    ("13 notes, 20 notes", "Sixth van vs best rule (descriptive means)", "14.2% vs 15.6%", "falls from 23.8% to 14.2%", M7),
+    ("13 notes, 22 notes", "Sixth van vs best rule (descriptive means)", "14.2% vs 15.6%", "falls from 23.8% to 14.2%", M7),
     # ---- v0.3 additions: chain of tests, timeline, compute, M9 ----
     ("9 notes, B3", "M5a base minutes per night", "3.6 min", "Base: 3.6 min a night", TC),
     ("9 notes, B3", "M5a busy slowdown", "about 35× (2.2 h median)", "about 35× slower (2.2 h median)", TC),
@@ -212,7 +220,7 @@ ROWS = [
     ("14, B13", "G2 gain per booking", "1.01, 0.97 vs 0.35", "gain per booking is 1.01 for R2(15) and 0.97 for R3(2), against 0.35 for R1(10)", M9),
     ("14, B13", "G3 rule effect, G minus C", "−5.2 [−7.2, −3.3]; −5.5 [−7.7, −3.3]", "| −5.2 [−7.2, −3.3] |", M9),
     ("14, B13", "G3 for Lyft sooner", "−5.5 [−7.7, −3.3]", "| −5.5 [−7.7, −3.3] |", M9),
-    ("14, B13, 20", "G4 greedy + predicted wait minus C alone", "−4.8 [−6.2, −3.5]", "**−4.8 [−6.2, −3.5]**", M9),
+    ("14, B13, 22", "G4 greedy + predicted wait minus C alone", "−4.8 [−6.2, −3.5]", "**−4.8 [−6.2, −3.5]**", M9),
     ("B13", "G4 greedy + Lyft sooner minus C alone", "−7.0 [−8.3, −5.9]", "**−7.0 [−8.3, −5.9]**", M9),
     ("14, B13", "G alone minus C alone, 5 vans", "+6.7 [+4.8, +8.6]", "+6.7 [+4.8, +8.6]", M9),
     ("14, B13", "6 vans closest: G + Lyft sooner", "−0.8 [−1.7, +0.1]", "| −0.8 [−1.7, +0.1] |", M9),
@@ -224,7 +232,7 @@ ROWS = [
     ("B13", "6 vans G alone minus C alone", "+3.4 [+2.3, +4.6]", "+3.4 [+2.3, +4.6]", M9),
     ("B13 notes", "6 vans elapsed rules under G", "−0.5 [−1.4, +0.2]; +0.1 [−0.7, +0.8]", "| 6 | R1(10) | −0.5 [−1.4, +0.2] | 3.4 |", M9),
     ("14 notes, B13", "Strict 6-van borderline", "upper bound −0.00", "strict upper bound is −0.00", M9),
-    ("17, B14, 20", "J: Lyft sooner vs no Lyft", "−1.0 [−2.0, −0.06] (slide: 1.0 [0.06, 2.0])", "**−1.0 [−2.0, −0.06]**", M9),
+    ("17, B14, 22", "J: Lyft sooner vs no Lyft", "−1.0 [−2.0, −0.06] (slide: 1.0 [0.06, 2.0])", "**−1.0 [−2.0, −0.06]**", M9),
     ("17, B14", "J: predicted wait", "−0.8 [−1.7, +0.1] (slide: 0.8 [−0.1, 1.7])", "| R2(15) | −0.8 [−1.7, +0.1] | +5.5 [+4.1, +6.9] | 3.7 |", M9),
     ("17, B14", "J: After 10 min", "+0.7 [−0.1, +1.5] (slide: −0.7 [−1.5, 0.1])", "| R1(10) | +0.7 [−0.1, +1.5] | +2.1 [+0.8, +3.5] | 2.3 |", M9),
     ("17, B14", "J: After 15 min", "+0.2 [−0.5, +0.8] (slide: −0.2 [−0.8, 0.5])", "| R1(15) | +0.2 [−0.5, +0.8] | +1.6 [+0.5, +2.7] | 0.4 |", M9),
@@ -255,18 +263,43 @@ ROWS = [
     ("5, 8", "Booking lag; Lyft delay median and P90", "2 min; 8 min; 15 min", "lag 2 min → arrival after a lognormal delay (median 8, P90 15)", "docs/technical/scenario_methodology.md"),
     ("12", "Speed pass mark (M5a gate, fixed in advance)", "15 min", "Median night ≤ 15 min", CC),
     ("11", "Busy row nights", "26 on busy nights", "26 (r00–r25; D-62)", FN),
-    ("14, 20", "Greedy + predicted wait beats the optimizer alone at", "11.4 bookings per 100 (cheapest tested rule)", "| G + R2(15) | 19.0 | 11.4 |", M9),
+    ("14, 22", "Greedy + predicted wait beats the optimizer alone at", "11.4 bookings per 100 (cheapest tested rule)", "| G + R2(15) | 19.0 | 11.4 |", M9),
     ("17", "Transferred riders who give up before the Lyft, all three bad (best rules)", "about 2 in 3 (64.4%, 69.2%)", "| R3(2) | **−1.0 [−2.0, −0.06]** | +7.1 [+5.6, +8.6] | 6.1 | 0.17 [0.01, 0.33] | 64.4 |", M9),
     ("18", "Threshold sweep evenings", "29 (one dropped after a failed check)", "30 / 29 / 26 (r18 dropped", M9),
     ("17 notes", "Impatience alone, best rule", "8.2 to 4.6", "4.6 [3.5, 5.6]", FN),
     ("16 notes, B4", "M8: predicted-wait rules beat no Lyft", "all 7 settings (base + six changes)", "in **all 7 settings**", TC),
+    # v0.6 additions: slide 19 (M10, full evenings) and slide 20 (MP-1 pilot), B19 status
+    ("19", "Cap per evening", "11", "cap of 11 Lyft handovers per evening", M10),
+    ("19", "Cap as share of R1(10) uncapped bookings", "0.85 of 12.77", "| R1(10) | 22.36 | 25.6 | 12.21 | 7.6 | 12.77 |", M10O),
+    ("19", "Not reached in 20 min, After 10 min + cap", "22.0%", "| R1(10)+cap11 | 22.0 | 25.28 | 12.26 | 5.56 |", M10O),
+    ("19", "Not reached in 20 min, Predicted wait + cap", "19.0%", "| R2(15)+cap11 | 19.01 | 21.31 | 11.91 | 6.03 |", M10O),
+    ("19", "Bookings per 100 (cap)", "5.6 / 6.0", "| R1(10)+cap11 | 22.0% | 25.3% | 12.3 | 5.6 | 9.3 | 10.3 |", M10),
+    ("19", "P90 wait (cap)", "12.3 min / 11.9 min", "| R2(15)+cap11 | 19.0% | 21.3% | 11.9 | 6.0 | 10.1 | 10.6 |", M10),
+    ("19", "Primary difference, R2(15)+cap11 minus R1(10)+cap11", "3.0 points fewer (2.0 to 4.0)", "| -3.0 | -3.99 | -1.96 |", M10O),
+    ("19", "Bookings difference per 100", "0.5 more (0.1 to 0.9)", "| P2 | Lyft bookings per 100 requests | +0.5 | +0.1 to +0.9 |", M10),
+    ("19 notes", "P90 difference", "-0.4 [-0.9, +0.2]", "| Sensitivity | Passenger P90 wait, min | −0.4 | −0.9 to +0.2 |", M10),
+    ("19 notes", "15-min measure", "-4.0 [-5.4, -2.4]", "| Sensitivity | Not reached within 15 min, points | −4.0 | −5.4 to −2.4 |", M10),
+    ("19 notes", "Strict version, 27 evenings", "-3.1 [-4.2, -2.0]", "| Strict, 27 evenings | P1 | −3.1 | −4.2 to −2.0 |", M10),
+    ("19 notes", "Cancel after transfer under the cap", "49% / 32%", "49% for R1(10)+cap11, 32% for R2(15)+cap11", M10),
+    ("19 notes", "Equivalence with M7", "9 of 9", "All 9 uncapped runs", M10),
+    ("19 notes", "Failed checks, main", "2 of 60", "2 of 60, both", M10),
+    ("19 notes", "Pilot gap (origin)", "about 9 points (32.1% vs 41.1%)", "| Gap | about 9 points | 3.0 points (2.0 to 4.0) |", M10),
+    ("20", "Flat cap B3: bookings, not reached, P90, median", "2.7; 42.4%; 18.8 min; 8.85 min", "| `R1(10)+B3` (flat cap, 3/night every night) | 2.7 | 42.4 | 18.8 | 8.85 |", MP1),
+    ("20", "Month90: bookings, not reached, P90, median", "2.7; 42.3%; 18.5 min; 8.95 min", "| **`R1(10)+Month90` (shaped, 2-4/night by weekday)** | **2.7** | **42.3** | **18.5** | 8.95 |", MP1),
+    ("20", "Per-night caps by weekday", "Sun 2, Fri 4, others 3", "giving each night a cap of 2 (Sun), 3 (Mon/Tue/Wed/Thu/Sat) or 4 (Fri)", MP1),
+    ("20 notes", "T07 total Lyft riders (denominator)", "10,821", "10,821", MP1),
+    ("20", "Monthly total", "90", "90-transfer monthly total", MP1),
+    ("20 notes", "Weekday Lyft riders/day: Mon, Fri, Sun", "393, 496, 229", "| Monday | 4 | 393 |", T07),
+    ("20 notes", "Friday rate", "496", "| Friday | 4 | 496 |", T07),
+    ("20 notes", "Sunday rate", "229", "| Sunday | 4 | 229 |", T07),
+
 ]
 
 def norm(t):
     t = t.replace("−", "-").replace("–", "-").replace(" ", " ")
     return re.sub(r"\s+", " ", t)
 
-deck_text = norm("".join((DECK / f).read_text() for f in ("build_deck.js", "speaking_script.md", "slide_explanations.md")))
+deck_text = norm("".join((DECK / f).read_text() for f in ("build_deck_v0.6.js", "speaking_script.md", "slide_explanations.md")))
 cache = {}
 out, bad = [], 0
 for where, what, shown, needle, src in ROWS:
@@ -278,12 +311,12 @@ for where, what, shown, needle, src in ROWS:
     bad += (not ok_src)
     out.append(f"| {where} | {what} | {shown} | `{needle}` | `{src}` | {'yes' if ok_src else '**NO**'} | {'yes' if ok_deck else 'check'} |")
 
-head = """# Numbers check (final deck, draft v0.4, 28 Nov 2026)
+head = """# Numbers check (final deck, draft v0.6, 30 Nov 2026)
 
-Generated by `check_numbers.py` (run from the repository root). Slide numbers follow v0.4 (21 core slides, backups B1 to B20 on slides 23 to 42; the freeze timeline moved from slide 10 to B20). New in v0.4: the outcome definition, the speed pass mark and the slide-17 share of riders who give up. For each number on a slide or in the speaker notes:
+Generated by `check_numbers.py` (run from the repository root). Slide numbers follow v0.6 (23 core slides; 19 and 20 are the Lyft-cap addendum; backups B1 to B20 on slides 25 to 44). v0.6 adds rows for slide 19 (M10, full evenings) and slide 20 (MP-1 pilot); rows written for v0.4 that cited the takeaways as slide 20 now say 22. Earlier: in v0.4 the freeze timeline moved from slide 10 to B20. New in v0.4: the outcome definition, the speed pass mark and the slide-17 share of riders who give up. For each number on a slide or in the speaker notes:
 the slides where it is used, the value as shown, the exact string found in its source note, the source, whether the
 string was found in the source (after normalising minus signs and dashes), and whether the value's leading figure
-occurs in `build_deck.js`, `speaking_script.md` or `slide_explanations.md` (a coarse check; "check" means read it by eye).
+occurs in `build_deck_v0.6.js`, `speaking_script.md` or `slide_explanations.md` (a coarse check; "check" means read it by eye).
 
 **Result:** {n} numbers checked; {bad} not found in their source.
 

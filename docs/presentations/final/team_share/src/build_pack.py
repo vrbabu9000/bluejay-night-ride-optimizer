@@ -4,12 +4,12 @@
 
 Inputs (read-only):
   deck/speaking_script.md, deck/slide_explanations.md          narration, transitions, context, preparation notes
-  deck/BlueJay_Final_draft_v0.6.pptx                           the deck (or set DECK_PPTX=<path> to a byte-identical copy)
+  deck/BlueJay_Final_v0.7.pptx                                 the deck (or set DECK_PPTX=<path> to a byte-identical copy)
   docs/technical/methodology_pdf/BlueJay_Scenario_Methodology.pdf   methodology v1.9
   docs/report/final/BlueJayNightRide_Final.pdf                 final report (draft 5)
   docs/presentations/final/tests_and_compute.md                test chain and compute story (rendered to PDF)
   content.py                                                   assignments, handoffs, activities, Q&A ownership
-Output: team_share/v1.1/ (PDFs, presenter_briefs/, scripts/, designer_copy/). LaTeX intermediates go to team_share/_build/
+Output: team_share/<PACK_VERSION>/ (PDFs, presenter_briefs/, scripts/, designer_copy/). LaTeX intermediates go to team_share/_build/
 (not kept). Requires XeLaTeX (TinyTeX) and LibreOffice (soffice) for the deck PDF.
 """
 import os
@@ -26,7 +26,7 @@ import content as C  # noqa: E402
 FIN = HERE.parents[1]                      # docs/presentations/final
 V04 = FIN / "deck"                         # name kept from the midterm builder: the folder holding script and handbook
 REPO = FIN.parents[2]
-OUT = FIN / "team_share" / "v1.1"
+OUT = FIN / "team_share" / C.PACK_VERSION
 BUILD = FIN / "team_share" / "_build"
 DECK_PPTX = Path(os.environ.get("DECK_PPTX", str(V04 / C.DECK_PPTX)))
 SOFFICE = os.environ.get("SOFFICE", "soffice")
@@ -261,7 +261,7 @@ def meth_ref(n, base):
 
 
 def deck_link(page, base, label=None):
-    return r"\href[page=" + str(page) + "]{" + base + C.DECK_FILE + "}{" + (label or f"slide {page}") + "}"
+    return r"\href[page=" + str(C.pos(page)) + "]{" + base + C.DECK_FILE + "}{" + (label or f"slide {page}") + "}"
 
 
 def spoken_block(n):
@@ -280,7 +280,7 @@ def slide_section(n, base=""):
     t = SLIDES[n]
     p = presenter_of(n)
     bk = sorted({b for q in C.QA for b in q[3] if n in q[2]})
-    bkl = ", ".join(deck_link(b, base, f"slide {b} (" + next(c for pp, c, _ in C.BACKUPS if pp == b) + ")") for b in bk) or "none specific"
+    bkl = ", ".join(deck_link(b, base, f"position {C.pos(b)} (" + next(c for pp, c, _ in C.BACKUPS if pp == b) + ")") for b in bk) or "none specific"
     s = [r"\phantomsection\section*{Slide " + str(n) + " · " + inline(t["title"]) + r"}\label{slide:" + str(n) + "}",
          r"\addcontentsline{toc}{subsection}{" + str(n) + " · " + inline(t["title"]) + "}",
          r"\who{" + esc(p[0]) + r"} \quad {\sffamily\small\color{muted}about " + str(t["secs"]) + r" s · " +
@@ -307,11 +307,11 @@ def guide():
                          for n, (a, b, t) in C.HANDOFFS.items())
     qa = "\n".join(
         f"{inline(top)} & {esc(own.split()[0])} & " + ", ".join(rf"\hyperref[slide:{s}]{{{s}}}" for s in sl) + " & "
-        + (", ".join(deck_link(b, "", str(b)) for b in bk) or "---") + r"\\" for top, own, sl, bk in C.QA)
+        + (", ".join(deck_link(b, "", str(C.pos(b))) for b in bk) or "---") + r"\\" for top, own, sl, bk in C.QA)
     shared = "\n".join(r"\item \textbf{" + a + r".} " + b for a, b in C.SHARED)
     qindex = "\n".join(f"\\hyperref[slide:{n}]{{{{{inline(q)}}}}} & {n} & {esc(presenter_of(n)[0].split()[0])}\\\\"
                        for n in range(1, C.NCORE + 1) for q in re.findall(r"(?:^\s*- |\*\*Likely questions?\.\*\* )\*([^*]+?\?)\*", HB[n], re.M))
-    backups = "\n".join(f"{p} & {b} & {esc(t)}\\\\" for p, b, t in C.BACKUPS)
+    backups = "\n".join(f"{C.pos(p)} & {b} & {esc(t)}\\\\" for p, b, t in C.BACKUPS)
     body = rf"""
 \begin{{titlepage}}\thispagestyle{{empty}}
 \vspace*{{0.7in}}{{\sffamily\small\color{{muted}} Blue Jay Night Ride · Team FourSight · EN.553.602 · Final presentation, {C.TALK_DATE}\par}}
@@ -323,7 +323,7 @@ def guide():
 {{\sffamily\small
 \begin{{tabular}}{{@{{}}lp{{11.5cm}}@{{}}}}
 Pack version & Team share {C.PACK_VERSION} ({C.PACK_DATE})\\
-Presentation & Deck {C.DECK_VERSION}: {C.NCORE} core slides, backup divider on slide {C.NDIVIDER}, backups B1--B20 on slides 25--44\\
+Presentation & Deck {C.DECK_VERSION}: {C.POSITIONS}. Slide numbers in this guide are the numbers printed on the slides\\
 Methodology & {C.METH_VERSION} (file {esc(C.METH_FILE)})\\
 Timing & About {mmss(total)} by slide plus about 45~s of handoffs (about 21 minutes by word count, target {C.TARGET}); \textbf{{an estimate, not yet rehearsed}}\\
 \end{{tabular}}}}
@@ -361,13 +361,13 @@ The incoming presenter starts directly with the first sentence of the next slide
 Route each question to its owner rather than improvising. The guide column links to the slide's preparation notes; the backup column opens the deck at that page (in slide-show mode, type the number and press Enter).
 
 {{\small\begin{{longtable}}{{@{{}}P{{6.6cm}}P{{1.6cm}}P{{2.6cm}}P{{2.6cm}}@{{}}}}
-\toprule\textbf{{Question is about}} & \textbf{{Owner}} & \textbf{{Guide (slide)}} & \textbf{{Backup slide}}\\\midrule\endhead
+\toprule\textbf{{Question is about}} & \textbf{{Owner}} & \textbf{{Guide (slide)}} & \textbf{{Backup (position)}}\\\midrule\endhead
 {qa}
 \bottomrule\end{{longtable}}}}
 
 \subsection*{{Backup slides}}
 {{\small\begin{{tabularx}}{{\linewidth}}{{@{{}}P{{1.2cm}}P{{1.0cm}}X@{{}}}}
-\toprule\textbf{{Slide}} & \textbf{{Code}} & \textbf{{Content}}\\\midrule
+\toprule\textbf{{Pos.}} & \textbf{{Code}} & \textbf{{Content}}\\\midrule
 {backups}
 \bottomrule\end{{tabularx}}}}
 
@@ -447,7 +447,7 @@ def brief(p, guide_pages):
                      spoken_block(n) for n in range(a, b + 1))
     concepts = C.CONCEPTS[name]
     qa = "\n".join(rf"\item {inline(top)} --- guide slides " + ", ".join(gl(s) for s in sl) +
-                   ("; backups " + ", ".join(deck_link(bk, "../", str(bk)) for bk in bks) if bks else "")
+                   ("; backups " + ", ".join(deck_link(bk, "../", str(C.pos(bk))) for bk in bks) if bks else "")
                    for top, own, sl, bks in C.QA if own == name)
     opening = (r"You open the talk with slide 1's narration." if a == 1 else
                r"You start immediately after the handoff sentence: ``" + inline(C.HANDOFFS[a - 1][2]) + r"'' Begin with slide " + str(a) + "'s first sentence; do not re-introduce yourself.")
@@ -553,12 +553,12 @@ def start_here():
     rows = "\n".join(f"{esc(p[0])} & {esc(p[5])} & {p[2]}--{p[3]} & {inline(SLIDES[p[2]]['title'])} → {inline(SLIDES[p[3]]['title'])} & {mmss(section_secs(p))}\\\\"
                      for p in C.PRESENTERS)
     files = [(C.GUIDE_FILE, "Shared reference for everyone, also during the presentation: assignments, handoffs, Q\\&A navigation, terms, key numbers, and every slide's narration and preparation notes."),
-             (C.DECK_FILE, f"The deck as a PDF ({C.DECK_VERSION}): {C.NCORE} core slides, the backup divider on slide {C.NDIVIDER}, backups B1 to B20 on slides 25 to 44. The slide count and order are frozen."),
+             (C.DECK_FILE, f"The deck as a PDF ({C.DECK_VERSION}): {C.POSITIONS}. The slide count and order are frozen."),
              (C.METH_FILE, f"The scenario methodology {C.METH_VERSION}: the scientific source. Use the page references in the guide; you do not need to read it all."),
              (C.REPORT_FILE, "The final written report (draft 5): the full study, every result with its interval, and the limits."),
              (C.TESTS_FILE, "Every test in one table (what we assumed, varied and found), the assumptions we moved, compute per test and the failed checks."),
              ("presenter\\_briefs/", "One brief per presenter: your narration, handoffs, concepts, questions you lead on, your verification activity and a readiness checklist."),
-             ("scripts/", "The speaking script and the preparation handbook as Markdown (the same text as the guide), and the list of what changed in deck v0.6, for whoever re-edits the slides."),
+             ("scripts/", "The speaking script and the preparation handbook as Markdown (the same text as the guide), and the lists of what changed in deck v0.6 and v0.7, for whoever re-edits the slides."),
              ("designer\\_copy/", "The editable PowerPoint, for whoever does the visual polish. Content is frozen; restyling must not change meaning.")]
     fl = "\n".join(r"\item " + (r"\href{" + f + "}{" + esc(f) + "}" if f.endswith(".pdf") else r"\texttt{" + f + "}") + ": " + d for f, d in files)
     body = rf"""
@@ -675,7 +675,7 @@ def main():
     (OUT / "designer_copy").mkdir(exist_ok=True)
     shutil.copy(DECK_PPTX, OUT / "designer_copy" / C.DECK_PPTX)
     (OUT / "scripts").mkdir(exist_ok=True)
-    for f in (V04 / "speaking_script.md", V04 / "slide_explanations.md", V04 / "reviews" / "changes_v0.5_to_v0.6.md"):
+    for f in (V04 / "speaking_script.md", V04 / "slide_explanations.md", V04 / "reviews" / "changes_v0.5_to_v0.6.md", V04 / "reviews" / "changes_v0.6_to_v0.7.md"):
         shutil.copy(f, OUT / "scripts" / f.name)
     print("slide pages in guide:", pages)
 
